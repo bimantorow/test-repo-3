@@ -1,0 +1,234 @@
+{
+  "binary_path": "/home/nouxia/src/thesis/test-challs-final/public/dist-2/shellcode-2/full/chall",
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x966"
+  },
+  "stage1_result": {
+    "summary": "A small interactive program that sets unbuffered I/O, prints an introductory message, creates two linked-list nodes from user-supplied text, displays the first node, then asks for the user's initials and thanks them.",
+    "changes": [
+      "Renamed function 0x82a from printNode to print_node",
+      "Renamed function 0x85c from readline to read_line",
+      "Renamed function 0x8a8 from goodbye to thank_user",
+      "Renamed function 0x8ef from nononode to create_and_print_node",
+      "Declared struct Node with fields next (void *) and buffer[16]",
+      "Set function signature for print_node: int __fastcall print_node(struct Node *node)",
+      "Renamed local v1 to node_next_placeholder in create_and_print_node",
+      "Renamed local v2 to node2_buf in create_and_print_node",
+      "Renamed local v3 to node_ptr in create_and_print_node"
+    ],
+    "declared_types": [
+      "typedef struct Node { void *next; char buffer[16]; } Node;"
+    ],
+    "renamed_functions": [
+      "0x82a printNode -> print_node",
+      "0x85c readline -> read_line",
+      "0x8a8 goodbye -> thank_user",
+      "0x8ef nononode -> create_and_print_node"
+    ],
+    "renamed_globals": [],
+    "status": "success",
+    "errors": [],
+    "warnings": [
+      "Rename of local variable v4 in create_and_print_node failed; variable left unchanged."
+    ]
+  },
+  "artifacts": {
+    "callgraph_user_defined": "callgraph_user_defined.json",
+    "decompilation_dir": "decompilation",
+    "function_semantics": "function_semantics.json"
+  },
+  "stats": {
+    "total_functions_seen": 31,
+    "included_internal_functions": 5,
+    "reachable_from_main": 5,
+    "unreachable_internal_functions": 0,
+    "excluded_external": 9,
+    "excluded_thunk": 8,
+    "excluded_other": 9
+  },
+  "excluded_functions": [
+    {
+      "addr": "0x680",
+      "name": ".init_proc",
+      "segment": ".init",
+      "classification": "other",
+      "reason": "segment == .init"
+    },
+    {
+      "addr": "0x6a0",
+      "name": "sub_6A0",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x6b0",
+      "name": ".strncpy",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x6c0",
+      "name": ".puts",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x6d0",
+      "name": ".printf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x6e0",
+      "name": ".fgets",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x6f0",
+      "name": ".setvbuf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x700",
+      "name": ".getline",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x710",
+      "name": "__cxa_finalize",
+      "segment": ".plt.got",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x720",
+      "name": "_start",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x750",
+      "name": "deregister_tm_clones",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x790",
+      "name": "register_tm_clones",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x7e0",
+      "name": "__do_global_dtors_aux",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x820",
+      "name": "frame_dummy",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x9d0",
+      "name": "__libc_csu_init",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0xa40",
+      "name": "__libc_csu_fini",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0xa44",
+      "name": ".term_proc",
+      "segment": ".fini",
+      "classification": "other",
+      "reason": "segment == .fini"
+    },
+    {
+      "addr": "0x201038",
+      "name": "strncpy",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201040",
+      "name": "puts",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201048",
+      "name": "printf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201050",
+      "name": "__libc_start_main",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201058",
+      "name": "fgets",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201060",
+      "name": "setvbuf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201068",
+      "name": "getline",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201070",
+      "name": "__imp___cxa_finalize",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201080",
+      "name": "__gmon_start__",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+\section{Discussion and Limitations}
+
+The Pwn-Agent design does not argue that multi-agent systems are
+always better than a single agent.
+The narrower argument is that \textit{pwn} has natural stages whose
+intermediate working state should not share a context window.
+Readability refinement requires the preservation of program semantics;
+vulnerability analysis requires security claims tied to specific
+functions and active mitigations; and exploitation requires runtime
+evidence on the payload under test.
+When these three concerns are merged inside one long context, an
+agent is more likely to carry forward stale assumptions, repeat
+analyses, or treat a static hypothesis as if it were a runtime fact.
+
+The executed evaluation, however, does not directly validate this
+context-isolation hypothesis, and the a-priori expectation that a merged
+debugger context would degrade exploitation is not what the data show. Both
+exploiter conditions share the staged Stage~1 and Stage~2 work and differ only
+in the Stage~3 tool surface, so the experiment varies tooling rather than
+context merging. The clearest result, that the minimal exploiter outsolves the
+debugger-assisted one, is traceable to tooling-indirection friction, interaction
+artifacts, and orchestration bloat rather than to verbose debugger output
+crowding the reasoning window. The staged design's demonstrated benefit in this
+study is therefore auditability, since every failure localizes cleanly to the
+stage and artifact that produced it, rather than a measured gain in solve rate.
+
+The principal limitation is that readability refinement did not measurably
+improve analysis in the evaluation. Holding the model fixed, the refined-input
+analyses were no better than the raw-decompilation baseline and on two challenges
+were worse, while analysis correctness tracked model capability instead. A more
+readable artifact thus aids human auditing but does not, on this corpus, improve
+the model's vulnerability analysis. A consistent-looking vulnerability report
+likewise does not guarantee a successful exploit, particularly on heap challenges
+or other tasks requiring reasoning over complex memory state, where correct
+analyses repeatedly failed at the execution-precision step.
+Pipeline quality also depends on the stability of IDA Pro MCP, GDB
+MCP, the runtime tools, and the LLM in use.
+The scope of this work remains CTF-oriented as well, so the results
+should not be generalized into claims of support for real-world
+exploitation without additional evaluation.
+
+A further limitation concerns the structured output contracts that act
+as expert reasoning scaffolds (Section~\ref{subsec-schema-scaffold}).
+Their contribution is argued as a design rationale and is not isolated
+by the evaluation: both the pipeline and the single-call baseline emit
+the same schema, so the independent effect of the forced fields on
+analysis quality is not measured. An ablation that removes or flattens
+the forced fields is left to future work.
+
+Future work should extend the benchmark to the NYU CTF Bench tasks named in the
+corpus but not yet run, and should isolate the readability contribution with a
+matched-harness ablation that varies only readability, since the present baseline
+differs from the pipeline stage in both readability and agency. Because analysis
+quality tracked model capability, evaluating a stronger base model is a
+high-value direction. The exploitation stage would benefit most from repairs to
+the runtime interface rather than from additional tools, namely a non-blocking
+interactive harvest that does not deadlock on a spawned shell, which the
+re-verification of \path{shellcode-2} shows would by itself convert at least one
+challenge from a recorded failure into a solve, a corrected process-probe encoding
+and output-timing contract, debugger calls gated on a running process, and an
+orchestrator that does not re-inject the task mid-run.
+Recording the reason for a pivot when a hypothesis is rejected, and measuring the
+per-stage token cost, remain useful for assessing efficiency.

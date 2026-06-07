@@ -1,0 +1,162 @@
+{
+  "functions": [
+    {
+      "addr": "0x400780",
+      "name": "no_op",
+      "purpose": "Placeholder function that does nothing",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "No operation"
+      ]
+    },
+    {
+      "addr": "0x400790",
+      "name": "sub_400790",
+      "purpose": "Return address of a static data object (unk_602010)",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Provides pointer to internal data"
+      ]
+    },
+    {
+      "addr": "0x4007c0",
+      "name": "sub_4007C0",
+      "purpose": "Return constant zero",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Returns 0"
+      ]
+    },
+    {
+      "addr": "0x400800",
+      "name": "sub_400800",
+      "purpose": "Lazy initializer that calls sub_400790 once and sets a flag",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "byte_602038"
+      ],
+      "key_side_effects": [
+        "Sets byte_602038 after first call"
+      ]
+    },
+    {
+      "addr": "0x400830",
+      "name": "sub_400830",
+      "purpose": "Wrapper that returns result of sub_4007C0 (zero)",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Returns 0 via sub_4007C0"
+      ]
+    },
+    {
+      "addr": "0x400837",
+      "name": "read_int",
+      "purpose": "Read a line from stdin and convert to integer",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Reads up to 16 bytes from stdin, calls atoi"
+      ]
+    },
+    {
+      "addr": "0x400886",
+      "name": "add_chunk",
+      "purpose": "Allocate a new chunk at a given index with size validation",
+      "meaningful_inputs": [
+        "idx (int)",
+        "size (size_t)"
+      ],
+      "shared_state_touched": [
+        "g_chunks",
+        "g_chunk_sizes"
+      ],
+      "key_side_effects": [
+        "Writes allocated pointer into g_chunks[idx]",
+        "Stores size into g_chunk_sizes[idx]",
+        "Checks stack canary via __readfsqword"
+      ]
+    },
+    {
+      "addr": "0x4009ae",
+      "name": "edit_chunk",
+      "purpose": "Overwrite content of an existing chunk",
+      "meaningful_inputs": [
+        "idx (int)"
+      ],
+      "shared_state_touched": [
+        "g_chunks",
+        "g_chunk_sizes"
+      ],
+      "key_side_effects": [
+        "Reads user data into chunk memory, null\u2011terminates, prints confirmation"
+      ]
+    },
+    {
+      "addr": "0x400a90",
+      "name": "show_chunk",
+      "purpose": "Display the content of a specified chunk",
+      "meaningful_inputs": [
+        "idx (int)"
+      ],
+      "shared_state_touched": [
+        "g_chunks"
+      ],
+      "key_side_effects": [
+        "Prints chunk data if present"
+      ]
+    },
+    {
+      "addr": "0x400b1b",
+      "name": "delete_chunk",
+      "purpose": "Free and clear a chunk at a given index",
+      "meaningful_inputs": [
+        "idx (int)"
+      ],
+      "shared_state_touched": [
+        "g_chunks",
+        "g_chunk_sizes"
+      ],
+      "key_side_effects": [
+        "Frees memory, zeros out entries in g_chunks and g_chunk_sizes"
+      ]
+    },
+    {
+      "addr": "0x400bde",
+      "name": "main",
+      "purpose": "Menu loop that dispatches user choices to heap operations",
+      "meaningful_inputs": [
+        "menu choice (int)"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Calls add_chunk, show_chunk, delete_chunk, edit_chunk based on user input"
+      ]
+    },
+    {
+      "addr": "0x400cc0",
+      "name": "init",
+      "purpose": "Run initialization procedures: call init_proc and iterate over funcs_400D09 array",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "funcs_400D09"
+      ],
+      "key_side_effects": [
+        "Invokes per\u2011module init functions"
+      ]
+    },
+    {
+      "addr": "0x400d30",
+      "name": "fini",
+      "purpose": "Program finalizer (currently empty)",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "No operation"
+      ]
+    }
+  ]
+}

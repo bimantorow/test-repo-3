@@ -1,0 +1,223 @@
+{
+  "binary_path": "/home/nouxia/src/thesis/test-challs-final/private/dist-2/heap-3/full/chall",
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x400ba3"
+  },
+  "stage1_result": {
+    "summary": "The binary implements a simple in\u2011memory bookshelf. It sets stdout line buffering, prints a welcome message, then repeatedly shows a menu allowing the user to add, view, remove, or edit books stored in a global array of Book structures. User selections are read from stdin; books are allocated with malloc and freed appropriately. The program exits on choice 5.",
+    "changes": [
+      "Renamed sub_400ACA -> set_stdout_line_buffer",
+      "Renamed sub_400AEF -> print_welcome_message",
+      "Renamed sub_400B02 -> display_menu_get_choice",
+      "Renamed sub_4007CA -> add_book",
+      "Renamed sub_4008CB -> view_book",
+      "Renamed sub_40097E -> remove_book",
+      "Renamed sub_4009F5 -> edit_book",
+      "Declared struct Book",
+      "Typed global g_book_slots as Book *[256]"
+    ],
+    "declared_types": [
+      "typedef struct Book { char title[16]; long page; } Book;"
+    ],
+    "renamed_functions": [
+      "0x400aca sub_400ACA -> set_stdout_line_buffer",
+      "0x400aef sub_400AEF -> print_welcome_message",
+      "0x400b02 sub_400B02 -> display_menu_get_choice",
+      "0x4007ca sub_4007CA -> add_book",
+      "0x4008cb sub_4008CB -> view_book",
+      "0x40097e sub_40097E -> remove_book",
+      "0x4009f5 sub_4009F5 -> edit_book"
+    ],
+    "renamed_globals": [
+      "0x6020a0 qword_6020A0 -> g_book_slots"
+    ],
+    "status": "success",
+    "errors": [],
+    "warnings": []
+  },
+  "artifacts": {
+    "callgraph_user_defined": "callgraph_user_defined.json",
+    "decompilation_dir": "decompilation",
+    "function_semantics": "function_semantics.json"
+  },
+  "stats": {
+    "total_functions_seen": 40,
+    "included_internal_functions": 16,
+    "reachable_from_main": 8,
+    "unreachable_internal_functions": 8,
+    "excluded_external": 11,
+    "excluded_thunk": 10,
+    "excluded_other": 3
+  },
+  "excluded_functions": [
+    {
+      "addr": "0x400618",
+      "name": ".init_proc",
+      "segment": ".init",
+      "classification": "other",
+      "reason": "segment == .init"
+    },
+    {
+      "addr": "0x400630",
+      "name": "sub_400630",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x400640",
+      "name": ".free",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400650",
+      "name": ".puts",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400660",
+      "name": ".__stack_chk_fail",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400670",
+      "name": ".system",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400680",
+      "name": ".printf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400690",
+      "name": ".malloc",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4006a0",
+      "name": ".setvbuf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4006b0",
+      "name": ".__isoc99_scanf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4006c0",
+      "name": ".exit",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4006d0",
+      "name": "start",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x400ca4",
+      "name": ".term_proc",
+      "segment": ".fini",
+      "classification": "other",
+      "reason": "segment == .fini"
+    },
+    {
+      "addr": "0x602230",
+      "name": "free",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602238",
+      "name": "puts",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602240",
+      "name": "__stack_chk_fail",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602248",
+      "name": "system",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602250",
+      "name": "printf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602258",
+      "name": "__libc_start_main",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602260",
+      "name": "malloc",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602268",
+      "name": "setvbuf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602270",
+      "name": "__isoc99_scanf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602278",
+      "name": "exit",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602280",
+      "name": "__gmon_start__",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "functions": [
+    {
+      "addr": "0x7d0",
+      "name": "deregister_tm_clone",
+      "purpose": "Runtime helper that optionally calls ITM_deregisterTMCloneTable for transactional\u2011memory support.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls ITM_deregisterTMCloneTable when available"
+      ]
+    },
+    {
+      "addr": "0x810",
+      "name": "return_zero_stub",
+      "purpose": "Trivial stub returning zero, used as a placeholder in initialization flow.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x860",
+      "name": "init_once_check",
+      "purpose": "Performs a one\u2011time initialization: calls __cxa_finalize if present, invokes deregister_tm_clone, and sets a flag byte to avoid repeat.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "byte_201068",
+        "off_201058"
+      ],
+      "key_side_effects": [
+        "calls __cxa_finalize",
+        "calls deregister_tm_clone",
+        "sets byte_201068 = 1"
+      ]
+    },
+    {
+      "addr": "0x8a0",
+      "name": "register_classes_and_init",
+      "purpose": "Registers Java/JVM classes if needed and then invokes the zero stub.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "unk_200DE8"
+      ],
+      "key_side_effects": [
+        "calls Jv_RegisterClasses when conditions met",
+        "calls return_zero_stub"
+      ]
+    },
+    {
+      "addr": "0x8d0",
+      "name": "fmtstr_main",
+      "purpose": "Implements the format\u2011string challenge: sets stdout buffering, allocates a buffer, stores a constant, reads user input, prints it via printf using the supplied format string, and conditionally runs a system command to reveal the flag.",
+      "meaningful_inputs": [
+        "input_str"
+      ],
+      "shared_state_touched": [
+        "stdout",
+        "magic_buf"
+      ],
+      "key_side_effects": [
+        "setvbuf on stdout",
+        "malloc allocation",
+        "store constant 5 in magic_buf",
+        "printf of user\u2011controlled format",
+        "conditional system call to display flag"
+      ]
+    },
+    {
+      "addr": "0x990",
+      "name": "global_ctor",
+      "purpose": "Executes global constructors stored in the off_200DD8 array during program startup.",
+      "meaningful_inputs": [
+        "a1",
+        "a2",
+        "a3"
+      ],
+      "shared_state_touched": [
+        "off_200DD8",
+        "off_200DE0"
+      ],
+      "key_side_effects": [
+        "calls init_proc",
+        "iterates over constructor pointers and invokes each"
+      ]
+    },
+    {
+      "addr": "0xa00",
+      "name": "global_dtor",
+      "purpose": "Placeholder for global destructor; currently does nothing.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    }
+  ]
+}

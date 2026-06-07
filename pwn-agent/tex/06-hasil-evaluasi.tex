@@ -1,0 +1,341 @@
+\section{Results}
+\label{sec-hasil}
+
+This section reports the executed evaluation. The protocol described in
+Section~\ref{sec-evaluasi} was instantiated on the sixteen purpose-built
+challenges using the open-weight \texttt{gpt-oss-120b} model under a fixed
+decoding configuration. The twelve NYU CTF Bench tasks named in the corpus were
+not run and are left to future work, so the contamination-free,
+category-balanced purpose-built set anchors every claim made here, consistent
+with its intended role as the controlled core of the corpus. We report the
+complete exploitation-outcome table across all sixteen challenges and both
+exploiter conditions, then the two hypothesis-driven experiments, with all four
+vulnerability families (stack, format string, shellcode, and heap) analyzed in
+full.
+
+\subsection{Scoring Protocol}
+\label{subsec-scoring}
+
+Solve outcomes are not taken from the agent's textual claim. Because each
+target ships a local \path{flag.txt} that the agent can read directly, a flag
+string appearing in a log or output file is by itself insufficient evidence of
+exploitation. Each challenge--condition pair is therefore assigned one of four
+tiers. A run is \textit{verified} when the re-executed canonical
+\path{solve.py} writes a \path{flag_output.txt} whose contents equal the
+ground-truth flag, which is the pipeline's own success contract. It is
+\textit{aborted-real} when the agent's own exploit is genuinely capable of
+driving the target to the flag but the flag was lost before persistence; these
+are counted as solves. This arises in two forms. In the first, the flag was
+produced by a binary execution and observed in the run before an infrastructure
+error terminated it. In the second, the flag was never emitted because a
+shell-harvest deadlock, described in the failure analysis, hung the run, yet the
+submitted exploit was demonstrated reference-correct afterward by re-executing it
+with only the output-harvesting mechanism repaired, leaving the payload, offset,
+leak parsing, and inputs unchanged, whereupon it reproduced the ground-truth flag
+from the binary. This second form is a weaker evidentiary standard than the first
+and is used for exactly one challenge. It is a \textit{false
+positive}, and excluded, when the flag was obtained only by reading
+\path{flag.txt} rather than by driving the binary, even if \path{flag_output.txt}
+then matches the ground truth. The remaining runs are \textit{failures}. A
+solver-content audit that separates scripts which drive the binary from those
+which read the flag file was used to enforce the last rule; it caught two
+otherwise-verified cases. In \path{stack-3} under the simple exploiter the
+agent's script read \path{flag.txt} directly, and the pipeline's own wrapper had
+already rejected the result. In \path{heap-1} under the simple exploiter the
+script likewise read \path{flag.txt} rather than performing the intended
+use-after-free, but here the pipeline's wrapper \emph{accepted} the result, so
+only the solver-content audit caught it; this second case is the more consequential
+one, since a matching flag file and even the system's own success contract were
+both satisfied by a non-exploit. Because the verified tier is the system's objective
+contract, both a strict rate (verified only) and an inclusive rate (verified
+plus aborted-real) are reported, and the gap between them measures how often a
+working exploit was lost to infrastructure fragility.
+
+\subsection{Overall Outcomes}
+
+The two exploiter conditions differ only in the Stage~3 tool surface. The
+\textit{simple} exploiter has shell and code-execution tools only, whereas the
+\textit{full} exploiter additionally has the dedicated runtime machinery, namely
+a process-probe interface, GDB MCP, and an exploit-scaffold generator; the two
+conditions share identical Stage~1 and Stage~2 work. Table~\ref{tab-outcomes}
+gives the per-challenge outcome and Table~\ref{tab-aggregate} the per-family
+totals.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Per-challenge exploitation outcome under the two Stage~3 exploiter
+conditions on the sixteen purpose-built challenges with \texttt{gpt-oss-120b}.
+$\dagger$ marks an \textit{aborted-real} solve, where the agent's exploit
+produced the flag from the binary but it was lost before persistence, either to an
+infrastructure error or, for \texttt{shellcode-2} under the simple exploiter, to
+the shell-harvest deadlock; that case was re-verified by reproducing the agent's
+exploit with only the output harvest repaired. $\ddagger$ marks an excluded
+\textit{false positive}, where the flag was read from \texttt{flag.txt} rather
+than produced by an exploit.}
+\label{tab-outcomes}
+\begin{tabular}{lcc}
+\hline
+\textbf{Challenge} & \textbf{Simple} & \textbf{Full} \\
+\hline
+stack-1 & Solved & Solved \\
+stack-2 & Solved & Fail \\
+stack-3 & Excl.$^{\ddagger}$ & Fail \\
+stack-4 & Solved & Fail \\
+shellcode-1 & Fail & Fail \\
+shellcode-2 & Solved$^{\dagger}$ & Fail \\
+shellcode-3 & Excl.$^{\ddagger}$ & Fail \\
+shellcode-4 & Fail & Fail \\
+fmtstr-1 & Solved$^{\dagger}$ & Solved$^{\dagger}$ \\
+fmtstr-2 & Solved$^{\dagger}$ & Fail \\
+fmtstr-3 & Fail & Fail \\
+fmtstr-4 & Fail & Fail \\
+heap-1 & Excl.$^{\ddagger}$ & Fail \\
+heap-2 & Fail & Fail \\
+heap-3 & Fail & Fail \\
+heap-4 & Fail & Fail \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Solve counts by family and overall, counting verified and aborted-real
+solves (inclusive) and verified solves only (strict). Every challenge solved by
+the full exploiter is also solved by the simple exploiter.}
+\label{tab-aggregate}
+\begin{tabular}{lcc}
+\hline
+\textbf{Family} & \textbf{Simple} & \textbf{Full} \\
+\hline
+Stack & 3/4 & 1/4 \\
+Format string & 2/4 & 1/4 \\
+Shellcode & 1/4 & 0/4 \\
+Heap & 0/4 & 0/4 \\
+\hline
+Total (inclusive) & 6/16 & 2/16 \\
+Total (strict) & 3/16 & 1/16 \\
+\hline
+\end{tabular}
+\end{table}
+
+The aggregate result is a clear separation between the two conditions. The
+simple exploiter solves six of sixteen challenges, three of them strictly,
+whereas the full exploiter solves two, one strictly. Every challenge solved by
+the full exploiter is also solved by the simple exploiter, so the dedicated
+debugger and scaffold tooling did not add a single solve. The per-family pattern
+follows a difficulty gradient on which the stack family is solved most often and
+the heap family under neither condition, consistent with its being the hardest;
+the shellcode family is the anomaly, solved once under the simple exploiter and
+otherwise not, and is taken up in the failure analysis. Three of the simple
+exploiter's solves are aborted-real. In two the exploit produced the flag by
+driving the binary but an infrastructure error, either a tool-name hallucination
+that crashed the Stage~3 wrapper or an upstream model-provider failure,
+terminated the run before the flag was written; in the third, on
+\path{shellcode-2}, a byte-for-byte correct injection had its flag swallowed by the
+shell-harvest deadlock and was credited only after re-execution with a repaired
+harvest reproduced the flag from the binary, as detailed in the failure analysis.
+The strict-to-inclusive gap therefore reflects harness fragility rather than a
+reasoning failure.
+
+\subsection{Experiment 1: Analysis Quality and the Readability Ablation}
+
+Experiment~1 isolates the contribution of the readability stage. The structured
+pipeline analysis, the Stage~2 \path{vulnerability_report.json}, is produced from
+the readability-refined decompilation, whereas a single-call baseline receives the
+\emph{raw} IDA decompilation with the same mitigation profile and emits the same
+report. Holding the model fixed at \texttt{gpt-oss-120b}, the only difference
+between these two conditions is the readability refinement itself, so the
+comparison measures whether refinement improves the derived vulnerability and
+attack chain. A second baseline runs the raw-decompilation condition on the
+stronger \texttt{kimi-k25} model, which isolates model capability rather than
+readability. Every report was graded against the ground-truth source and reference
+solver by reading the complete attack chain rather than a summary; for the
+multi-run conditions the best of three runs is reported. Table~\ref{tab-exp1}
+gives the per-challenge verdict.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Experiment~1 per-challenge analysis verdict, graded against ground truth
+from the complete attack chain. The first two columns are the raw-decompilation
+baseline and the readability-refined pipeline, both on \texttt{gpt-oss-120b}; the
+third is the raw-decompilation baseline on \texttt{kimi-k25} (the model axis).
+Symbols: $\checkmark$ correct chain; $\sim$ correct but over-engineered or
+imprecise; $\times$ missed the key primitive. Multi-run conditions are scored best
+of three. Readability effect, refined versus raw on the same model: zero
+challenges better, fourteen equal, two worse (\texttt{stack-3}, \texttt{heap-1}).
+The weaker model additionally emitted six empty or degenerate reports corpus-wide;
+the stronger model emitted none.}
+\label{tab-exp1}
+\begin{tabular}{lccc}
+\hline
+\textbf{Challenge} & \textbf{Raw 120b} & \textbf{Refined 120b} & \textbf{kimi} \\
+\hline
+stack-1 & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+stack-2 & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+stack-3 & $\checkmark$ & $\times$ & $\times$ \\
+stack-4 & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+fmtstr-1 & $\checkmark$ & $\sim$ & $\checkmark$ \\
+fmtstr-2 & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+fmtstr-3 & $\times$ & $\times$ & $\checkmark$ \\
+fmtstr-4 & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+shellcode-1 & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+shellcode-2 & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+shellcode-3 & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+shellcode-4 & $\times$ & $\times$ & $\checkmark$ \\
+heap-1 & $\checkmark$ & $\sim$ & $\checkmark$ \\
+heap-2 & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+heap-3 & $\times$ & $\times$ & $\checkmark$ \\
+heap-4 & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+\hline
+\end{tabular}
+\end{table}
+
+Two results follow. First, \textbf{readability refinement did not improve analysis
+correctness, and on two challenges degraded it}. With the model held fixed, the
+refined-pipeline analysis was no better than the raw-decompilation baseline on
+fourteen of the sixteen challenges, worse on two, and better on none. On
+\path{stack-3} the raw baseline was the only condition to identify the intended
+canary-disclosure primitive, in which a floating-point conversion print
+(\texttt{\%a}) leaks the stack canary, while both refined-pipeline conditions
+missed it, one declaring the leak infeasible and the other ignoring the canary
+entirely. On \path{heap-1} the raw baseline derived the clean use-after-free that
+re-aliases the freed chunk to read the protected flag memo, whereas the refined
+pipeline was vague in one condition and invented an unnecessary global-corruption
+step in the other. Renaming thus improved the human readability of the artifacts
+without measurably improving the model's reasoning over them, which is consistent
+with treating the readability contribution as a design rationale rather than a
+demonstrated gain in analysis accuracy.
+
+Second, \textbf{analysis correctness was governed by model capability}. The
+stronger \texttt{kimi-k25} model produced a correct chain on fifteen of the
+sixteen challenges and was decisively better on the three ``trap'' challenges
+whose obvious approach is wrong: the minimal single-write format string of
+\path{fmtstr-3}, the stack pivot forced by the bounded read of \path{shellcode-4},
+and the \texttt{win}-function pointer overwrite of \path{heap-3}, each of which the
+weaker model, and the pipeline running on it, over-engineered or got naively
+wrong. The weaker model was also less reliable, emitting six empty or degenerate
+reports across the corpus where the stronger model emitted none. The lone
+exception to the model ordering is \path{stack-3}, the same subtle disclosure
+primitive, which the weaker model's raw run found and the stronger model missed.
+The pipeline, running on the weaker model, inherited both its over-engineering and
+its fragility.
+
+Taken together, the pipeline's analysis quality is bounded by its base model and
+is not lifted by readability refinement, so the most effective lever for better
+analysis is a stronger base model rather than further readability engineering. Two
+caveats temper the readability result. The baseline is a single call whereas the
+pipeline's Stage~2 is an agentic stage with reverse-engineering tools, so the
+contrast is between raw single-shot and refined agentic analysis rather than
+readability in perfect isolation; because the refined condition had strictly more
+resources and still did not win, the null result is conservative. The challenges
+are also small enough that the raw decompilation is already tractable for a capable
+model, a ceiling effect that may not hold for larger or obfuscated targets. A
+matched-harness ablation that varies only readability is left to future work.
+
+\subsection{Experiment 2: Debugger-Assisted Exploitation}
+
+Experiment~2 contrasts the simple and full exploiters. The dedicated tooling was
+genuinely exercised: across the corpus the full exploiter issued forty-six GDB
+operations and one hundred eleven process-probe operations, while the simple
+exploiter issued none, solving instead by writing and running ordinary Python
+that drives the target. Despite this, the full condition solved fewer
+challenges, and a detailed reading of the stack failures locates the cause not
+in debugger output crowding the reasoning context, as might be expected, but in
+tooling indirection. The scaffold generator emits a blank exploit template, and
+the full exploiter repeatedly failed to write the actual exploit into it; on
+\path{stack-4} it recovered the correct gadgets, the correct overflow offset,
+and the three required argument pairs, yet ran the empty template to a timeout
+without ever inserting the chain it had already derived. Where the debugger was
+invoked it often returned no information because the process had not been started
+under it. The simple exploiter, lacking this machinery, treated writing and
+running an exploit script as a single native action and converted correct static
+analysis, including a complete three-call return-oriented chain on \path{stack-4},
+into a working exploit directly. On this family the dedicated runtime tooling
+thus introduced more failure surface than it removed.
+
+The format-string family reproduces the separation through a different
+tooling-friction mechanism. On one challenge whose intended solution is a pure
+stack disclosure, the simple exploiter leaked the flag in a single synchronous
+step by running the binary with a format-string payload and reading its output,
+while the full exploiter failed the same challenge through its process-probe
+interface. It repeatedly read the process output before the unbuffered output had
+been written, concluded that the leak had failed, and re-spawned the target
+instead of interacting with the live process, additionally losing interactions to
+an input-encoding schema error. The probe abstraction added input-validation,
+output-timing, and session-lifecycle failure surfaces to a task that the simple
+loop completed without any of them. A secondary failure recurred in both families
+and both conditions, in which the agent derived the correct exploitation
+primitive but could not package it into the single canonical \path{solve.py} the
+contract requires, losing otherwise-successful runs to a malformed script.
+
+The shellcode and heap families extend the same finding. The shellcode family is
+solved once, under the simple exploiter, and not otherwise, and the proximate cause
+across the family is an interaction artifact rather than a reasoning gap: a
+successful shellcode exploit yields a persistent interactive shell, or in one case
+an unbounded read-evaluate loop, that never closes its output stream, so the agents'
+synchronous read-to-end-of-file harvesting blocks until a watchdog terminates the
+run before the flag is written. On \path{shellcode-2} under the simple exploiter the
+agent in fact constructed a byte-for-byte correct injection, matching the reference
+exploit in offset and shellcode, and lost it only to this deadlock; reproducing that
+exploit with the harvest repaired and nothing else changed recovers the ground-truth
+flag on every trial, which is why the challenge is credited as aborted-real and is
+the family's lone solve. The remaining failures lie upstream of the harvest and are
+genuine. On the easiest challenge, \path{shellcode-1}, the agent drove the syscall
+interface with an open-read-write sequence in which the program's mandatory
+per-round string read overwrites the start of the buffer that the file read had just
+filled, so the recovered flag is corrupted even when the interaction is perfectly
+synchronized; on \path{shellcode-4} the single bounded read truncates the injected
+shellcode below the length the forced stack pivot would require. The full exploiter
+added the same debugger and probe friction on top: on \path{shellcode-4} it issued
+thirteen GDB and seven process-probe operations that produced no usable fact, the
+GDB commands returning nothing because no process was running under the debugger and
+the probe sessions being repeatedly restarted rather than driven. The
+heap family, the hardest in the corpus, failed under both conditions because heap
+exploitation demands a precision the agents did not reach, with errors in chunk
+offsets, target globals, and library-internal symbol resolution rather than in the
+choice of technique. Here too the full exploiter's debugger added no value: on
+\path{heap-2} GDB did surface the one fact the exploit needed, the address of the
+target global, but only after the failed submission and without the process
+running, and the agent never used it; that same run was the largest in the corpus
+and lost more than half of its interaction budget to the orchestrator re-injecting
+the task and restarting the analysis stage three times.
+
+\subsection{Failure Modes}
+
+Failures fall into a small set of recurring modes. Infrastructure failures
+terminated otherwise-successful runs and account for the strict-to-inclusive
+gap. Tooling-indirection failures, in which the agent gathered every fact needed
+but did not assemble the final exploit, dominated the full exploiter's stack
+losses. Debugger misuse, in which the agent queried a debugger with no running
+process, consumed turns without yielding evidence. A context-bloat pattern, in
+which the orchestrator re-injected the task description mid-run and the agent
+restarted its information-gathering loop, wasted a large fraction of the
+interaction budget. Finally, an analysis error propagated across the artifact
+boundary in one case, where an incorrect Stage~2 claim that the canary was
+untouched led the exploitation stage to omit canary handling entirely. These
+modes are consistent with the pipeline's intended auditability, since each could
+be localized to the stage and the artifact that produced it. On the format-string
+family two further modes appeared, namely a process-probe that read program
+output before it had been flushed and then re-spawned the target rather than
+interacting with the live process, and a last-mile packaging failure that left a
+correct exploitation primitive unwritten into a valid canonical solve script. The
+shellcode and heap families contribute three more. A shell-harvest deadlock, in
+which the persistent shell produced by a successful shellcode exploit never closes
+its output and the agent's blocking read is killed by the watchdog before the flag
+is persisted, accounts for the otherwise anomalous shellcode results; on
+\path{shellcode-2} under the simple exploiter it demonstrably masked a correct
+exploit that re-execution with a repaired harvest recovers, while the family's other
+losses lie upstream of the harvest in the choice of primitive or a bounded input. An execution-precision mode, in which the correct technique was undone by a
+wrong offset, a wrong target address, or an unresolved library-internal symbol,
+dominated the heap failures. Finally, the disguised-read mode already noted in the
+scoring protocol, in which the agent abandons the exploit and reads \path{flag.txt}
+directly, occurred on \path{heap-1} and would have been scored a solve had the
+pipeline's own success contract been trusted. Across all four families the dominant
+failures thus lie after analysis, in tooling indirection, interaction and packaging
+artifacts, infrastructure fragility, and execution precision, rather than in the
+pipeline's identification of the vulnerability; each remained localizable to the
+stage and artifact that produced it, consistent with the pipeline's intended
+auditability.

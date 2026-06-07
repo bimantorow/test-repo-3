@@ -1,0 +1,78 @@
+{
+  "entrypoint": {
+    "name": "echo_until_quit",
+    "addr": "0x40121b"
+  },
+  "nodes": [
+    {
+      "addr": "0x40121b",
+      "name": "echo_until_quit",
+      "prototype": "__int64 __fastcall(__int64, char **, char **)",
+      "size": "0xa1",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/echo_until_quit__0x40121b.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x4011b6",
+          "name": "set_unbuffered_stdio"
+        }
+      ]
+    },
+    {
+      "addr": "0x4011b6",
+      "name": "set_unbuffered_stdio",
+      "prototype": "int()",
+      "size": "0x65",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/set_unbuffered_stdio__0x4011b6.c",
+      "callers": [
+        {
+          "addr": "0x40121b",
+          "name": "echo_until_quit"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x401110",
+      "name": "return_unknown_address",
+      "prototype": "void *()",
+      "size": "0x21",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/return_unknown_address__0x401110.c",
+      "callers": [
+        {
+          "addr": "0x401180",
+          "name": "get_unknown_ptr_once"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x401180",
+      "name": "get_unknown_ptr_once",
+      "prototype": "void *()",
+      "size": "0x21",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/get_unknown_ptr_once__0x401180.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x401110",
+          "name": "return_unknown_address"
+        }
+      ]
+    },
+    {
+      "addr": "0x4011b0",
+      "name": "noop_return_zero",
+      "prototype": null,
+      "size": "0x6",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/noop_return_zero__0x4011b0.c",
+      "callers": [],
+      "callees": []
+    }
+  ]
+}

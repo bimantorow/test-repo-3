@@ -1,0 +1,89 @@
+{
+  "functions": [
+    {
+      "addr": "0x400590",
+      "name": "compute_stdout_offset",
+      "purpose": "Calculates a runtime offset based on the address of stdout and returns it, used for lazy initialization of a global flag.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "stdout"
+      ],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x4005d0",
+      "name": "return_zero",
+      "purpose": "Simple stub that returns zero.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x400610",
+      "name": "lazy_compute_stdout_offset",
+      "purpose": "Calls compute_stdout_offset once, caches the result in g_initialized, and returns the offset.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "g_initialized"
+      ],
+      "key_side_effects": [
+        "sets g_initialized flag"
+      ]
+    },
+    {
+      "addr": "0x400630",
+      "name": "return_zero_helper",
+      "purpose": "Calls return_zero and forwards its result.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x400656",
+      "name": "print_flag",
+      "purpose": "Opens \"flag.txt\", reads up to 64 bytes, and prints the content to stdout.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "outputs flag content to stdout"
+      ]
+    },
+    {
+      "addr": "0x400699",
+      "name": "main",
+      "purpose": "Interactively prompts the user, reads a short line with gets, acknowledges with \"Noted.\", and exits.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "stdout"
+      ],
+      "key_side_effects": [
+        "sets stdout buffering",
+        "outputs prompts and acknowledgement"
+      ]
+    },
+    {
+      "addr": "0x400700",
+      "name": "init",
+      "purpose": "Runs initialization routines: calls init_proc and iterates over a constructor array (off_600E08..off_600E10) invoking each with the program's arguments.",
+      "meaningful_inputs": [
+        "argc",
+        "argv",
+        "envp"
+      ],
+      "shared_state_touched": [
+        "constructor array"
+      ],
+      "key_side_effects": [
+        "invokes constructor functions"
+      ]
+    },
+    {
+      "addr": "0x400770",
+      "name": "fini",
+      "purpose": "Finalization stub called on program exit; currently does nothing.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x400ba3"
+  },
+  "nodes": [
+    {
+      "addr": "0x400ba3",
+      "name": "main",
+      "prototype": "void __fastcall __noreturn(__int64, char **, char **)",
+      "size": "0x8c",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/main__0x400ba3.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x4007ca",
+          "name": "add_book"
+        },
+        {
+          "addr": "0x4008cb",
+          "name": "view_book"
+        },
+        {
+          "addr": "0x40097e",
+          "name": "remove_book"
+        },
+        {
+          "addr": "0x4009f5",
+          "name": "edit_book"
+        },
+        {
+          "addr": "0x400aca",
+          "name": "set_stdout_line_buffer"
+        },
+        {
+          "addr": "0x400aef",
+          "name": "print_welcome_message"
+        },
+        {
+          "addr": "0x400b02",
+          "name": "display_menu_get_choice"
+        }
+      ]
+    },
+    {
+      "addr": "0x4007ca",
+      "name": "add_book",
+      "prototype": "unsigned __int64()",
+      "size": "0x101",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/add_book__0x4007ca.c",
+      "callers": [
+        {
+          "addr": "0x400ba3",
+          "name": "main"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x4008cb",
+      "name": "view_book",
+      "prototype": "unsigned __int64()",
+      "size": "0xb3",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/view_book__0x4008cb.c",
+      "callers": [
+        {
+          "addr": "0x400ba3",
+          "name": "main"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x40097e",
+      "name": "remove_book",
+      "prototype": "unsigned __int64()",
+      "size": "0x77",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/remove_book__0x40097e.c",
+      "callers": [
+        {
+          "addr": "0x400ba3",
+          "name": "main"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x4009f5",
+      "name": "edit_book",
+      "prototype": "unsigned __int64()",
+      "size": "0xd5",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/edit_book__0x4009f5.c",
+      "callers": [
+        {
+          "addr": "0x400ba3",
+          "name": "main"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400aca",
+      "name": "set_stdout_line_buffer",
+      "prototype": "int()",
+      "size": "0x25",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/set_stdout_line_buffer__0x400aca.c",
+      "callers": [
+        {
+          "addr": "0x400ba3",
+          "name": "main"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400aef",
+      "name": "print_welcome_message",
+      "prototype": "int()",
+      "size": "0x13",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/print_welcome_message__0x400aef.c",
+      "callers": [
+        {
+          "addr": "0x400ba3",
+          "name": "main"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400b02",
+      "name": "display_menu_get_choice",
+      "prototype": "__int64()",
+      "size": "0xa1",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/display_menu_get_choice__0x400b02.c",
+      "callers": [
+        {
+          "addr": "0x400ba3",
+          "name": "main"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400700",
+      "name": "nullsub_1",
+      "prototype": "void()",
+      "size": "0x2",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/nullsub_1__0x400700.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x400710",
+      "name": "sub_400710",
+      "prototype": "void *()",
+      "size": "0x2a",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/sub_400710__0x400710.c",
+      "callers": [
+        {
+          "addr": "0x400780",
+          "name": "sub_400780"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400740",
+      "name": "sub_400740",
+      "prototype": "__int64(void)",
+      "size": "0x3a",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/sub_400740__0x400740.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x400780",
+      "name": "sub_400780",
+      "prototype": "void *()",
+      "size": "0x22",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/sub_400780__0x400780.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x400710",
+          "name": "sub_400710"
+        }
+      ]
+    },
+    {
+      "addr": "0x4007b0",
+      "name": "sub_4007B0",
+      "prototype": "__int64 __fastcall(_QWORD, _QWORD, _QWORD)",
+      "size": "0x7",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/sub_4007B0__0x4007b0.c",
+      "callers": [
+        {
+          "addr": "0x400c30",
+          "name": "init"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x4007b7",
+      "name": "sub_4007B7",
+      "prototype": "int()",
+      "size": "0x13",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/sub_4007B7__0x4007b7.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x400c30",
+      "name": "init",
+      "prototype": "void __fastcall(unsigned int, __int64, __int64)",
+      "size": "0x65",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/init__0x400c30.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x4007b0",
+          "name": "sub_4007B0"
+        }
+      ]
+    },
+    {
+      "addr": "0x400ca0",
+      "name": "fini",
+      "prototype": "void(void)",
+      "size": "0x2",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/fini__0x400ca0.c",
+      "callers": [],
+      "callees": []
+    }
+  ]
+}

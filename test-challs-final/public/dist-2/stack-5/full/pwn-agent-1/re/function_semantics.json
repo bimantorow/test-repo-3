@@ -1,0 +1,36 @@
+{
+  "functions": [
+    {
+      "addr": "0x400500",
+      "name": "_dl_relocate_static_pie",
+      "purpose": "No\u2011op placeholder for static PIE relocation",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x4005b7",
+      "name": "set_stdout_unbuffered",
+      "purpose": "Configures stdout to be unbuffered via setvbuf",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "__bss_start"
+      ],
+      "key_side_effects": [
+        "calls setvbuf"
+      ]
+    },
+    {
+      "addr": "0x4005dc",
+      "name": "print_greeting_and_read_input",
+      "purpose": "Prints a greeting and reads a line of input into a local buffer",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls set_stdout_unbuffered",
+        "calls puts",
+        "calls unsafe gets"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x4011b6"
+  },
+  "nodes": [
+    {
+      "addr": "0x4011b6",
+      "name": "main",
+      "prototype": "int __fastcall(int argc, const char **argv, const char **envp)",
+      "size": "0xde",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/main__0x4011b6.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x401100",
+      "name": "_dl_relocate_static_pie",
+      "prototype": null,
+      "size": "0x5",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/dl_relocate_static_pie__0x401100.c",
+      "callers": [],
+      "callees": []
+    }
+  ]
+}

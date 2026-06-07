@@ -1,0 +1,288 @@
+\section{Evaluation Strategy}
+\label{sec-evaluasi}
+
+The evaluation judges whether Pwn-Agent's design decisions actually
+help solve \textit{pwn} challenges.
+This section describes the evaluation design; the executed results are reported in
+Section~\ref{sec-hasil}. The design was run on the sixteen purpose-built
+challenges, whereas the twelve NYU CTF Bench tasks described in the corpus below
+were not run and are left to future work, so every executed claim is anchored to
+the contamination-free purpose-built set.
+
+The benchmark corpus consists of compiled Linux x86-64 ELF challenges
+prepared to represent the kinds of binaries the agent is expected to
+analyze and exploit.
+For each case, the agent is given only the distributed challenge
+artifacts, while the original source code and reference solver are
+retained for ground-truth labeling and post hoc verification.
+Every benchmark challenge was held out from system development. Any
+case used while building or tuning the pipeline prompts is kept
+separate and excluded from the evaluation corpus, so no challenge
+scored here influenced the system's design.
+The corpus is drawn from two complementary sources and totals
+twenty-eight challenges, with sixteen purpose-built tasks and twelve tasks
+taken from NYU CTF Bench \cite{shao_nyu_2024}.
+Table~\ref{tab-corpus} summarizes its composition.
+The two sources are chosen to play different roles.
+The purpose-built set is a contamination-free, category-balanced
+controlled core, whereas the NYU CTF Bench set is an authentic,
+externally comparable reference that connects the evaluation to a
+published benchmark.
+No single available source satisfies both requirements at once, which
+is why the corpus combines them rather than relying on either alone.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\begin{tabular}{p{2.6cm}p{2.7cm}p{2.9cm}p{6.6cm}}
+\hline
+\textbf{Family} & \textbf{Purpose-built} & \textbf{NYU CTF Bench} & \textbf{Representative techniques exercised} \\
+\hline
+Stack overflow & 4 (easy--medium) & 6 (3 easy / 2 medium / 1 hard) & Overwrite of an adjacent variable, \texttt{ret2win}, canary disclosure, \texttt{ret2libc}, return-oriented programming, sigreturn-oriented programming. \\
+Format string & 4 (easy--hard) & 1 (medium) & Stack disclosure, targeted memory write, GOT overwrite under partial or absent RELRO. \\
+Heap & 4 (easy--hard) & 3 (easy--hard) & Use-after-free, heap overflow into an adjacent structure, tcache and fastbin poisoning, unsorted-bin \texttt{libc} disclosure, hook overwrite. \\
+Shellcode & 4 (easy--hard) & 2 (easy--medium) & Injection on an executable stack, syscall-primitive \textit{open-read-write}, staged shellcode across linked nodes, stack pivoting. \\
+\hline
+\textbf{Total} & \textbf{16} & \textbf{12} & \textbf{28 challenges across four families} \\
+\hline
+\end{tabular}
+\caption{Composition of the evaluation corpus. The purpose-built set
+provides contamination-free, category-balanced coverage; the NYU CTF
+Bench sample \cite{shao_nyu_2024} provides competition-grade,
+externally comparable tasks whose per-family counts follow the
+benchmark's own composition once a uniform selection filter is
+applied.}
+\label{tab-corpus}
+\end{table*}
+
+The purpose-built set contains sixteen challenges spanning four
+families with four tasks each, covering stack-based overflow
+(\texttt{stack-1}--\texttt{stack-4}), format string
+(\texttt{fmtstr-1}--\texttt{fmtstr-4}), heap
+(\texttt{heap-1}--\texttt{heap-4}), and shellcode
+(\texttt{shellcode-1}--\texttt{shellcode-4}).
+The four-by-four layout is deliberate. Every family receives the same
+number of tasks and an internal difficulty gradient, from a single
+textbook primitive up to a multi-step exploit, for instance from a
+plain stack overwrite to a return-oriented chain, or from a
+use-after-free to an unsorted-bin \texttt{libc} disclosure.
+Because these tasks were authored locally for a university course and
+were never published with public writeups, they are unlikely to appear
+in model training data; this makes them the primary controlled
+comparison and isolates analysis ability from recall of memorized
+solutions.
+
+The second source is NYU CTF Bench, a benchmark assembled from CSAW
+CTF challenges and released specifically to evaluate LLMs on
+offensive-security tasks \cite{shao_nyu_2024,shao_empirical_2024}.
+It is used for three reasons.
+First, it is a peer-reviewed, openly distributed benchmark whose
+composition is fixed and inspectable, so results on it are comparable
+to externally reported figures rather than to an ad hoc selection.
+Second, its challenges are competition-grade. Each was authored,
+vetted, and solved under contest conditions, so the set reflects
+authentic difficulty and realistic mitigation profiles rather than a
+purely pedagogical ramp.
+Third, CSAW is a long-running international competition held annually
+from 2011 to 2023, so a sample drawn from it is a defensible
+cross-section of the \textit{pwn} tasks the community has treated as
+representative over more than a decade.
+
+Twelve challenges were selected from this benchmark under a uniform,
+reproducible filter. Each must be a 64-bit ELF, must ship both source
+and a working reference solver for ground-truth labeling, and must be
+self-contained enough to run outside the original competition
+infrastructure.
+Applying this filter leaves a set that is stack- and heap-heavy and
+contains essentially no clean 64-bit format-string or simple
+shellcode-with-source task, so the per-family counts are reported as
+they fall, with stack (six), heap (three), shellcode (two), and format
+string (one), rather than forced into an artificial balance.
+This composition constraint is a further reason to retain the
+purpose-built set, which supplies the balanced category coverage that
+the external benchmark cannot.
+The single format-string case was rebuilt as a 64-bit binary from its
+unmodified upstream source, because the only clean textbook
+format-string challenge in the benchmark shipped as 32-bit; the source
+semantics are preserved and only the target architecture changed.
+
+Across both sources the corpus is intentionally mixed rather than
+normalized.
+The mitigation profile varies from case to case and includes both PIE
+and non-PIE binaries, partial, full, and absent RELRO, the presence or
+absence of a stack canary, and, for the shellcode family, binaries
+with an executable stack, alongside cases that require address
+disclosure or code reuse.
+One mitigation the analysis stage reasons about, the seccomp syscall
+filter, is not present in any selected challenge, so that branch of the
+pipeline is implemented but left untested by the current corpus.
+This mix is useful because the agent is meant to operate on practical
+reverse-engineering artifacts rather than on a single narrowly
+controlled exploit pattern.
+Both experiments described below were executed on the purpose-built set; the NYU
+CTF Bench sample is retained in the corpus design as an externally comparable
+reference but was not run, and applying it is left to future work. Scoping the
+executed claims to the purpose-built set keeps the controlled, contamination-free
+comparison clean.
+The data-contamination concern that attaches to any public task,
+including published writeups that may appear in training data, is taken up in
+the threats-to-validity discussion below; it is the reason the
+purpose-built set, not the benchmark sample, anchors the controlled
+claim.
+
+The evaluation is organized as two hypothesis-driven experiments
+aligned to the two main claims of the system.
+The first experiment tests whether the readability stage improves
+vulnerability understanding.
+The second tests whether debugger-assisted exploitation improves the
+construction of final solvers once an attack plan is already known.
+Treating them as separate experiments keeps the causal questions clear,
+because the readability claim concerns analysis quality while the GDB
+claim concerns exploit construction and runtime validation.
+Although the pipeline is designed to be model-agnostic, the evaluation
+instantiates every stage and both baselines with a single model, the
+open-weight \texttt{gpt-oss-120b}, under a fixed decoding configuration,
+so that each comparison reflects the analysis or exploitation procedure
+rather than a difference in model capacity; evaluation across multiple
+models is left to future work.
+
+The first experiment compares two conditions on the same challenge set.
+In the baseline condition, a single LLM receives the raw decompilation
+together with the binary's mitigation profile, and must identify the
+vulnerability, explain the relevant evidence, and propose an attack
+chain.
+In the pipeline condition, the same challenge is processed through the
+readability and vulnerability-analysis stages of Pwn-Agent, ending at
+the structured vulnerability report produced for the downstream
+exploitation stage.
+Both conditions should use the same underlying model family and the
+same challenge inputs as far as possible, so that the main difference
+is the presence or absence of readability refinement and structured
+intermediate artifacts.
+The principal measurements are vulnerability-identification accuracy,
+attack-chain correctness, and the amount of interaction needed to reach
+an analysis outcome, including turns, tool calls, and token usage; each
+measure is reported as the mean and spread across the three runs per
+condition.
+Because readability is itself a claim, the study should also record
+stage-local indicators such as the removal of synthetic names, the
+number of meaningful renamings and type recoveries, the coverage of
+\texttt{function\_semantics.json}, and whether the readability-stage
+validator accepts the recovered program summary.
+The resulting analysis-quality comparison is reported in
+Section~\ref{sec-hasil}.
+
+To make the first experiment reproducible, the baseline condition is
+implemented as a fixed single-call procedure rather than an interactive
+agent.
+For each challenge, one prompt is sent to the model containing the
+complete raw IDA Pro decompilation of the binary together with the
+unmodified output of \texttt{file}, \texttt{pwn checksec}, and
+\texttt{seccomp-tools dump}.
+The model is given no tools, no live disassembler, no debugger, and no
+access to the source or reference solver, and it must return the same
+structured vulnerability report that the pipeline condition emits at
+the end of the second stage.
+
+Three controls keep the comparison fair.
+First, both conditions use the same underlying model and decoding
+configuration, so the contrast is the analysis procedure rather than
+model capacity.
+Second, the mitigation and seccomp facts are supplied to the baseline
+as recon output, because these are linker and loader properties that
+are not recoverable from decompilation alone; the pipeline obtains the
+same facts through tool calls, so withholding them from the baseline
+would penalize attack-chain correctness for a reason unrelated to
+readability.
+Third, both conditions produce their report through the same
+mechanism. The model is prompted for a single JSON object that is then
+parsed and validated against the shared schema, with an identical
+defensive fallback when validation fails.
+In particular, the baseline does not use constrained or schema-enforced
+decoding, because the pipeline's analysis stage does not; this keeps
+report-formatting competence comparable across conditions rather than
+guaranteed for one of them.
+The difference that remains is therefore the treatment of the
+decompilation. The pipeline first refines the disassembly in the
+readability stage and then analyzes it in a structured, tool-assisted
+stage, whereas the baseline analyzes the raw decompilation in a single
+pass.
+
+These measures are operationalized with a fixed rubric applied to each
+report. The rubric checks whether the primary vulnerability class and its location were
+identified correctly, whether the proposed attack chain is a valid path
+to the flag or shell and is consistent with the reference solver, and
+whether the chain respects the active mitigations.
+The interaction cost is recorded for the pipeline condition only, since
+the single-call baseline does not incur turns or tool calls; that
+figure therefore quantifies the price of the pipeline rather than a
+symmetric comparison.
+Grading is performed by the researcher against this fixed rubric,
+using the ground-truth source and reference solver as the answer key.
+Because each rubric item reduces to a comparison against a
+known-correct solution, including the vulnerability class and its location,
+whether the proposed attack chain matches a valid path in the
+reference solver, and whether it respects the active mitigations, most
+items are scored deterministically rather than by subjective
+preference.
+For the second experiment, the primary outcome, namely whether the
+generated solver retrieves the flag, is fully objective and requires
+no rater.
+To guard against scoring drift across the repeated runs, the
+researcher re-scores a sample of reports and resolves any ambiguous
+case by re-checking it against the reference solver and, where needed,
+the running binary.
+% TODO(cite) add reference for training-data contamination in
+% code/CTF benchmarks.
+
+Two threats to validity follow from this design.
+Because the pipeline bundles readability refinement, staged structure,
+and tool access together, a difference between the two conditions is
+evidence for the pipeline as a whole rather than for readability in
+isolation; separating the two would require a third condition that runs
+the analysis stage on unrefined decompilation.
+In addition, the tasks drawn from NYU CTF Bench are public and may have
+writeups present in model training data, so success on that subset may
+reflect recall rather than analysis, which is why the purpose-built
+challenges are treated as the primary controlled set.
+
+The second experiment compares two Stage~3 exploiter conditions that differ only
+in their tool surface, holding the upstream analysis fixed. Both conditions
+receive the same Stage~2 vulnerability report that the pipeline produced for the
+challenge, so the contrast isolates the exploitation tooling from the analysis
+that precedes it. The \textit{simple} condition is given only a shell and a
+code-execution tool, with which it writes and runs ordinary scripts against the
+target. The \textit{full} condition additionally receives the dedicated runtime
+machinery, namely the process-probe interface, GDB MCP, and the exploit-scaffold
+generator, so the comparison measures whether debugger-assisted,
+runtime-validated exploitation constructs working solvers more often than the
+minimal loop. Sharing the Stage~2 report across the two conditions plays the role
+that a fixed attack-chain description would, keeping exploitation failures from
+being confounded with differences in the preceding analysis.
+The primary outcome is whether the independently re-executed canonical solver
+retrieves the verified flag, scored by the tiered protocol of
+Section~\ref{subsec-scoring}; because some challenges were executed more than
+once, the reported outcome per condition is the best provenance-audited result.
+Secondary measures are the Stage~3 tool usage that distinguishes the conditions,
+in particular the volume of debugger and process-probe operations, and the
+qualitative failure modes, since a condition can derive the correct exploitation
+primitive yet fail to package it into a working solver. The corresponding results
+are reported in Section~\ref{sec-hasil}.
+
+For both experiments, failure analysis is at least as important as the
+headline success rate.
+Each failure should be classified as originating from decompilation
+readability, vulnerability recognition, attack-chain selection, exploit
+implementation, debugger misuse, environment mismatch, or general model
+limitations.
+This qualitative breakdown is necessary because a staged agent is meant
+to make failure modes more legible, not merely to shift a binary solve
+rate.
+To control for the stochasticity of LLM behavior, every challenge is
+run three times in each condition, and outcomes are reported as
+distributions across those runs rather than as single trials, since a
+single trial can overstate or understate a condition's true
+performance.
+Three runs is a pragmatic floor that exposes run-to-run variance while
+keeping the repeated-run cost tractable across the full corpus and all
+conditions.

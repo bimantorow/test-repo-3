@@ -1,0 +1,407 @@
+\section{Research Infrastructure}
+
+The software infrastructure on which the \textit{pwn} agent system is
+built consists of CAI, IDA Pro MCP, GDB MCP, and the runtime tools that
+the \textit{Pwn Orchestrator Agent} actually invokes.
+Built-in CAI agents that do not appear in this flow are not counted as
+contributions of this research.
+
+This paper uses the term \textit{agent} for an LLM-backed work unit that
+can reason over a task state, invoke tools, and update its behavior from
+tool or environment feedback \cite{kim_scaling_agent_systems_2026}.
+A \textit{multi-agent pipeline} is therefore not merely a longer prompt
+with role labels, but a system in which more than one such work unit is
+connected through an orchestration policy and explicit information flow.
+The term \textit{harness} refers to the runtime layer surrounding
+model invocations that determines how calls, tools, handoffs, state
+updates, validation gates, and artifact contracts are organized
+\cite{pan_natural_language_harnesses_2026}.
+In Pwn-Agent, the harness is the combination of CAI runner behavior,
+stage wrapper functions, MCP tool surfaces, schema validation, lifecycle
+cleanup, and file-system artifacts that constrain how each LLM-backed
+agent can act.
+This view is consistent with the broader push toward declarative, typed
+LLM pipelines whose components communicate through explicit interfaces
+rather than ad-hoc string outputs \cite{khattab_dspy_2024}.
+
+The term \textit{compacted handoff} refers to how information crosses
+stage boundaries in this pipeline.
+Each agent's working context fills with exploration trace, including tool-call
+returns, intermediate reasoning, re-decompilation output, debugger
+reads, and other details that are only locally useful and would be noise to
+the next agent.
+At the stage boundary, the agent compacts that trace into a
+structured file covering only the facts the next stage must act on.
+Stage~1's IDA renaming and type recovery may run for hundreds of tool
+calls, for instance, yet the file that hands off to Stage~2 records
+only the final renamed call graph and per-function semantic summary;
+the intermediate IDA edits and rollbacks do not cross.
+The next stage starts a fresh context and reads that file in place of
+the prior conversation.
+The mechanism therefore combines \textit{compaction}, where a long
+working trace is reduced to a small structured summary, with
+\textit{handoff}, where a file rather than chat history serves as the
+medium of inter-stage communication.
+This usage matches the finding that longer contexts and irrelevant
+context both degrade LLM reasoning
+\cite{liu_lost_2024,shi_distracted_2023}.
+
+\subsection{Cybersecurity AI}
+
+Cybersecurity AI (CAI) is an open-source framework for building
+LLM-based cybersecurity agents
+\cite{aliasrobotics_cai_2025,mayoralvilches_cai_2025}.
+CAI provides abstractions for agents, tools, multi-agent patterns,
+execution tracing, guardrails, and human-in-the-loop support.
+In the present work, CAI is used as baseline infrastructure so that
+development can focus on \textit{pwn} agent design rather than on
+building an agent framework from scratch.
+
+The CAI architecture is described in its project documentation through
+the core pillars \textit{Agents}, \textit{Tools}, \textit{Handoffs},
+\textit{Patterns}, \textit{Turns}, \textit{Tracing}, \textit{Guardrails},
+and HITL \cite{aliasrobotics_cai_2025}.
+Figure~\ref{fig-cai-architecture} summarizes the relations among these
+pillars following the official CAI documentation.
+\textit{Agents} define the behavior of LLM-driven work units.
+\textit{Tools} give agents the ability to act on the environment.
+\textit{Handoffs} and \textit{Patterns} govern coordination across agents.
+\textit{Turns} represent interaction cycles until an agent completes its
+action. \textit{Tracing} and \textit{Guardrails} support observability
+and limit risky behavior.
+This structure fits the needs of the present work because \textit{pwn}
+requires the coordination of several specialized capabilities rather
+than a single monolithic conversation.
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.85\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\scriptsize,
+    >=Latex,
+    pillar/.style={draw, rounded corners=2pt, thick, fill=blue!8,
+        minimum width=2.0cm, minimum height=0.85cm, align=center},
+    pillarsec/.style={draw, rounded corners=2pt, thick, fill=blue!4,
+        minimum width=2.0cm, minimum height=0.85cm, align=center},
+    external/.style={draw, rounded corners=2pt, thick, fill=red!6, dashed,
+        minimum width=1.9cm, minimum height=0.85cm, align=center},
+    tool/.style={draw, rounded corners=2pt, thick, fill=green!8,
+        minimum width=1.7cm, minimum height=0.65cm, align=center,
+        font=\tiny\ttfamily},
+    biarr/.style={<->, thick},
+    arr/.style={->, thick}
+]
+
+% Top row, HITL <-> Turns
+\node[pillar] (handoffs) {Handoffs};
+\node[pillar, left=10mm of handoffs] (patterns) {Patterns};
+\node[pillar, right=10mm of handoffs] (agents) {Agents};
+\node[external, right=10mm of agents] (llms) {LLMs};
+
+% HITL/Turns row above
+\node[pillar, above=10mm of handoffs, xshift=-12mm] (hitl) {HITL};
+\node[pillarsec, right=14mm of hitl] (turns) {Turns};
+
+% Lower row
+\node[pillarsec, below=10mm of patterns] (extensions) {Extensions};
+\node[pillarsec, below=10mm of handoffs] (tracing) {Tracing};
+\node[pillar, below=10mm of agents] (tools) {Tools};
+\node[pillar, below=10mm of llms] (guardrails) {Guardrails};
+
+% Bottom-row example built-in tools
+\node[tool, below=14mm of tools, xshift=-28mm] (linuxcmd) {LinuxCmd};
+\node[tool, right=3mm of linuxcmd] (websearch) {WebSearch};
+\node[tool, right=3mm of websearch] (code) {Code};
+\node[tool, right=3mm of code] (sshtunnel) {SSHTunnel};
+
+\coordinate (toolsjunction) at ($(tools.south)+(0,-6mm)$);
+
+% Top arrows
+\draw[biarr] (hitl) -- (turns);
+\draw[arr] (hitl) -- (handoffs);
+% Middle horizontal
+\draw[biarr] (patterns) -- (handoffs);
+\draw[biarr] (handoffs) -- (agents);
+\draw[biarr] (agents) -- (llms);
+% Vertical
+\draw[biarr] (handoffs) -- (tracing);
+\draw[arr] (agents) -- (tools);
+% Lower horizontal
+\draw[biarr] (extensions) -- (tracing);
+\draw[biarr] (tools) -- (guardrails);
+% Tools fan-out
+\draw[thick] (tools.south) -- (toolsjunction);
+\draw[arr] (toolsjunction) -| (linuxcmd.north);
+\draw[arr] (toolsjunction) -| (websearch.north);
+\draw[arr] (toolsjunction) -| (code.north);
+\draw[arr] (toolsjunction) -| (sshtunnel.north);
+
+\end{tikzpicture}
+}%
+\caption{The Cybersecurity AI (CAI) architecture that serves as the
+baseline infrastructure for Pwn-Agent. The eight core pillars
+(\textit{Agents}, \textit{Tools}, \textit{Handoffs}, \textit{Patterns},
+\textit{Turns}, \textit{Tracing}, \textit{Guardrails}, and HITL) govern
+agent behavior, coordination, and oversight. The LLMs component
+(dashed box) sits outside CAI and is reached through the model
+interface. \textit{Tools} holds a built-in capability library, for
+example \texttt{LinuxCmd}, \texttt{WebSearch}, \texttt{Code}, and
+\texttt{SSHTunnel}, that agents can invoke as needed. Pwn-Agent adds
+\textit{pwn}-specific capabilities through the MCP servers described
+in the following subsections. Adapted from the CAI project
+documentation~\cite{aliasrobotics_cai_2025}.}
+\label{fig-cai-architecture}
+\end{figure*}
+
+In the implementation built for this work, an agent is defined as an
+object carrying a name, a description, an instruction set, a model, a
+tool list, an MCP-server list, and a structured output schema where
+required.
+Agent instructions are loaded from a prompt file, while tools may
+originate from local Python functions, CAI built-in tools, or MCP
+servers.
+Agent execution proceeds through the CAI runner, so an agent can be
+run directly or wrapped as a tool for use by another agent.
+
+The agents and tools that make up the \textit{pwn} pipeline were
+developed as a contribution of this work on top of the CAI
+infrastructure.
+The \textit{Pwn Orchestrator Agent}, \textit{Readability Improver
+Agent}, \textit{Vulnerability Attack Chain Agent}, and \textit{Pwn
+Exploiter Agent} do not exist in the upstream CAI repository; all four
+are designed specifically for the \textit{pwn} domain and implemented
+in this research project.
+Stage tools such as \texttt{run\_readability\_stage},
+\texttt{run\_vulnerability\_analysis\_stage}, and
+\texttt{run\_exploit\_stage} are likewise functions defined inside this
+research project; they use the CAI runner to wrap each specialist agent
+as a typed tool with an explicit input/output schema.
+Figure~\ref{fig-cai-pwnagent-boundary} summarizes the boundary between
+components provided by CAI and components added by Pwn-Agent.
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\scriptsize,
+    >=Latex,
+    caibox/.style={draw, rounded corners=3pt, thick, fill=blue!4,
+        inner sep=10pt},
+    pillar/.style={draw, rounded corners=2pt, very thick, fill=blue!8,
+        minimum width=3.0cm, minimum height=0.95cm, align=center},
+    contribAgent/.style={draw, rounded corners=2pt, thick, fill=green!10,
+        minimum width=4.6cm, minimum height=0.7cm, align=center,
+        font=\scriptsize},
+    contribTool/.style={draw, rounded corners=2pt, thick, fill=orange!12,
+        minimum width=3.4cm, minimum height=0.7cm, align=center,
+        font=\scriptsize},
+    contribWrap/.style={draw, rounded corners=2pt, thick, fill=yellow!18,
+        minimum width=5.0cm, minimum height=0.7cm, align=center,
+        font=\scriptsize\ttfamily},
+    external/.style={draw, rounded corners=2pt, thick, dashed,
+        fill=cyan!8, minimum width=3.4cm, minimum height=0.95cm,
+        align=center, font=\scriptsize},
+    boundary/.style={draw, rounded corners=4pt, very thick, dashed,
+        color=orange!70!black, inner sep=8pt},
+    externalboundary/.style={draw, rounded corners=4pt, very thick, dashed,
+        color=cyan!55!black, inner sep=8pt},
+    arr/.style={->, thick}
+]
+
+% Top, CAI pillars row
+\node[pillar] (caiAgents) {Agents};
+\node[pillar, right=14mm of caiAgents] (caiTools) {Tools};
+\node[pillar, right=14mm of caiTools] (caiHandoffs) {Handoffs / Runner};
+
+\begin{scope}[on background layer]
+\node[draw, rounded corners=3pt, thick, fill=blue!4, inner sep=10pt,
+    fit=(caiAgents)(caiTools)(caiHandoffs)] (caiwrapper) {};
+\end{scope}
+
+\node[font=\scriptsize\bfseries, text=blue!55!black,
+    anchor=south west]
+    at ([xshift=2mm,yshift=1pt]caiwrapper.north west)
+    {Provided by CAI};
+
+% Middle, third-party MCP servers (integrated, not authored)
+\node[external, below=15mm of caiTools] (idamcp) {%
+IDA Pro MCP\\[-2pt]{\tiny\itshape\cite{mrexodia_ida_pro_mcp_2026}}};
+\node[external, below=2mm of idamcp] (gdbmcp) {%
+GDB MCP\\[-2pt]{\tiny\itshape\cite{stelter_gdb_mcp_2026}}};
+
+\begin{scope}[on background layer]
+\node[externalboundary, fit=(idamcp)(gdbmcp)] (mcpbox) {};
+\end{scope}
+
+\node[font=\scriptsize\bfseries, text=cyan!55!black,
+    anchor=south west]
+    at ([xshift=2mm,yshift=1pt]mcpbox.north west)
+    {Third-party integration};
+
+% Bottom, Pwn-Agent contributions
+\node[contribAgent, below=44mm of caiAgents] (orch) {Pwn Orchestrator Agent};
+\node[contribAgent, below=2mm of orch] (readab) {Readability Improver Agent};
+\node[contribAgent, below=2mm of readab] (vuln) {Vulnerability Attack Chain Agent};
+\node[contribAgent, below=2mm of vuln] (exploit) {Pwn Exploiter Agent};
+
+% Pwn-Agent runtime tool (wrapper around pwntools)
+\node[contribTool, below=44mm of caiTools] (probetool) {Probe / pwntools runtime};
+
+% Pwn-Agent wrapper delegation column
+\node[contribWrap, below=44mm of caiHandoffs] (rs1) {run\_readability\_stage};
+\node[contribWrap, below=2mm of rs1] (rs2) {run\_vulnerability\_analysis\_stage};
+\node[contribWrap, below=2mm of rs2] (rs3) {run\_exploit\_stage};
+
+% Arrows from each CAI pillar to first item in each downstream column
+\draw[arr] (caiAgents) -- (orch.north);
+\draw[arr] (caiTools) -- (idamcp.north);
+\draw[arr] (caiHandoffs) -- (rs1.north);
+
+% Boundary fitting only the items contributed by this research
+\begin{scope}[on background layer]
+\node[boundary, fit=(orch)(exploit)(probetool)(rs1)(rs3)] (boundbox) {};
+\end{scope}
+
+\node[font=\scriptsize\bfseries, text=orange!60!black,
+    anchor=south west]
+    at ([xshift=2mm,yshift=1pt]boundbox.north west)
+    {Pwn-Agent contribution};
+
+\end{tikzpicture}
+}%
+\caption{Three layers of the Pwn-Agent system. The top layer (solid
+blue background) holds the three CAI pillars that this work extends.
+The middle layer (light blue, dashed border) holds two third-party MCP
+servers that are integrated without modification, namely IDA Pro
+MCP~\cite{mrexodia_ida_pro_mcp_2026} and GDB
+MCP~\cite{stelter_gdb_mcp_2026}; both are connected through environment
+configuration and are not a code contribution of this work. The bottom
+layer (orange, dashed border) holds the components implemented as
+research contributions, namely four specialist agents (green), a
+\textit{pwntools}-based runtime wrapper (orange), and three
+stage-delegation wrappers (yellow, \texttt{ttfamily} style). The stage
+wrappers are technically registered as CAI \texttt{function\_tool}s
+whose interior calls \texttt{Runner.run} on the specialist agent rather
+than as native CAI handoffs, so delegation is tighter and the
+input/output contract for each stage can be enforced through Pydantic
+schema validation.}
+\label{fig-cai-pwnagent-boundary}
+\end{figure*}
+
+\subsection{Delegation and Handoff}
+
+CAI supports a formal \textit{handoff} mechanism in which one agent
+transfers control to another through a dedicated tool call.
+In the \textit{pwn} system built for this work, delegation is made
+stricter than free-form inter-agent dialogue.
+The orchestrator invokes specialist agents through stage tools whose
+input shape is explicit and narrow.
+The first stage receives initial input from the user; the second stage
+receives a reference to the reverse-engineering artifact; and the third
+stage receives references to both the reverse-engineering artifact and
+the vulnerability analysis report.
+
+This design was chosen to preserve reproducibility.
+Each stage transition emits a structured artifact that can be reread by
+the researcher or by the next agent, so inter-agent communication is
+not merely text dialogue but a data contract that can be inspected.
+The artifact contract is enforced at each stage boundary through schema
+validation and stage-specific checks. The full list of artifacts and
+their roles is summarized in Table~\ref{tab-pwn-artifact-contract} in
+the next section.
+
+\subsection{IDA Pro MCP}
+
+The \textit{Model Context Protocol} (MCP) is an open standard for
+connecting AI applications to external tools and data sources through
+servers that expose structured capabilities to clients
+\cite{model_context_protocol_2026,anthropic_mcp_2024,openai_agents_mcp_2026}.
+This work uses IDA Pro MCP, an open-source project that exposes IDA Pro
+capabilities through MCP \cite{mrexodia_ida_pro_mcp_2026}.
+IDA Pro is chosen because IDA Pro MCP is mature and
+community-supported, and because the Hex-Rays decompiler delivers the
+high-quality pseudocode needed for binaries that lack debug symbols, a
+strength not yet matched by alternatives such as Ghidra or Binary
+Ninja.
+IDA Pro version 8.3 or later is required, and version 9 is recommended.
+
+The repository documentation states that the server lets MCP clients
+retrieve information from IDA Pro, run analysis operations, and modify
+the IDA database through actions such as renaming, commenting, and
+type application.
+In the research configuration, CAI establishes the MCP connection over
+SSE or standard input/output transport depending on the environment
+and makes the IDA tools available to agents that require reverse
+engineering.
+
+The role of IDA Pro MCP in this work is not merely to provide an
+interactive helper but to turn IDA Pro into a reverse-engineering
+backend callable from the agent pipeline.
+With the MCP server already attached to IDA Pro, the user no longer
+needs to copy pseudocode manually into the LLM conversation.
+The agent can request decompilation and refine symbols and types in
+the IDA database, and the system then exports the function call graph,
+per-function decompilation, semantic summaries, and the first-stage
+artifact summary.
+
+The IDA Pro MCP capabilities used in this work fall into three
+interactive groups and one batch-export group.
+First, navigation and analysis tools locate functions, inspect
+cross-function relations, read disassembly, and obtain decompilation.
+Second, readability tools rename symbols, add comments, and apply more
+meaningful types to functions and variables.
+Third, data-inspection tools read bytes, strings, global values, and
+other information needed to understand program behavior.
+Beyond these three interactive groups, the artifact export phase calls
+three batch tools programmatically. \texttt{callgraph()} constructs the
+function call graph, \texttt{export\_funcs()} exports per-function
+decompilation in JSON, and \texttt{py\_eval()} runs an IDAPython script
+that gathers function metadata from the IDA database.
+These tools are invoked directly by orchestration code rather than by
+an interactive agent, so the results are deterministic and do not
+depend on the conversation session.
+The first stage mainly uses the readability and batch-export
+capabilities, whereas the second stage uses navigation and inspection
+to examine functions directly.
+
+\subsection{GDB MCP}
+
+The exploitation stage uses GDB MCP as a bridge between the agent and
+the debugger.
+This server exposes GDB through MCP with a GDB/MI-based interface, so
+the agent can debug in a structured way \cite{stelter_gdb_mcp_2026}.
+The capabilities used cover creating a debug session, executing GDB
+commands, managing breakpoints, continuing or stopping the process,
+reading the backtrace, inspecting registers and variables, and
+evaluating expressions.
+
+GDB MCP is invoked when the agent needs to answer exploitation
+questions that cannot be settled from static analysis alone, for
+example whether a payload reaches the saved return address, whether a
+crash occurs before RIP control, whether a leak matches the assumed
+libc base, and whether a breakpoint on a particular function or gadget
+is actually hit.
+In this way, debugging becomes an explicit part of agent reasoning
+rather than a manual activity that sits outside the pipeline.
+
+\subsection{Runtime Tools for the Exploitation Stage}
+
+Alongside GDB MCP, the exploitation stage has dedicated runtime tools
+developed as part of this work.
+The probe tool runs the target in a single active session, sends
+input, and returns new output together with the process status through
+an explicit typed field with values \textit{alive}, \textit{complete},
+\textit{timeout}, or \textit{crash}.
+This status is part of the tool's structured response, so the agent
+does not need to infer process state from program output text.
+
+The exploitation stage also provides a tool that creates an
+exploitation script scaffold built on \textit{pwntools} and a tool that
+executes the script.
+The scaffold can incorporate runtime hints, for example the libc
+candidates available in the test environment.
+The script runner returns the raw output of execution so that the
+agent can judge success based on evidence rather than assumption.
+Success is not declared by this tool. The third-stage agent must judge
+execution evidence against the flag output, and the orchestrator confirms
+success only by re-executing the script and recovering the flag.

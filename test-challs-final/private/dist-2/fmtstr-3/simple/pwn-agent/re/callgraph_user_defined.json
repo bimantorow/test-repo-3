@@ -1,0 +1,88 @@
+{
+  "entrypoint": {
+    "name": "fmtstr_main",
+    "addr": "0x8d0"
+  },
+  "nodes": [
+    {
+      "addr": "0x8d0",
+      "name": "fmtstr_main",
+      "prototype": "__int64 __fastcall(int, char **, char **)",
+      "size": "0xbc",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/fmtstr_main__0x8d0.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x7d0",
+      "name": "deregister_tm_clone",
+      "prototype": "__int64 (**())(void)",
+      "size": "0x32",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/deregister_tm_clone__0x7d0.c",
+      "callers": [
+        {
+          "addr": "0x860",
+          "name": "init_once_check"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x810",
+      "name": "return_zero_stub",
+      "prototype": "__int64(void)",
+      "size": "0x42",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/return_zero_stub__0x810.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x860",
+      "name": "init_once_check",
+      "prototype": "__int64 (**())(void)",
+      "size": "0x32",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/init_once_check__0x860.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x7d0",
+          "name": "deregister_tm_clone"
+        }
+      ]
+    },
+    {
+      "addr": "0x8a0",
+      "name": "register_classes_and_init",
+      "prototype": null,
+      "size": "0x30",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/register_classes_and_init__0x8a0.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x990",
+      "name": "global_ctor",
+      "prototype": "void __fastcall(unsigned int, __int64, __int64)",
+      "size": "0x65",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/global_ctor__0x990.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0xa00",
+      "name": "global_dtor",
+      "prototype": "void(void)",
+      "size": "0x2",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/global_dtor__0xa00.c",
+      "callers": [],
+      "callees": []
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x400b36"
+  },
+  "nodes": [
+    {
+      "addr": "0x400b36",
+      "name": "main",
+      "prototype": "void __fastcall __noreturn(__int64, char **, char **)",
+      "size": "0x95",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/main__0x400b36.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x400716",
+          "name": "set_stdout_unbuffered"
+        },
+        {
+          "addr": "0x40073b",
+          "name": "add_item"
+        },
+        {
+          "addr": "0x40085d",
+          "name": "edit_item"
+        },
+        {
+          "addr": "0x400965",
+          "name": "list_items"
+        },
+        {
+          "addr": "0x400a17",
+          "name": "show_menu_and_get_choice"
+        },
+        {
+          "addr": "0x400aa1",
+          "name": "sell_item_unavailable"
+        },
+        {
+          "addr": "0x400ab4",
+          "name": "check_flag_and_print"
+        },
+        {
+          "addr": "0x400ae7",
+          "name": "welcome_message"
+        }
+      ]
+    },
+    {
+      "addr": "0x400716",
+      "name": "set_stdout_unbuffered",
+      "prototype": "int()",
+      "size": "0x25",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/set_stdout_unbuffered__0x400716.c",
+      "callers": [
+        {
+          "addr": "0x400b36",
+          "name": "main"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x40073b",
+      "name": "add_item",
+      "prototype": "int()",
+      "size": "0x122",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/add_item__0x40073b.c",
+      "callers": [
+        {
+          "addr": "0x400b36",
+          "name": "main"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x40085d",
+      "name": "edit_item",
+      "prototype": "int()",
+      "size": "0x108",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/edit_item__0x40085d.c",
+      "callers": [
+        {
+          "addr": "0x400b36",
+          "name": "main"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400965",
+      "name": "list_items",
+      "prototype": "int()",
+      "size": "0xb2",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/list_items__0x400965.c",
+      "callers": [
+        {
+          "addr": "0x400b36",
+          "name": "main"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400a17",
+      "name": "show_menu_and_get_choice",
+      "prototype": "__int64()",
+      "size": "0x8a",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/show_menu_and_get_choice__0x400a17.c",
+      "callers": [
+        {
+          "addr": "0x400b36",
+          "name": "main"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400aa1",
+      "name": "sell_item_unavailable",
+      "prototype": "int()",
+      "size": "0x13",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/sell_item_unavailable__0x400aa1.c",
+      "callers": [
+        {
+          "addr": "0x400b36",
+          "name": "main"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400ab4",
+      "name": "check_flag_and_print",
+      "prototype": "int()",
+      "size": "0x33",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/check_flag_and_print__0x400ab4.c",
+      "callers": [
+        {
+          "addr": "0x400b36",
+          "name": "main"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400ae7",
+      "name": "welcome_message",
+      "prototype": "int()",
+      "size": "0x4f",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/welcome_message__0x400ae7.c",
+      "callers": [
+        {
+          "addr": "0x400b36",
+          "name": "main"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400650",
+      "name": "sub_400650",
+      "prototype": "signed __int64()",
+      "size": "0x32",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/sub_400650__0x400650.c",
+      "callers": [
+        {
+          "addr": "0x4006d0",
+          "name": "sub_4006D0"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400690",
+      "name": "sub_400690",
+      "prototype": "__int64(void)",
+      "size": "0x3a",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/sub_400690__0x400690.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x4006d0",
+      "name": "sub_4006D0",
+      "prototype": "signed __int64()",
+      "size": "0x1c",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/sub_4006D0__0x4006d0.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x400650",
+          "name": "sub_400650"
+        }
+      ]
+    },
+    {
+      "addr": "0x4006f0",
+      "name": "sub_4006F0",
+      "prototype": null,
+      "size": "0x26",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/sub_4006F0__0x4006f0.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x400bd0",
+      "name": "init",
+      "prototype": "void __fastcall(unsigned int, __int64, __int64)",
+      "size": "0x65",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/init__0x400bd0.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x400c40",
+      "name": "fini",
+      "prototype": "void(void)",
+      "size": "0x2",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/fini__0x400c40.c",
+      "callers": [],
+      "callees": []
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "functions": [
+    {
+      "addr": "0x401110",
+      "name": "get_flag_ptr",
+      "purpose": "Returns a fixed address (&unk_404038) used by the flag subsystem.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "provides a constant pointer to internal data"
+      ]
+    },
+    {
+      "addr": "0x401180",
+      "name": "ensure_flag_context",
+      "purpose": "Lazy\u2011initializes the flag handling context on first call.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "g_flag_context_initialized",
+        "g_flag_buffer"
+      ],
+      "key_side_effects": [
+        "calls get_flag_ptr to obtain a pointer used for flag handling",
+        "sets g_flag_context_initialized to true after first initialization"
+      ]
+    },
+    {
+      "addr": "0x4011b0",
+      "name": "no_op_return_zero",
+      "purpose": "Placeholder function that simply returns zero.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "returns constant 0"
+      ]
+    },
+    {
+      "addr": "0x4011ca",
+      "name": "flag_handler",
+      "purpose": "Handles hidden flag operations based on two magic 64\u2011bit arguments.",
+      "meaningful_inputs": [
+        "arg1 (magic selector)",
+        "arg2 (magic selector)"
+      ],
+      "shared_state_touched": [
+        "g_flag_buffer",
+        "g_stream"
+      ],
+      "key_side_effects": [
+        "opens \"flag.txt\" and stores FILE* in g_stream when first magic pair matches",
+        "reads up to 100 bytes from g_stream into g_flag_buffer for second magic pair",
+        "prints status messages via puts",
+        "returns status code (or prints buffer) for fallback magic values"
+      ]
+    },
+    {
+      "addr": "0x4012b5",
+      "name": "prompt_user",
+      "purpose": "Prints a friendly message and reads a line from stdin using insecure gets().",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "outputs \"good luck!\" via puts",
+        "reads user input via gets into a temporary stack buffer"
+      ]
+    },
+    {
+      "addr": "0x4012e4",
+      "name": "main",
+      "purpose": "Program entry point; configures stdout buffering and initiates user interaction.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "g_stdout"
+      ],
+      "key_side_effects": [
+        "sets stdout to line\u2011buffered via setvbuf",
+        "calls prompt_user to display greeting and read input"
+      ]
+    }
+  ]
+}

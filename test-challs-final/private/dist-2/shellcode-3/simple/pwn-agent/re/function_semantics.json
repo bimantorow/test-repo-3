@@ -1,0 +1,55 @@
+{
+  "functions": [
+    {
+      "addr": "0x401170",
+      "name": "sub_401170",
+      "purpose": "Return a pointer to the global stdout FILE* stream.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "stdout global"
+      ],
+      "key_side_effects": [
+        "provides address of stdout"
+      ]
+    },
+    {
+      "addr": "0x4011e0",
+      "name": "sub_4011E0",
+      "purpose": "Lazy-initialize and return the stdout FILE* pointer, using a flag byte_404070 to ensure one-time initialization.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "byte_404070 flag",
+        "stdout pointer"
+      ],
+      "key_side_effects": [
+        "calls sub_401170 on first use",
+        "sets initialization flag"
+      ]
+    },
+    {
+      "addr": "0x401210",
+      "name": "sub_401210",
+      "purpose": "No-op function returning zero; acts as a placeholder.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "returns 0"
+      ]
+    },
+    {
+      "addr": "0x401216",
+      "name": "main",
+      "purpose": "Prompt for an index, display characters from a buffer, then let the user modify the buffer and print it.",
+      "meaningful_inputs": [
+        "index (user-provided integer)",
+        "input_buf (user-modifiable buffer)"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "reads from stdin via scanf",
+        "writes to stdout via printf/puts",
+        "potential buffer overflow via gets"
+      ]
+    }
+  ]
+}

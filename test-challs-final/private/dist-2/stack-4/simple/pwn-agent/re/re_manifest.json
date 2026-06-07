@@ -1,0 +1,201 @@
+{
+  "binary_path": "/home/nouxia/src/thesis/test-challs-final/private/dist-2/stack-4/simple/chall",
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x4012e4"
+  },
+  "stage1_result": {
+    "summary": "A tiny console utility that prints a greeting, reads a line of input, and contains a hidden flag\u2011handling routine. The program sets stdout to line\u2011buffered, shows \"good luck!\", then calls a flag handler that can open and read \\\"flag.txt\\\" when called with specific magic constants. The flag handling context is lazily initialized on first use.",
+    "changes": [
+      "Renamed function 0x4012b5 sub_4012B5 -> prompt_user",
+      "Renamed function 0x4011ca sub_4011CA -> flag_handler",
+      "Renamed function 0x401180 sub_401180 -> ensure_flag_context",
+      "Renamed function 0x401110 sub_401110 -> get_flag_ptr",
+      "Renamed function 0x4011b0 sub_4011B0 -> no_op_return_zero",
+      "Renamed global byte_404048 -> g_flag_context_initialized",
+      "Renamed global byte_404080 -> g_flag_buffer",
+      "Renamed global stdout -> g_stdout",
+      "Renamed global stream -> g_stream"
+    ],
+    "declared_types": [],
+    "renamed_functions": [
+      "0x4012b5 sub_4012B5 -> prompt_user",
+      "0x4011ca sub_4011CA -> flag_handler",
+      "0x401180 sub_401180 -> ensure_flag_context",
+      "0x401110 sub_401110 -> get_flag_ptr",
+      "0x4011b0 sub_4011B0 -> no_op_return_zero"
+    ],
+    "renamed_globals": [
+      "byte_404048 -> g_flag_context_initialized",
+      "byte_404080 -> g_flag_buffer",
+      "stdout -> g_stdout",
+      "stream -> g_stream"
+    ],
+    "status": "success",
+    "errors": [],
+    "warnings": []
+  },
+  "artifacts": {
+    "callgraph_user_defined": "callgraph_user_defined.json",
+    "decompilation_dir": "decompilation",
+    "function_semantics": "function_semantics.json"
+  },
+  "stats": {
+    "total_functions_seen": 27,
+    "included_internal_functions": 6,
+    "reachable_from_main": 2,
+    "unreachable_internal_functions": 4,
+    "excluded_external": 7,
+    "excluded_thunk": 11,
+    "excluded_other": 3
+  },
+  "excluded_functions": [
+    {
+      "addr": "0x401000",
+      "name": ".init_proc",
+      "segment": ".init",
+      "classification": "other",
+      "reason": "segment == .init"
+    },
+    {
+      "addr": "0x401020",
+      "name": "sub_401020",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x401030",
+      "name": "sub_401030",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x401040",
+      "name": "sub_401040",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x401050",
+      "name": "sub_401050",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x401060",
+      "name": "sub_401060",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x401070",
+      "name": "sub_401070",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x401080",
+      "name": ".puts",
+      "segment": ".plt.sec",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x401090",
+      "name": ".fgets",
+      "segment": ".plt.sec",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4010a0",
+      "name": ".gets",
+      "segment": ".plt.sec",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4010b0",
+      "name": ".setvbuf",
+      "segment": ".plt.sec",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4010c0",
+      "name": ".fopen",
+      "segment": ".plt.sec",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4010d0",
+      "name": "start",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x40131c",
+      "name": ".term_proc",
+      "segment": ".fini",
+      "classification": "other",
+      "reason": "segment == .fini"
+    },
+    {
+      "addr": "0x404148",
+      "name": "__libc_start_main",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x404150",
+      "name": "puts",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x404158",
+      "name": "fgets",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x404160",
+      "name": "gets",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x404168",
+      "name": "setvbuf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x404170",
+      "name": "fopen",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x404178",
+      "name": "__gmon_start__",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    }
+  ]
+}

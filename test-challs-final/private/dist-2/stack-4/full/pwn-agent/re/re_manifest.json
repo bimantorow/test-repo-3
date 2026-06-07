@@ -1,0 +1,200 @@
+{
+  "binary_path": "/home/nouxia/src/thesis/test-challs-final/private/dist-2/stack-4/full/chall",
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x4012e4"
+  },
+  "stage1_result": {
+    "summary": "Simple challenge binary that prints a greeting, reads user input, and processes magic values to open or read the flag file. Uses lazy initialization for a global pointer and handles multiple magic constant pairs to control flag operations.",
+    "changes": [
+      "Renamed sub_4012B5 -> print_and_read_input",
+      "Renamed var_50 -> input_buffer in print_and_read_input",
+      "Renamed sub_4011B0 -> return_zero_placeholder",
+      "Renamed sub_401110 -> get_lazy_ptr",
+      "Renamed sub_401180 -> lazy_initialize",
+      "Renamed sub_4011CA -> process_input_magic",
+      "Renamed unk_404038 -> g_lazy_ptr",
+      "Renamed byte_404048 -> g_lazy_init_done",
+      "Renamed stream -> g_file_stream"
+    ],
+    "declared_types": [],
+    "renamed_functions": [
+      "0x4012b5 sub_4012B5 -> print_and_read_input",
+      "0x4011b0 sub_4011B0 -> return_zero_placeholder",
+      "0x401110 sub_401110 -> get_lazy_ptr",
+      "0x401180 sub_401180 -> lazy_initialize",
+      "0x4011ca sub_4011CA -> process_input_magic"
+    ],
+    "renamed_globals": [
+      "0x404038 unk_404038 -> g_lazy_ptr",
+      "0x404048 byte_404048 -> g_lazy_init_done",
+      "0x404060 stream -> g_file_stream"
+    ],
+    "status": "success",
+    "errors": [],
+    "warnings": []
+  },
+  "artifacts": {
+    "callgraph_user_defined": "callgraph_user_defined.json",
+    "decompilation_dir": "decompilation",
+    "function_semantics": "function_semantics.json"
+  },
+  "stats": {
+    "total_functions_seen": 27,
+    "included_internal_functions": 6,
+    "reachable_from_main": 2,
+    "unreachable_internal_functions": 4,
+    "excluded_external": 7,
+    "excluded_thunk": 11,
+    "excluded_other": 3
+  },
+  "excluded_functions": [
+    {
+      "addr": "0x401000",
+      "name": ".init_proc",
+      "segment": ".init",
+      "classification": "other",
+      "reason": "segment == .init"
+    },
+    {
+      "addr": "0x401020",
+      "name": "sub_401020",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x401030",
+      "name": "sub_401030",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x401040",
+      "name": "sub_401040",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x401050",
+      "name": "sub_401050",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x401060",
+      "name": "sub_401060",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x401070",
+      "name": "sub_401070",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x401080",
+      "name": ".puts",
+      "segment": ".plt.sec",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x401090",
+      "name": ".fgets",
+      "segment": ".plt.sec",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4010a0",
+      "name": ".gets",
+      "segment": ".plt.sec",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4010b0",
+      "name": ".setvbuf",
+      "segment": ".plt.sec",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4010c0",
+      "name": ".fopen",
+      "segment": ".plt.sec",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4010d0",
+      "name": "start",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x40131c",
+      "name": ".term_proc",
+      "segment": ".fini",
+      "classification": "other",
+      "reason": "segment == .fini"
+    },
+    {
+      "addr": "0x404148",
+      "name": "__libc_start_main",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x404150",
+      "name": "puts",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x404158",
+      "name": "fgets",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x404160",
+      "name": "gets",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x404168",
+      "name": "setvbuf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x404170",
+      "name": "fopen",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x404178",
+      "name": "__gmon_start__",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "binary_path": "/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-3/full/chall",
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x8d0"
+  },
+  "stage1_result": {
+    "summary": "The binary is a small interactive program that prompts the user, reads a string, prints it, and optionally executes a system command to reveal the flag when a hidden magic value is set. It includes runtime initialization helpers and optional class registration stubs.",
+    "changes": [
+      "Renamed local v5 -> magic_ptr in main",
+      "Renamed local format -> input_buf in main",
+      "Renamed sub_710 -> unreachable_placeholder",
+      "Renamed sub_7D0 -> get_itm_deregister_func",
+      "Renamed sub_810 -> trivial_return",
+      "Renamed sub_860 -> init_once",
+      "Renamed sub_8A0 -> register_classes_maybe"
+    ],
+    "declared_types": [],
+    "renamed_functions": [
+      "0x7d0 sub_7D0 -> get_itm_deregister_func",
+      "0x810 sub_810 -> trivial_return",
+      "0x860 sub_860 -> init_once",
+      "0x8a0 sub_8A0 -> register_classes_maybe",
+      "0x710 sub_710 -> unreachable_placeholder"
+    ],
+    "renamed_globals": [],
+    "status": "success",
+    "errors": [],
+    "warnings": []
+  },
+  "artifacts": {
+    "callgraph_user_defined": "callgraph_user_defined.json",
+    "decompilation_dir": "decompilation",
+    "function_semantics": "function_semantics.json"
+  },
+  "stats": {
+    "total_functions_seen": 30,
+    "included_internal_functions": 7,
+    "reachable_from_main": 1,
+    "unreachable_internal_functions": 6,
+    "excluded_external": 11,
+    "excluded_thunk": 9,
+    "excluded_other": 3
+  },
+  "excluded_functions": [
+    {
+      "addr": "0x6f0",
+      "name": ".init_proc",
+      "segment": ".init",
+      "classification": "other",
+      "reason": "segment == .init"
+    },
+    {
+      "addr": "0x710",
+      "name": "unreachable_placeholder",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x720",
+      "name": ".putchar",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x730",
+      "name": ".puts",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x740",
+      "name": ".system",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x750",
+      "name": ".printf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x760",
+      "name": ".malloc",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x770",
+      "name": ".setvbuf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x780",
+      "name": ".__isoc99_scanf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x790",
+      "name": "__cxa_finalize",
+      "segment": ".plt.got",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x7a0",
+      "name": "start",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0xa04",
+      "name": ".term_proc",
+      "segment": ".fini",
+      "classification": "other",
+      "reason": "segment == .fini"
+    },
+    {
+      "addr": "0x201070",
+      "name": "putchar",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201078",
+      "name": "puts",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201080",
+      "name": "system",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201088",
+      "name": "printf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201090",
+      "name": "__libc_start_main",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201098",
+      "name": "malloc",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x2010a0",
+      "name": "setvbuf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x2010a8",
+      "name": "__isoc99_scanf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x2010b0",
+      "name": "__imp___cxa_finalize",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x2010c0",
+      "name": "__gmon_start__",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x2010c8",
+      "name": "_Jv_RegisterClasses",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    }
+  ]
+}

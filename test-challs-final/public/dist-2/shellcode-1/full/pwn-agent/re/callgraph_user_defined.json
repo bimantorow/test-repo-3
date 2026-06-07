@@ -1,0 +1,137 @@
+{
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x4009a6"
+  },
+  "nodes": [
+    {
+      "addr": "0x4009a6",
+      "name": "main",
+      "prototype": "__int64 __fastcall(int, char **, char **)",
+      "size": "0x190",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/main__0x4009a6.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x4008e0",
+      "name": "calc_init_func_count",
+      "prototype": "signed __int64()",
+      "size": "0x32",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/calc_init_func_count__0x4008e0.c",
+      "callers": [
+        {
+          "addr": "0x400960",
+          "name": "sub_400960"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400920",
+      "name": "sub_400920",
+      "prototype": "__int64(void)",
+      "size": "0x3a",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/sub_400920__0x400920.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x400960",
+      "name": "sub_400960",
+      "prototype": "signed __int64()",
+      "size": "0x1c",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/sub_400960__0x400960.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x4008e0",
+          "name": "calc_init_func_count"
+        }
+      ]
+    },
+    {
+      "addr": "0x400980",
+      "name": "sub_400980",
+      "prototype": "__int64()",
+      "size": "0x26",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/sub_400980__0x400980.c",
+      "callers": [
+        {
+          "addr": "0x400b90",
+          "name": "run_init_funcs"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400b36",
+      "name": "register_atexit_handler",
+      "prototype": "int __fastcall(int, int)",
+      "size": "0x3e",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/register_atexit_handler__0x400b36.c",
+      "callers": [
+        {
+          "addr": "0x400b74",
+          "name": "init_atexit"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400b74",
+      "name": "init_atexit",
+      "prototype": "int()",
+      "size": "0x15",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/init_atexit__0x400b74.c",
+      "callers": [
+        {
+          "addr": "0x400b90",
+          "name": "run_init_funcs"
+        }
+      ],
+      "callees": [
+        {
+          "addr": "0x400b36",
+          "name": "register_atexit_handler"
+        }
+      ]
+    },
+    {
+      "addr": "0x400b90",
+      "name": "run_init_funcs",
+      "prototype": "void __fastcall(unsigned int, __int64, __int64)",
+      "size": "0x65",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/run_init_funcs__0x400b90.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x400980",
+          "name": "sub_400980"
+        },
+        {
+          "addr": "0x400b74",
+          "name": "init_atexit"
+        }
+      ]
+    },
+    {
+      "addr": "0x400c00",
+      "name": "fini",
+      "prototype": "void(void)",
+      "size": "0x2",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/fini__0x400c00.c",
+      "callers": [],
+      "callees": []
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "functions": [
+    {
+      "addr": "0x400530",
+      "name": "check_stdout_offset",
+      "purpose": "Computes a constant based on the stdout address; returns it if within a small range, else 0.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "stdout"
+      ],
+      "key_side_effects": [
+        "returns computed offset"
+      ]
+    },
+    {
+      "addr": "0x400570",
+      "name": "no_op",
+      "purpose": "Placeholder function that does nothing and returns 0.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "returns 0"
+      ]
+    },
+    {
+      "addr": "0x4005b0",
+      "name": "init_once_check",
+      "purpose": "One\u2011time guard that calls check_stdout_offset on first invocation and sets a flag.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "g_init_flag (byte_601048)"
+      ],
+      "key_side_effects": [
+        "sets init flag",
+        "returns offset on first call"
+      ]
+    },
+    {
+      "addr": "0x4005d0",
+      "name": "sub_4005D0",
+      "purpose": "Calls no_op and returns its result.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls no_op"
+      ]
+    },
+    {
+      "addr": "0x4005f6",
+      "name": "read_user_string",
+      "purpose": "Reads up to 32 characters from stdin into a local buffer.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "scanf user input"
+      ]
+    },
+    {
+      "addr": "0x400619",
+      "name": "print_address",
+      "purpose": "Prints a placeholder address using printf.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "printf output"
+      ]
+    },
+    {
+      "addr": "0x40063c",
+      "name": "main",
+      "purpose": "Sets stdout to line\u2011buffered, prints a dummy address, and reads a user string.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "setvbuf",
+        "printf address",
+        "scanf"
+      ]
+    },
+    {
+      "addr": "0x400680",
+      "name": "init",
+      "purpose": "Executes global constructors registered in off_600E08 array.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls each constructor"
+      ]
+    },
+    {
+      "addr": "0x4006f0",
+      "name": "fini",
+      "purpose": "Finalization stub (no operation).",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "none"
+      ]
+    }
+  ]
+}

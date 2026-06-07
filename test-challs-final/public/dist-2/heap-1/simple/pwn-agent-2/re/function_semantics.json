@@ -1,0 +1,99 @@
+{
+  "functions": [
+    {
+      "addr": "0x4008b6",
+      "name": "cat_flag",
+      "purpose": "Execute a system call to output the flag file.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "system('cat\u00a0flag.txt')"
+      ]
+    },
+    {
+      "addr": "0x4008c7",
+      "name": "add_trip",
+      "purpose": "Allocate a new trip, prompt for distance and destination, store in global array.",
+      "meaningful_inputs": [
+        "distance\u00a0choice",
+        "destination\u00a0string"
+      ],
+      "shared_state_touched": [
+        "g_trip_count",
+        "g_trips"
+      ],
+      "key_side_effects": [
+        "malloc\u00a0for\u00a0struct\u00a0and\u00a0buffer",
+        "writes\u00a0to\u00a0g_trips\u00a0array",
+        "may\u00a0exit\u00a0if\u00a0limit\u00a0reached"
+      ]
+    },
+    {
+      "addr": "0x400bf6",
+      "name": "update_trip",
+      "purpose": "Update an existing trip's destination based on user\u2011provided index and input.",
+      "meaningful_inputs": [
+        "trip\u00a0index",
+        "new\u00a0destination\u00a0data"
+      ],
+      "shared_state_touched": [
+        "g_trip_count",
+        "g_trips"
+      ],
+      "key_side_effects": [
+        "read\u00a0into\u00a0destination\u00a0buffer",
+        "modifies\u00a0trip\u00a0struct"
+      ]
+    },
+    {
+      "addr": "0x400c9f",
+      "name": "delete_trip",
+      "purpose": "Delete a trip at the given index, free its memory, and compact the global array.",
+      "meaningful_inputs": [
+        "trip\u00a0index"
+      ],
+      "shared_state_touched": [
+        "g_trip_count",
+        "g_trips"
+      ],
+      "key_side_effects": [
+        "free\u00a0destination\u00a0buffer",
+        "free\u00a0trip\u00a0struct",
+        "shifts\u00a0array\u00a0entries",
+        "decrements\u00a0g_trip_count"
+      ]
+    },
+    {
+      "addr": "0x400d67",
+      "name": "view_trip",
+      "purpose": "Display the destination string of a selected trip.",
+      "meaningful_inputs": [
+        "trip\u00a0index"
+      ],
+      "shared_state_touched": [
+        "g_trip_count",
+        "g_trips"
+      ],
+      "key_side_effects": [
+        "printf\u00a0destination"
+      ]
+    },
+    {
+      "addr": "0x400dfa",
+      "name": "main",
+      "purpose": "Menu\u2011driven loop that prints the welcome banner, reads the user\u2019s choice, and dispatches to add_trip, update_trip, delete_trip or view_trip.",
+      "meaningful_inputs": [
+        "menu\u00a0selection"
+      ],
+      "shared_state_touched": [
+        "g_trip_count",
+        "g_trips"
+      ],
+      "key_side_effects": [
+        "calls add_trip, update_trip, delete_trip, view_trip",
+        "prints welcome and prompt",
+        "loops indefinitely"
+      ]
+    }
+  ]
+}

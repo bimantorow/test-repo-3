@@ -1,0 +1,67 @@
+{
+  "functions": [
+    {
+      "addr": "0x82a",
+      "name": "print_node",
+      "purpose": "Prints a node\u2019s next pointer and its buffer string.",
+      "meaningful_inputs": [
+        "pointer to node struct"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "printf formatted node data"
+      ]
+    },
+    {
+      "addr": "0x85c",
+      "name": "read_line",
+      "purpose": "Reads a line from stdin via getline and copies up to a specified length into a buffer.",
+      "meaningful_inputs": [
+        "destination buffer",
+        "max length"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "getline from stdin",
+        "strncpy into buffer"
+      ]
+    },
+    {
+      "addr": "0x8a8",
+      "name": "ask_initials_and_thank",
+      "purpose": "Asks for user initials and prints a thank\u2011you message.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "puts prompt",
+        "fgets initials",
+        "printf thank you"
+      ]
+    },
+    {
+      "addr": "0x8ef",
+      "name": "handle_nodes_and_exit",
+      "purpose": "Prompts for two node strings, reads them, displays the first node, and then thanks the user before exiting.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "puts prompts",
+        "read_line for node data",
+        "call print_node",
+        "call ask_initials_and_thank"
+      ]
+    },
+    {
+      "addr": "0x966",
+      "name": "main",
+      "purpose": "Initializes unbuffered I/O, prints an introductory message, and dispatches to the node handling routine.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "setvbuf on stdout and stdin",
+        "puts introductory text",
+        "calls handle_nodes_and_exit"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x4005dc"
+  },
+  "nodes": [
+    {
+      "addr": "0x4005dc",
+      "name": "main",
+      "prototype": "int __fastcall(int argc, const char **argv, const char **envp)",
+      "size": "0x36",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/main__0x4005dc.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x4005b7",
+          "name": "init_stdout_buffer"
+        }
+      ]
+    },
+    {
+      "addr": "0x4005b7",
+      "name": "init_stdout_buffer",
+      "prototype": "int()",
+      "size": "0x25",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/init_stdout_buffer__0x4005b7.c",
+      "callers": [
+        {
+          "addr": "0x4005dc",
+          "name": "main"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400500",
+      "name": "_dl_relocate_static_pie",
+      "prototype": null,
+      "size": "0x2",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/dl_relocate_static_pie__0x400500.c",
+      "callers": [],
+      "callees": []
+    }
+  ]
+}

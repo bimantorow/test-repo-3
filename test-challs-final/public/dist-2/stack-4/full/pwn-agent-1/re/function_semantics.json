@@ -1,0 +1,28 @@
+{
+  "functions": [
+    {
+      "addr": "0x4005d0",
+      "name": "_dl_relocate_static_pie",
+      "purpose": "Applies relocations for static PIE binaries at startup (runtime stub)",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "relocates sections in memory"
+      ]
+    },
+    {
+      "addr": "0x400687",
+      "name": "main_vuln_echo",
+      "purpose": "Echoes user input without bounds checking (vulnerable)",
+      "meaningful_inputs": [
+        "user-provided string via gets"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls setvbuf on _bss_start, stdin, stderr",
+        "prints greeting and address of printf",
+        "reads input with gets"
+      ]
+    }
+  ]
+}

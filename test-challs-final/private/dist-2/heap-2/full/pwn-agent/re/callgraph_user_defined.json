@@ -1,0 +1,241 @@
+{
+  "entrypoint": {
+    "name": "menu_loop",
+    "addr": "0x400b36"
+  },
+  "nodes": [
+    {
+      "addr": "0x400b36",
+      "name": "menu_loop",
+      "prototype": "void __fastcall __noreturn(__int64, char **, char **)",
+      "size": "0x95",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/menu_loop__0x400b36.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x400716",
+          "name": "configure_stdout_buffer"
+        },
+        {
+          "addr": "0x40073b",
+          "name": "add_item"
+        },
+        {
+          "addr": "0x40085d",
+          "name": "edit_item"
+        },
+        {
+          "addr": "0x400965",
+          "name": "list_items"
+        },
+        {
+          "addr": "0x400a17",
+          "name": "get_menu_choice"
+        },
+        {
+          "addr": "0x400aa1",
+          "name": "sell_not_allowed_msg"
+        },
+        {
+          "addr": "0x400ab4",
+          "name": "reveal_flag"
+        },
+        {
+          "addr": "0x400ae7",
+          "name": "print_welcome_message"
+        }
+      ]
+    },
+    {
+      "addr": "0x400716",
+      "name": "configure_stdout_buffer",
+      "prototype": "int()",
+      "size": "0x25",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/configure_stdout_buffer__0x400716.c",
+      "callers": [
+        {
+          "addr": "0x400b36",
+          "name": "menu_loop"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x40073b",
+      "name": "add_item",
+      "prototype": "int()",
+      "size": "0x122",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/add_item__0x40073b.c",
+      "callers": [
+        {
+          "addr": "0x400b36",
+          "name": "menu_loop"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x40085d",
+      "name": "edit_item",
+      "prototype": "int()",
+      "size": "0x108",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/edit_item__0x40085d.c",
+      "callers": [
+        {
+          "addr": "0x400b36",
+          "name": "menu_loop"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400965",
+      "name": "list_items",
+      "prototype": "int()",
+      "size": "0xb2",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/list_items__0x400965.c",
+      "callers": [
+        {
+          "addr": "0x400b36",
+          "name": "menu_loop"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400a17",
+      "name": "get_menu_choice",
+      "prototype": "__int64()",
+      "size": "0x8a",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/get_menu_choice__0x400a17.c",
+      "callers": [
+        {
+          "addr": "0x400b36",
+          "name": "menu_loop"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400aa1",
+      "name": "sell_not_allowed_msg",
+      "prototype": "int()",
+      "size": "0x13",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/sell_not_allowed_msg__0x400aa1.c",
+      "callers": [
+        {
+          "addr": "0x400b36",
+          "name": "menu_loop"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400ab4",
+      "name": "reveal_flag",
+      "prototype": "int()",
+      "size": "0x33",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/reveal_flag__0x400ab4.c",
+      "callers": [
+        {
+          "addr": "0x400b36",
+          "name": "menu_loop"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400ae7",
+      "name": "print_welcome_message",
+      "prototype": "int()",
+      "size": "0x4f",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/print_welcome_message__0x400ae7.c",
+      "callers": [
+        {
+          "addr": "0x400b36",
+          "name": "menu_loop"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400650",
+      "name": "get_max_items_allowed",
+      "prototype": "signed __int64()",
+      "size": "0x32",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/get_max_items_allowed__0x400650.c",
+      "callers": [
+        {
+          "addr": "0x4006d0",
+          "name": "init_max_items_once"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400690",
+      "name": "return_zero",
+      "prototype": "__int64(void)",
+      "size": "0x3a",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/return_zero__0x400690.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x4006d0",
+      "name": "init_max_items_once",
+      "prototype": "signed __int64()",
+      "size": "0x1c",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/init_max_items_once__0x4006d0.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x400650",
+          "name": "get_max_items_allowed"
+        }
+      ]
+    },
+    {
+      "addr": "0x4006f0",
+      "name": "return_zero_wrapper",
+      "prototype": null,
+      "size": "0x26",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/return_zero_wrapper__0x4006f0.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x400bd0",
+      "name": "initialize",
+      "prototype": "void __fastcall(unsigned int, __int64, __int64)",
+      "size": "0x65",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/initialize__0x400bd0.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x400c40",
+      "name": "fini",
+      "prototype": "void(void)",
+      "size": "0x2",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/fini__0x400c40.c",
+      "callers": [],
+      "callees": []
+    }
+  ]
+}

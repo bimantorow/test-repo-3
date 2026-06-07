@@ -1,0 +1,159 @@
+{
+  "functions": [
+    {
+      "addr": "0x10f0",
+      "name": "get_stdout_ptr",
+      "purpose": "Returns pointer to global stdout FILE stream",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "stdout"
+      ],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x1120",
+      "name": "stub_return_zero",
+      "purpose": "Placeholder function returning zero",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x1160",
+      "name": "init_stdout_once",
+      "purpose": "Initializes stdout pointer once, sets flag byte_4088, may invoke _cxa_finalize",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "byte_4088",
+        "stdout"
+      ],
+      "key_side_effects": [
+        "sets byte_4088",
+        "calls _cxa_finalize on first usage"
+      ]
+    },
+    {
+      "addr": "0x11b9",
+      "name": "read_int",
+      "purpose": "Reads a line from stdin and converts it to integer",
+      "meaningful_inputs": [
+        "stdin line"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "uses fgets and atoi"
+      ]
+    },
+    {
+      "addr": "0x120a",
+      "name": "print_menu",
+      "purpose": "Prints the memo program menu and prompts for choice",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "writes menu strings to stdout"
+      ]
+    },
+    {
+      "addr": "0x1252",
+      "name": "create_memo",
+      "purpose": "Allocate a new memo slot, store user-provided text, update g_memo_ptrs",
+      "meaningful_inputs": [
+        "memo index",
+        "memo content"
+      ],
+      "shared_state_touched": [
+        "g_flag_index",
+        "g_memo_ptrs"
+      ],
+      "key_side_effects": [
+        "malloc stores pointer in g_memo_ptrs",
+        "stores user input in allocated buffer"
+      ]
+    },
+    {
+      "addr": "0x1328",
+      "name": "print_memo",
+      "purpose": "Prints memo content for given index",
+      "meaningful_inputs": [
+        "memo index"
+      ],
+      "shared_state_touched": [
+        "g_memo_ptrs"
+      ],
+      "key_side_effects": [
+        "reads pointer from g_memo_ptrs and prints string"
+      ]
+    },
+    {
+      "addr": "0x13af",
+      "name": "delete_memo",
+      "purpose": "Frees memo at given index and clears pointer",
+      "meaningful_inputs": [
+        "memo index"
+      ],
+      "shared_state_touched": [
+        "g_memo_ptrs"
+      ],
+      "key_side_effects": [
+        "calls free on pointer stored in g_memo_ptrs"
+      ]
+    },
+    {
+      "addr": "0x1440",
+      "name": "allocate_flag_memo",
+      "purpose": "Allocates a memo for flag, reads flag.txt into it, records index in g_flag_index",
+      "meaningful_inputs": [
+        "desired index for flag memo"
+      ],
+      "shared_state_touched": [
+        "g_flag_index",
+        "g_memo_ptrs"
+      ],
+      "key_side_effects": [
+        "prevents second flag allocation",
+        "stores flag content in heap"
+      ]
+    },
+    {
+      "addr": "0x1535",
+      "name": "main",
+      "purpose": "Main loop presenting menu and dispatching user commands",
+      "meaningful_inputs": [
+        "user menu choice"
+      ],
+      "shared_state_touched": [
+        "g_flag_index",
+        "g_memo_ptrs"
+      ],
+      "key_side_effects": [
+        "calls subfunctions based on choice",
+        "loops indefinitely"
+      ]
+    },
+    {
+      "addr": "0x1610",
+      "name": "runtime_init",
+      "purpose": "Runs early initialization: calls init_proc and constructor array",
+      "meaningful_inputs": [
+        "a1",
+        "a2",
+        "a3"
+      ],
+      "shared_state_touched": [
+        "off_3DE8 constructor list"
+      ],
+      "key_side_effects": [
+        "invokes each init function in .init_array"
+      ]
+    },
+    {
+      "addr": "0x1680",
+      "name": "runtime_fini",
+      "purpose": "Finalization stub (no operation)",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    }
+  ]
+}

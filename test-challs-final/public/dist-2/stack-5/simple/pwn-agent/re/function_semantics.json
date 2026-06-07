@@ -1,0 +1,39 @@
+{
+  "functions": [
+    {
+      "addr": "0x400500",
+      "name": "_dl_relocate_static_pie",
+      "purpose": "Performs dynamic relocations for the static PIE during program startup.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "applies relocations to memory"
+      ]
+    },
+    {
+      "addr": "0x4005b7",
+      "name": "disable_stdout_buffering",
+      "purpose": "Calls setvbuf on the BSS start address to disable buffering for stdout.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "_bss_start (stdout stream)"
+      ],
+      "key_side_effects": [
+        "disables stdout buffering"
+      ]
+    },
+    {
+      "addr": "0x4005dc",
+      "name": "main",
+      "purpose": "Prints \"Hello\" and reads a line of input (max 32\u202fbytes) into a local buffer before returning.",
+      "meaningful_inputs": [
+        "user input via gets"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls puts to output greeting",
+        "reads stdin into input_buf"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "binary_path": "/home/nouxia/src/thesis/test-challs-final/public/dist-2/heap-3/simple/chall",
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x400a0d"
+  },
+  "stage1_result": {
+    "summary": "A menu\u2011driven high\u2011score guessing game. The program prompts for the player's name, generates a random word using /dev/urandom, and lets the player guess letters. Correct guesses increase the score; after each round the score is compared to a stored high score. If a new high score is achieved the player may\u00a0change\u00a0the\u00a0display\u00a0name.",
+    "changes": [
+      "Renamed sub_4009C0 -> ensure_flag_initialized",
+      "Renamed sub_400950 -> get_flag_data_length",
+      "Renamed sub_400980 -> unused_zero",
+      "Renamed sub_4009E0 -> unused_forward",
+      "Renamed game_loop (0x400a0d) -> main",
+      "Declared struct Player"
+    ],
+    "declared_types": [
+      "typedef struct Player { char *name; int name_len; char padding[0x78]; } Player;"
+    ],
+    "renamed_functions": [
+      "0x4009c0 sub_4009C0 -> ensure_flag_initialized",
+      "0x400950 sub_400950 -> get_flag_data_length",
+      "0x400980 sub_400980 -> unused_zero",
+      "0x4009e0 sub_4009E0 -> unused_forward",
+      "0x400a0d game_loop -> main"
+    ],
+    "renamed_globals": [],
+    "status": "success",
+    "errors": [],
+    "warnings": []
+  },
+  "artifacts": {
+    "callgraph_user_defined": "callgraph_user_defined.json",
+    "decompilation_dir": "decompilation",
+    "function_semantics": "function_semantics.json"
+  },
+  "stats": {
+    "total_functions_seen": 49,
+    "included_internal_functions": 9,
+    "reachable_from_main": 3,
+    "unreachable_internal_functions": 6,
+    "excluded_external": 18,
+    "excluded_thunk": 19,
+    "excluded_other": 3
+  },
+  "excluded_functions": [
+    {
+      "addr": "0x4007c8",
+      "name": ".init_proc",
+      "segment": ".init",
+      "classification": "other",
+      "reason": "segment == .init"
+    },
+    {
+      "addr": "0x4007f0",
+      "name": "sub_4007F0",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x400800",
+      "name": ".free",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400810",
+      "name": ".puts",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400820",
+      "name": ".write",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400830",
+      "name": ".__stack_chk_fail",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400840",
+      "name": ".strchr",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400850",
+      "name": ".printf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400860",
+      "name": ".snprintf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400870",
+      "name": ".memset",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400880",
+      "name": ".close",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400890",
+      "name": ".read",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4008a0",
+      "name": ".__libc_start_main",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4008b0",
+      "name": ".__gmon_start__",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4008c0",
+      "name": ".memcpy",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4008d0",
+      "name": ".malloc",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4008e0",
+      "name": ".setvbuf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4008f0",
+      "name": ".open",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400900",
+      "name": ".__isoc99_scanf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400910",
+      "name": ".exit",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400920",
+      "name": "start",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x4010f4",
+      "name": ".term_proc",
+      "segment": ".fini",
+      "classification": "other",
+      "reason": "segment == .fini"
+    },
+    {
+      "addr": "0x602308",
+      "name": "free",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602310",
+      "name": "puts",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602318",
+      "name": "write",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602320",
+      "name": "__stack_chk_fail",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602328",
+      "name": "strchr",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602330",
+      "name": "printf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602338",
+      "name": "snprintf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602340",
+      "name": "memset",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602348",
+      "name": "close",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602350",
+      "name": "read",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602358",
+      "name": "__libc_start_main",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602360",
+      "name": "memcpy",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602368",
+      "name": "malloc",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602370",
+      "name": "setvbuf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602378",
+      "name": "open",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602380",
+      "name": "__isoc99_scanf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602388",
+      "name": "exit",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602390",
+      "name": "__gmon_start__",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    }
+  ]
+}

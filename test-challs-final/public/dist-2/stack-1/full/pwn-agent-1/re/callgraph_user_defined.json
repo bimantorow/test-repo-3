@@ -1,0 +1,28 @@
+{
+  "entrypoint": {
+    "name": "prompt_and_read",
+    "addr": "0x4005c7"
+  },
+  "nodes": [
+    {
+      "addr": "0x4005c7",
+      "name": "prompt_and_read",
+      "prototype": "int __fastcall(int argc, const char **argv, const char **envp)",
+      "size": "0x31",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/prompt_and_read__0x4005c7.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x4005b6",
+      "name": "spawn_shell",
+      "prototype": "int()",
+      "size": "0x11",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/spawn_shell__0x4005b6.c",
+      "callers": [],
+      "callees": []
+    }
+  ]
+}

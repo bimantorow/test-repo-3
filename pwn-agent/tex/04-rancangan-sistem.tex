@@ -1,0 +1,876 @@
+\section{System Design}
+
+Pwn-Agent is a \textit{pwn}-specific multi-agent pipeline built on the
+CAI infrastructure, using IDA Pro MCP and GDB MCP to combine static
+reverse engineering with runtime validation
+\cite{aliasrobotics_cai_2025,mrexodia_ida_pro_mcp_2026,stelter_gdb_mcp_2026}.
+
+\subsection{Design Principles}
+
+The central design principle is that \textit{pwn} solving runs three
+distinct exploratory workflows, namely decompilation refinement,
+vulnerability hypothesis derivation, and runtime exploit testing,
+whose intermediate working state would crowd out one another inside
+a single agent context.
+Stage~3 must reason over runtime evidence drawn from GDB and process
+behavior; Stages~1 and~2 do not.
+Merging the three concerns lets stale Stage~1 exploration linger
+when Stage~3 is interpreting a crash, and lets a static hypothesis
+survive into runtime testing as if it were a fact.
+This framing follows the narrower lesson from recent agent-scaling
+work. Multi-agent coordination helps only when its structure matches
+the task structure, and uncontrolled coordination can amplify rather
+than reduce errors in tool-heavy tasks
+\cite{kim_scaling_agent_systems_2026}.
+This three-stage structure additionally tracks the multi-phase model
+that cognitive task analyses report for expert reverse-engineering
+practice, in which static methods dominate program comprehension while
+runtime methods are reserved for validating the hypotheses formed
+earlier \cite{votipka_observational_2020}, with mitigation handling
+appearing as a separable activity in attack workflow against protected
+code \cite{ceccato_protected_2017}.
+
+In response, Pwn-Agent distributes the work across three specialist
+agents, namely a readability-refinement agent, a vulnerability and
+attack-chain analysis agent, and an exploitation and debugging agent.
+The user interacts with the system only by providing the binary's
+location; the full early reverse-engineering, analysis, and
+exploitation flow is then run by the pipeline automatically.
+Each stage transition is carried out through a compacted handoff, a
+structured artifact readable by both humans and the next agent,
+so the source of any failure can be traced to the stage that
+produced the problematic artifact.
+
+\subsection{Orchestration Flow}
+
+The system flow starts when the user supplies the location of a
+challenge binary to the \textit{Pwn Orchestrator Agent}.
+The orchestrator runs three stages sequentially under a one-way
+policy. The first stage must complete and emit a valid artifact before
+the second begins, and the second must write a vulnerability report
+before the third runs.
+If any stage fails or only emits an incomplete status, the orchestrator
+stops the pipeline and returns that status; subsequent stages will not
+run on top of an unvalidated artifact.
+
+Inter-stage communication uses the artifact contract summarized in
+Table~\ref{tab-pwn-artifact-contract} and illustrated in
+Figure~\ref{fig-pipeline-flow}.
+The first stage exports a reverse-engineering summary and an
+internal-function call graph; the second stage writes a vulnerability
+report based on both artifacts; and the third stage produces a canonical
+exploit script and, when execution succeeds, a flag output.
+With this structured handoff, each stage receives a narrower input and
+leaves explicit output that can be inspected outside the agent's
+conversation.
+
+Stage failure is detected at two levels.
+The first level is schema validation of each stage's structured output.
+The first stage generates its report under a Pydantic output type, so a
+report that does not match the schema is reduced to a failed status
+before any artifact export. The second stage is validated after
+generation: its report is parsed against the schema, and a malformed
+output is replaced by a defensive fallback that records the error
+instead of halting the run.
+The second level depends on the stage.
+For the first stage, the report's \texttt{status} field must equal
+\texttt{"success"}, and a dedicated validator must confirm the report
+agrees with the live IDA state, before the artifact export runs.
+For the third stage, the wrapper re-executes the canonical
+\texttt{solve.py} and accepts \texttt{success} only when that run
+produces a verified flag in \texttt{flag\_output.txt}.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\begin{tabular}{p{3.5cm}p{1.8cm}p{2.1cm}p{7.5cm}}
+\hline
+\textbf{Artifact} & \textbf{Producer} & \textbf{Consumer} & \textbf{Role in the pipeline} \\
+\hline
+\path{re_manifest.json} & Stage 1 & Stages 2 and 3 & Canonical summary of the reverse-engineering outcome, the starting point of analysis, and the location of the decompilation export. \\
+\path{callgraph_user_defined.json} & Stage 1 & Stages 2 and 3 & List of internal functions and call relations that bounds the analysis space. \\
+\path{function_semantics.json} & Stage 1 & Stage 2 & Per-function semantic summary covering purpose, meaningful inputs, and main side effects. \\
+\path{decompilation/*.c} & Stage 1 & Stage 2 & Decompiled pseudocode of each internal function, one file per function. \\
+\path{vulnerability_report.json} & Stage 2 & Stage 3 & Vulnerability hypotheses, mitigations, \textit{primitives}, and the attack chain to be validated. \\
+\path{solve.py} & Stage 3 & Orchestrator and researcher & Canonical, re-runnable exploit script; the orchestrator re-executes it to validate success. \\
+\path{flag_output.txt} & Stage 3 & Researcher & Flag evidence, written only when the re-executed exploit succeeds. \\
+\hline
+\end{tabular}
+\caption{The artifact contract between Pwn-Agent stages. The table
+specifies the form of the handoff that allows every claim to be traced
+back to a specific artifact rather than being treated as a report of
+experimental results.}
+\label{tab-pwn-artifact-contract}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.74\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\scriptsize,
+    >=Latex,
+    node distance=5mm,
+    stagebox/.style={draw, rounded corners=2pt, thick, fill=blue!8,
+        minimum width=5.2cm, minimum height=0.9cm, align=center},
+    artbox/.style={draw, rounded corners=2pt, thick, fill=green!8,
+        minimum width=4.2cm, align=left,
+        font=\tiny\ttfamily, inner sep=4pt},
+    iobox/.style={font=\scriptsize\bfseries, align=center},
+    mainarr/.style={->, thick},
+    exportarr/.style={->, thick, color=gray!80},
+    passlabel/.style={font=\tiny\itshape, fill=white, inner sep=1pt},
+]
+
+% Stage column
+\node[iobox]                          (user) {Target binary};
+\node[stagebox, below=6mm of user]    (orch) {\textit{Pwn Orchestrator Agent}};
+\node[stagebox, below=6mm of orch]    (s1)   {\textbf{Stage 1} $\cdot$ Readability Refinement\\
+                                               {\tiny IDA Pro MCP}};
+\node[stagebox, below=24mm of s1]     (s2)   {\textbf{Stage 2} $\cdot$ Vulnerability Analysis\\
+                                               {\tiny IDA Pro MCP (on-demand)}};
+\node[stagebox, below=28mm of s2]     (s3)   {\textbf{Stage 3} $\cdot$ Exploitation\\
+                                               {\tiny GDB MCP + pwntools}};
+
+% Artifact column
+\node[artbox, right=20mm of s1, anchor=west, yshift=5mm] (a1) {%
+  re\_manifest.json\\[2pt]%
+  callgraph\_user\_defined.json%
+};
+\node[artbox, right=20mm of s2, anchor=west] (a2) {%
+  vulnerability\_report.json%
+};
+\node[artbox, right=20mm of s3, anchor=west, yshift=11mm] (a3) {%
+  solve.py\\[2pt]%
+  flag\_output.txt%
+};
+
+% Main pipeline arrows
+\draw[mainarr] (user) -- (orch);
+\draw[mainarr] (orch) -- (s1);
+\draw[mainarr] (s1)   -- (s2)
+    node[passlabel, left=3pt, midway] {Stage~1 artifacts};
+\draw[mainarr] (s2)   -- (s3)
+    node[passlabel, left=3pt, midway] {Stage~1 + 2 artifacts};
+
+% Artifact export arrows
+\draw[exportarr] (s1.east) -- (a1.west);
+\draw[exportarr] (s2.east) -- (a2.west);
+\draw[exportarr] (s3.east) -- (a3.west);
+
+\end{tikzpicture}
+}%
+\caption{Information flow in the Pwn-Agent pipeline. Labels on the main
+arrows mark the artifacts passed as input to the next stage; gray
+arrows mark artifact export to the file system after each stage
+completes. Stage~3 also receives the Stage~1 artifacts directly,
+not only through the Stage~2 report, so the exploitation agent can
+re-examine specific functions when needed.}
+\label{fig-pipeline-flow}
+\end{figure*}
+
+\subsection{Readability Refinement Agent}
+
+The first pipeline stage is the readability-refinement agent.
+Its tool surface is restricted to static reverse-engineering operations
+through IDA Pro MCP (renaming, comment annotation, type declaration
+and application), together with the RE-report validator described at
+the end of this subsection; this agent is given neither exploitation
+tools nor a debugger.
+The agent's task is to refine IDA Pro pseudocode without altering
+program semantics.
+This includes renaming functions, globals, local variables, and stack
+variables; declaring and applying types; and adding short comments on
+unclear sections.
+The prompt defines readability as a persistent change to the IDA
+database, not as a rewritten code listing in the LLM conversation.
+This distinction is important because the next stage consumes exported
+IDA artifacts; names, types, and comments that remain only in natural
+language would not improve the downstream decompilation.
+The agent is explicitly forbidden from performing exploitability
+analysis, writing payloads, or modifying program bytes.
+In the present implementation, exploit and debugger capabilities are
+excluded from the stage tool surface, while IDA-side byte patching and
+control-flow changes are prompt-level prohibitions rather than a
+separate MCP allowlist.
+
+Figure~\ref{fig-readability-workflow} shows the workflow encoded by the
+readability prompt.
+The stage starts with target-surface discovery.
+The agent uses IDA Pro MCP navigation tools to list functions and
+imports, resolve the primary user-defined analysis root, and prioritize
+reachable callees or handlers.
+It then performs structure recovery before applying broad edits.
+key functions are decompiled, globals and cross-references are
+inspected, and repeated memory-layout patterns are checked before
+types or structures are declared.
+Only after this recovery pass does the agent apply readability edits.
+Function and global names are fixed first, type declarations and
+function signatures are applied next, local and stack variables are
+renamed after the type information has stabilized, and comments are
+reserved for intent-critical or non-obvious behavior.
+After each edit batch, the agent re-decompiles the touched functions to
+confirm that the IDA database reflects the intended readability change.
+If a rename or type operation fails, the prompt instructs the agent to
+retry at single-item granularity, repair the invalid item, and then
+continue with the remaining batch.
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.86\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\scriptsize,
+    >=Latex,
+    wfstep/.style={draw, rounded corners=2pt, thick, fill=blue!8,
+        minimum width=3.3cm, minimum height=0.9cm, align=center},
+    gate/.style={draw, rounded corners=2pt, thick, fill=yellow!18,
+        minimum width=2.2cm, minimum height=0.9cm, align=center,
+        inner sep=2pt},
+    artifact/.style={draw, rounded corners=2pt, thick, fill=green!8,
+        minimum width=3.5cm, minimum height=0.8cm, align=center,
+        font=\tiny\ttfamily},
+    arr/.style={->, thick},
+    retryarr/.style={->, thick, color=orange!70!black},
+    lab/.style={font=\tiny\itshape, fill=white, inner sep=1pt}
+]
+\node[wfstep] (discover) {1. Discover target surface\\
+{\tiny functions, imports, entry root}};
+\node[wfstep, right=8mm of discover] (recover) {2. Recover structure\\
+{\tiny decompile, globals, xrefs}};
+\node[wfstep, right=8mm of recover] (edit) {3. Apply readability edits\\
+{\tiny names, types, comments}};
+\node[wfstep, below=8mm of edit] (redecomp) {4. Re-decompile touched code\\
+{\tiny check propagation}};
+\node[gate, left=13mm of redecomp] (ok) {Readable\\state\\stable?};
+\node[gate, left=13mm of ok] (valid) {Report\\valid?};
+\node[artifact, left=9mm of valid] (export) {re\_manifest.json\\
+callgraph\_user\_defined.json\\
+function\_semantics.json\\
+decompilation/*.c};
+
+\draw[arr] (discover) -- (recover);
+\draw[arr] (recover) -- (edit);
+\draw[arr] (edit) -- (redecomp);
+\draw[arr] (redecomp) -- (ok);
+\draw[arr] (ok) -- node[lab, above] {yes} (valid);
+\draw[arr] (valid) -- node[lab, above] {yes} (export);
+\draw[retryarr] (ok.north) to[out=120,in=270]
+    node[lab, left, pos=0.45] {no, refine batch} (recover.south);
+\draw[retryarr] (valid.south) -- ++(0,-7mm) -|
+    node[lab, below, pos=0.25] {no, fix handoff} (valid.west);
+\end{tikzpicture}
+}%
+\caption{The readability-refinement loop used in stage~1. The prompt
+does not ask the model to summarize decompilation once; it directs the
+agent through a repeatable IDA Pro MCP workflow. The agent discovers the
+internal surface, recovers structure, applies safe readability edits,
+re-decompiles the touched code, and validates the final handoff before
+deterministic artifact export. Failed edit propagation returns the agent to structure
+recovery or edit repair, while failed handoff validation returns it to
+the report and edit-consistency step.}
+\label{fig-readability-workflow}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\begin{tabular}{p{2.8cm}p{4.1cm}p{4.1cm}p{4.1cm}}
+\hline
+\textbf{Prompt phase} & \textbf{IDA Pro MCP operations} & \textbf{Readability effect} & \textbf{Downstream role} \\
+\hline
+Target discovery & Function and import listing, function lookup, callee and call-graph navigation & Separates user-defined code from imports, thunks, and startup scaffolding; resolves the analysis root used for traversal & Defines the function set and entry point that bound \path{callgraph_user_defined.json}. \\
+Structure recovery & Decompilation, disassembly, global listing, cross-reference inspection, global-value inspection & Infers behavioral roles, shared state, and recurring data layouts before database edits are applied & Supplies the semantic basis for names, types, and \path{function_semantics.json}. \\
+Readability transformation & Function/global/local/stack renaming, type declaration, type application, stack-frame inspection, comment insertion & Persists recovered meaning in the IDA database so later decompilation exposes analyst-readable symbols and types & Improves the decompilation files consumed by the vulnerability-analysis stage. \\
+Validation and export & Re-decompilation of touched functions, RE-stage validator, deterministic \texttt{py\_eval()} and \texttt{export\_funcs()} calls & Checks that the final report matches the current IDA state and that semantic summaries cover the filtered internal function set & Allows the orchestrator to export stable artifacts only after the stage succeeds. \\
+\hline
+\end{tabular}
+\caption{How the readability prompt maps the readability goal to IDA
+Pro MCP actions. The prompt's contribution is the ordering and
+guarding of these actions. It turns IDA Pro MCP from an interactive
+tool server into a staged process for producing stable
+reverse-engineering artifacts.}
+\label{tab-readability-prompt-mcp-map}
+\end{table*}
+
+The main output of this stage is a structured readability-refinement
+report covering the binary's location, the starting point of analysis,
+a summary of program behavior, the list of changes, the declared
+types, the renamed symbols, and a semantic summary for each relevant
+internal function.
+Table~\ref{tab-readability-prompt-mcp-map} summarizes how the prompt
+maps discovery, structure recovery, transformation, and validation to
+IDA Pro MCP operations.
+The validator then binds the natural-language report back to the same
+IDA state that will be exported for downstream analysis.
+Before completing, the agent must call the RE-stage validator to
+confirm that the returned report is consistent with the state of IDA
+Pro, particularly that the reported entry point and the function
+summary align with the internal functions that will be exported as the
+call graph in the next stage.
+Concretely, the validator checks three things.
+First, the entry-point address must be present in the set of internal
+functions filtered from IDA, and not in external functions, thunks, or
+PLT segments.
+Second, the reported name for each entry point must match the name IDA
+resolves at that address after the agent's renaming has been applied.
+Third, each function semantic summary must include exactly one entry
+per filtered internal function, with no missing or extra entries.
+
+\subsection{Reverse-Engineering Artifact Export}
+
+Once the first stage succeeds, the system runs the artifact export
+deterministically.
+The export does not depend on the LLM agent to write files freely;
+Python code in the pipeline calls IDA Pro MCP to fetch the function
+graph, export the internal-function decompilation, build the call
+graph, and write the artifact summary.
+This deterministic approach matters because the next stage needs
+stable input that does not depend on a varying agent conversation
+format.
+
+The exported call graph separates internal functions from external
+functions and runtime support code.
+Function order places the analysis entry point first, then the
+functions reachable from it, and finally internal functions not
+reached directly.
+This ordering becomes the initial worklist for the vulnerability
+analysis agent and lets the second stage focus on relevant functions
+first.
+The vulnerability analysis agent does not receive the entire
+decompilation at once; it can request additional function
+decompilations through IDA Pro MCP as the analysis requires, so the
+conversation context size does not scale with the total number of
+functions in the binary and can be controlled incrementally.
+
+\subsection{Vulnerability and Attack-Chain Analysis Agent}
+
+The vulnerability analysis agent is the second stage in the pipeline.
+Figure~\ref{fig-vuln-workflow} shows the analysis loop encoded in the
+stage prompt.
+Its tool surface includes a reader for the first stage's
+reverse-engineering artifacts, the IDA Pro MCP navigation and
+inspection capabilities, common Linux commands (such as \texttt{file},
+\texttt{checksec}, and \texttt{strings}), and lightweight code
+execution for computing offsets or checking mitigations.
+The agent's goal is not to solve the binary directly.
+Its goal is to convert the stable reverse-engineering artifact into a
+mitigation-aware attack-chain hypothesis that the exploitation agent
+can test with runtime evidence.
+Conceptually, the agent is a coverage-bounded hypothesis builder.
+It must identify vulnerabilities, assess the impact of mitigations
+such as RELRO, NX, canary, PIE, and seccomp, derive exploitation
+primitives, and select the most plausible high-level attack chain.
+The prompt makes the exported \path{re_manifest.json} and
+\path{callgraph_user_defined.json} the starting contract. The manifest
+identifies the binary and artifact locations, while the call graph is
+treated as the ordered coverage queue for user-defined functions.
+The exported decompilation files are not the default analysis source;
+the prompt instructs the agent to inspect each function through live
+IDA Pro MCP so that stale exported text can be detected as artifact
+drift rather than silently trusted.
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\scriptsize,
+    flowstep/.style={draw, rounded corners=2pt, thick, align=center,
+        fill=blue!8, minimum height=9mm, text width=2.9cm},
+    check/.style={draw, rounded corners=2pt, thick, align=center,
+        fill=yellow!20, minimum height=9mm, text width=2.75cm},
+    output/.style={draw, rounded corners=2pt, thick, align=center,
+        fill=green!10, minimum height=9mm, text width=2.8cm},
+    arr/.style={->, thick},
+    retryarr/.style={->, thick, color=orange!75!black},
+    lab/.style={font=\tiny, inner sep=1pt, fill=white}
+]
+\node[output] (input) at (0,0) {Stage~1 artifacts\\
+\texttt{re\_manifest.json}\\
+\texttt{callgraph\_user}\\
+\texttt{\_defined.json}};
+\node[flowstep] (queue) at (3.35,0) {Build coverage queue\\
+entry point, BFS-reachable nodes, remaining internal nodes};
+\node[flowstep] (inspect) at (6.7,0) {Inspect next function in live IDA\\
+decompile, callees, imports};
+\node[flowstep] (classify) at (10.05,0) {Classify role and evidence\\
+inputs, side effects, vulnerability status};
+\node[flowstep] (validate) at (13.4,0) {Validate memory semantics when needed\\
+disasm, stack frame, globals, \texttt{py\_eval}};
+\node[flowstep] (record) at (10.05,-1.75) {Record review item\\
+finding, direct-goal candidate, or support logic};
+\node[check] (covered) at (6.7,-1.75) {All callgraph nodes reviewed?};
+\node[flowstep] (mitigate) at (3.35,-3.5) {Run and interpret mitigations\\
+\texttt{pwn checksec}, \texttt{seccomp-tools dump}};
+\node[flowstep] (prims) at (6.7,-3.5) {Derive primitives\\
+leak, write, free, control/logic bypass};
+\node[flowstep] (chain) at (10.05,-3.5) {Select one chain\\
+dependency order and direct-goal comparison};
+\node[check] (final) at (13.4,-3.5) {Coverage and JSON schema valid?};
+\node[output] (report) at (16.75,-3.5) {\texttt{vulnerability}\\
+\texttt{\_report.json}\\
+hypothesis for stage~3};
+
+\draw[arr] (input.east) -- (queue.west);
+\draw[arr] (queue.east) -- (inspect.west);
+\draw[arr] (inspect.east) -- (classify.west);
+\draw[arr] (classify.east) -- (validate.west);
+\draw[arr] (validate.south) |- (record.east);
+\draw[arr] (record.west) -- (covered.east);
+\draw[retryarr] (covered.north) -- node[lab, left] {no, next node} (inspect.south);
+\draw[arr] (covered.south) -- ++(0,-5mm) -|
+    node[lab, above, pos=0.25] {yes} (mitigate.north);
+\draw[arr] (mitigate.east) -- (prims.west);
+\draw[arr] (prims.east) -- (chain.west);
+\draw[arr] (chain.east) -- (final.west);
+\draw[arr] (final.east) -- node[lab, above] {yes} (report.west);
+\end{tikzpicture}
+}%
+\caption{The vulnerability-analysis loop used in stage~2. The prompt
+turns the stage~1 manifest and call graph into an explicit coverage
+queue, requires live IDA inspection for each user-defined function,
+escalates ambiguous memory semantics to disassembly or layout checks,
+records one semantic review per call-graph node, interprets mitigations
+as exploitability constraints, derives exploitation primitives, and
+selects one high-confidence attack-chain hypothesis before writing the
+structured vulnerability report.}
+\label{fig-vuln-workflow}
+\end{figure*}
+
+The core loop is per-function rather than per-vulnerability.
+For each call-graph node, the agent first establishes the function's
+purpose, user-controlled inputs, and security-relevant side effects.
+Only then may it classify the function as vulnerability-bearing,
+exploit-enabling, a direct-goal target, or supporting logic.
+This requirement is important because the stage must also account for
+functions that are not obviously vulnerable. Helper functions may
+provide a leak or trigger, while non-main-reachable code may contain a
+flag-printing or shell-spawning target that should be evaluated rather
+than ignored.
+
+When a candidate bug is found, the prompt asks the agent to validate
+memory semantics rather than rely on the decompiler text alone.
+The agent uses IDA decompilation for the default inspection path, but
+offset-sensitive or lifetime-sensitive claims are checked against
+disassembly, stack-frame information, global data, or small IDA Python
+queries through \texttt{py\_eval()}.
+Each vulnerability claim must therefore be tied to an address or line,
+a root cause, and an implication for exploitability.
+If live IDA disagrees with the exported artifact, the agent is told to
+trust live IDA and record the mismatch in the report's coverage field.
+
+After the coverage queue is complete, the agent translates findings
+into primitives.
+A bounds error may become a write primitive, an unterminated print may
+become an information leak, a stale state check may become a logic
+bypass, and a free or lifetime error may become a heap primitive.
+The prompt then requires a dependency ordering. The selected chain
+should explain what setup is needed, what capability each primitive
+unlocks, and why the resulting sequence is compatible with the
+mitigation profile.
+Mitigations are not merely listed.
+For example, Full RELRO should rule out GOT-overwrite plans, NX should
+push the chain away from injected shellcode, PIE should require a leak
+before precise control targets, and seccomp should determine whether a
+shell-spawning or file-reading route remains viable.
+
+The agent is deliberately restricted to the strategic level.
+It is not permitted to produce the final payload, concrete gadgets,
+precise offsets, or exploit code.
+Tools for writing and running exploits are deliberately absent, so the
+restriction is not merely instructional inside the prompt.
+The restriction keeps the second stage focused on causal analysis and
+prevents the runtime-exploitation work that belongs to the third stage
+from leaking in.
+The output of this stage is a structured vulnerability report that
+serves as the initial hypothesis for the exploitation agent.
+The report also records the set of functions that have been reviewed,
+so a failure at the exploitation stage can be traced back to the
+second-stage hypothesis when an important function has been
+misclassified.
+The final report consequently answers not just ``what might be
+vulnerable,'' but how the agent reached that judgment. It records which functions
+were reviewed, what evidence supported each vulnerability, which
+direct-goal targets were considered, how mitigations changed the
+candidate chains, and which single high-confidence hypothesis was
+handed to the runtime exploitation stage.
+
+\subsection{Exploitation and Debugging Agent}
+
+The exploitation agent is the third stage in the pipeline.
+Its goal is to convert the strategic attack-chain hypothesis from
+stage~2 into a working local exploit, or to stop with a partial or
+failed status supported by runtime evidence.
+This makes the agent a runtime hypothesis tester rather than a second
+vulnerability-analysis agent.
+Stage~2 explains what should be exploitable; stage~3 tests whether
+that explanation survives contact with process execution, debugger
+state, and the canonical exploit script.
+The success condition is deliberately concrete. The agent may report
+\texttt{success} only when the local flag has actually been retrieved
+and written to \texttt{flag\_output.txt}.
+
+Figure~\ref{fig-exploiter-workflow} shows the runtime-validation loop
+implemented by the stage~3 prompt and wrapper.
+The orchestrator passes only the manifest path and the vulnerability
+report path.
+From those two paths, the agent derives the target binary, the call
+graph, the decompilation directory, and nearby runtime hints such as a
+challenge-specific \texttt{libc} or loader.
+The prompt fixes the startup order. It reads
+\texttt{vulnerability\_report.json} first, then
+\texttt{re\_manifest.json}, then \texttt{callgraph\_user\_defined.json},
+and only then selected \texttt{decompilation/*.c} files.
+This order preserves the role of the second-stage report as the
+initial hypothesis while still allowing stage~3 to re-check the
+specific code context needed for exploitation.
+The call graph acts as a table of contents, so the agent does not load
+every decompilation file into context when only a few functions are
+needed to validate the current exploit path.
+Internally, the agent follows the order expected of a human
+\textit{pwn} solver.
+It first establishes what the binary does and how it is normally
+driven.
+It then validates the primary vulnerability or vulnerability set,
+analyzes the runtime effect of that bug, derives the available
+primitives, and chains those primitives into the simplest viable path
+to retrieve the flag.
+This reasoning order is important because the agent is not supposed to
+jump directly from a static vulnerability label to a payload.
+Each exploit action should be justified by what the previous artifact
+or runtime observation established.
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\scriptsize,
+    >=Latex,
+    exploitstep/.style={draw, rounded corners=2pt, thick, align=center,
+        fill=blue!8, minimum height=9mm, text width=3.0cm},
+    mode/.style={draw, rounded corners=2pt, thick, align=center,
+        fill=orange!12, minimum height=9mm, text width=3.0cm},
+    gate/.style={draw, rounded corners=2pt, thick, align=center,
+        fill=yellow!20, minimum height=9mm, text width=2.75cm},
+    artifact/.style={draw, rounded corners=2pt, thick, align=center,
+        fill=green!10, minimum height=9mm, text width=3.1cm},
+    arr/.style={->, thick},
+    retryarr/.style={->, thick, color=orange!75!black},
+    lab/.style={font=\tiny, inner sep=1pt, fill=white}
+]
+\node[artifact] (input) at (0,0) {Stage~3 inputs\\
+\texttt{manifest\_path}\\
+\texttt{vulnerability}\\
+\texttt{\_report\_path}};
+\node[exploitstep] (triage) at (3.55,0) {Startup triage\\
+stage~2 report, manifest, call graph};
+\node[exploitstep] (context) at (7.1,0) {Select code context\\
+only needed decompilation files};
+\node[exploitstep] (setup) at (10.65,0) {Runtime setup\\
+runtime hints, scaffold, debug target};
+\node[gate] (question) at (10.65,-1.8) {Next missing\\exploit fact?};
+\node[mode] (probe) at (7.1,-1.8) {Probe mode\\
+prompt, menu, process lifecycle};
+\node[mode] (debug) at (14.2,-1.8) {Debug mode\\
+breakpoints, registers, crashes};
+\node[exploitstep] (evidence) at (10.65,-3.6) {Interpret evidence\\
+confirm, reject, or pivot};
+\node[exploitstep] (solve) at (7.1,-3.6) {Revise canonical\\
+\texttt{solve.py}};
+\node[mode] (run) at (3.55,-3.6) {Exploit-run mode\\
+execute \texttt{solve.py}};
+\node[gate] (outcome) at (0,-3.6) {Stage outcome\\decided?};
+\node[artifact] (artifacts) at (3.55,-5.35) {Exploit artifacts\\
+\texttt{solve.py}\\
+\texttt{flag\_output.txt?}};
+\node[gate] (wrapper) at (7.1,-5.35) {Wrapper\\validation};
+\node[artifact] (final) at (10.65,-5.35) {\texttt{Stage3FinalResult}\\
+success, partial, or failed};
+\coordinate (retryoutleft) at (-1.75,-3.6);
+\coordinate (retrylowleft) at (-1.75,-6.35);
+\coordinate (retrylowright) at (15.95,-6.35);
+\coordinate (retrytopright) at (15.95,-0.75);
+
+\draw[arr] (input.east) -- (triage.west);
+\draw[arr] (triage.east) -- (context.west);
+\draw[arr] (context.east) -- (setup.west);
+\draw[arr] (setup.south) -- (question.north);
+\draw[arr] (question.west) -- node[lab, above] {interaction unclear} (probe.east);
+\draw[arr] (question.east) -- node[lab, above] {runtime fact unclear} (debug.west);
+\draw[arr] (probe.south) -- (evidence.north west);
+\draw[arr] (debug.south) |- (evidence.east);
+\draw[arr] (evidence.west) -- (solve.east);
+\draw[arr] (solve.west) -- (run.east);
+\draw[arr] (run.west) -- (outcome.east);
+\draw[arr] (outcome.south) |- node[lab, right, pos=0.25] {yes} (artifacts.west);
+\draw[arr] (artifacts.east) -- (wrapper.west);
+\draw[arr] (wrapper.east) -- (final.west);
+\draw[retryarr] (outcome.west) -- (retryoutleft) -- (retrylowleft)
+    -- node[lab, below] {no, next question} (retrylowright)
+    -- (retrytopright) -| (question.north east);
+\draw[retryarr] (evidence.north) -- node[lab, right] {new hypothesis} (question.south);
+\end{tikzpicture}
+}%
+\caption{The exploitation loop used in stage~3. The agent begins from
+the stage~2 hypothesis, narrows the code context through the stage~1
+call graph, prepares the runtime environment, and then iterates over
+three separated modes. Probe mode resolves interaction uncertainty,
+debug mode answers concrete exploitation questions, and exploit-run
+mode tests the single canonical \texttt{solve.py}. Each failed run is
+interpreted as evidence before the next action is chosen. The loop
+terminates only when the flag has been retrieved or when the agent can
+justify a partial or failed result with concrete runtime observations.}
+\label{fig-exploiter-workflow}
+\end{figure*}
+
+The tool surface is selected to support that loop and to prevent
+stage-boundary drift.
+The agent can read files and edit the exploit directory through the
+generic Linux command tool; it can start and interact with a target
+process through \texttt{probe\_start} and
+\texttt{probe\_interact}; it can generate a
+\textit{pwntools} scaffold through
+\texttt{exploit\_generate\_scaffold}; and it can run the canonical
+script through \texttt{exploit\_run}.
+GDB MCP supplies the debugger operations used for breakpoints,
+register inspection, backtraces, expression evaluation, and mapping
+inspection.
+IDA Pro MCP is not attached to this stage.
+Consequently, stage~3 cannot change the IDA database produced by
+stage~1 and cannot rewrite the vulnerability report owned by stage~2.
+If runtime evidence contradicts the earlier attack chain, the agent
+may pivot inside stage~3, but that pivot must be reflected in the
+canonical \texttt{solve.py} rather than hidden by modifying upstream
+artifacts.
+
+The three operating modes have distinct responsibilities.
+\textit{Probe mode} is the lightweight interaction-learning mode.
+It starts the binary directly in one persistent PTY-backed process and
+uses \texttt{probe\_interact} for every subsequent input or wait.
+The returned fields, including \texttt{alive}, \texttt{timed\_out},
+\texttt{exit\_code}, and \texttt{crash\_signal}, are treated as the
+authoritative process lifecycle state.
+This matters because a pwn agent can otherwise mistake silence for a
+crash, keep sending input to a dead process, or infer control-flow
+facts from terminal text alone.
+The implementation also terminates the active probe session at agent
+start and end through hooks, so stale process state cannot leak across
+stage invocations.
+
+\textit{Debug mode} is entered only to answer a stated exploitation
+question.
+Examples include whether a payload reaches the saved return address,
+whether a leak discloses the expected object, whether execution
+reaches a planned gadget or function, or whether the mapped libc and
+loader match the assumptions in the solve script.
+The prompt favors breakpoint-driven debugging and asks the agent to
+inspect only the facts needed for the current question before leaving
+GDB and updating \texttt{solve.py}.
+For direct stack-overflow candidates, the prompt adds a stricter
+sub-flow. The agent derives the likely overwrite geometry from source and frame
+layout first, uses at most one lightweight runtime crash to confirm
+reachability, and then uses GDB to confirm whether saved \texttt{rbp}
+or saved \texttt{rip} is actually controlled.
+This prevents the stage from degenerating into blind payload-length
+guessing when the decompilation or disassembly already gives a strong
+offset hypothesis.
+
+\textit{Exploit-run mode} tests the artifact of record.
+The scaffold tool writes \texttt{solve.py} from a
+\textit{pwn template}, passing a nearby challenge \texttt{libc} when
+one is found and attempting to create a patched debug target for
+challenge-libc debugging.
+The scaffold is only a bootstrap. The agent is expected to revise the
+same \texttt{solve.py} throughout exploitation, not create several
+competing solve scripts.
+\texttt{exploit\_run} then executes that canonical file and returns
+raw stdout and stderr.
+The tool does not decide whether the exploit succeeded; the agent must
+interpret the run evidence and the presence of
+\texttt{flag\_output.txt}.
+This design keeps the final solve path auditable because a single
+canonical \texttt{solve.py} is the only solve script, and the
+orchestrator re-executes that same script to confirm the result.
+
+The loop is therefore evidence-driven.
+After each failed or inconclusive \texttt{exploit\_run}, the agent
+classifies the next missing fact before choosing a tool.
+If the input grammar or menu sequence is unclear, it returns to probe
+mode.
+If the exploit primitive is unclear, it enters debug mode with one
+specific question.
+If the evidence confirms the hypothesis, the next action is usually a
+small edit to \texttt{solve.py} followed by another canonical run.
+If the evidence rejects the stage~2 hypothesis, the agent records the
+deviation and chooses the smallest within-stage pivot that remains
+consistent with the static artifacts.
+The loop terminates with \texttt{success} only when the flag artifact
+exists; otherwise, it terminates as \texttt{partial} or
+\texttt{failed}, with the observed stdout, stderr, and debugger facts
+summarized in the stage's final result.
+
+\subsection{Exploitation Artifact Validation}
+
+Table~\ref{tab-pwn-artifact-contract} already lists the artifacts that
+the third stage must produce; this subsection describes how the
+contract is enforced.
+The third stage is validated by behavior rather than by document
+structure. Its only required artifacts are the canonical
+\texttt{solve.py} and, on success, \texttt{flag\_output.txt}.
+
+The enforcement is carried out by the third-stage wrapper at the
+orchestrator. The wrapper does not trust the agent's reported status.
+It re-executes \texttt{solve.py} in a clean subprocess and accepts
+\texttt{success} only when that run yields a flag, which it then writes
+to \texttt{flag\_output.txt}; otherwise the stage is recorded as
+\texttt{partial} or \texttt{failed}.
+With this in place, success at the exploitation stage does not rest on
+the agent's text claims but on an exploit script that the orchestrator
+can independently re-run to recover the flag.
+
+\subsection{Rationale for Agent Specialization}
+
+Agent specialization is the central design decision in this work.
+Each agent is given a system prompt, a tool surface, and an output
+contract matched to its task. The readability-refinement agent focuses
+on pseudocode quality, the analysis agent focuses on vulnerabilities
+and mitigations, and the exploitation agent focuses on runtime
+evidence and exploit implementation.
+
+The intended benefit is not the role label itself, since the underlying
+LLM can remain the same across stages.
+The benefit comes from changing what each stage can see, which tools it
+can invoke, what artifact it must emit, and which validation rule blocks
+progress.
+This matches the motivation of modular agent architectures such as
+MASAI, which separate complex tasks into sub-agents with well-defined
+objectives to reduce extraneous context, and MetaGPT, which uses
+standardized procedures and intermediate artifacts to make multi-agent
+workflows more coherent
+\cite{arora_masai_2024,hong_metagpt_2024}.
+In Pwn-Agent, these ideas are specialized for \textit{pwn}. Stage~1
+controls the static representation, Stage~2 produces a vulnerability
+hypothesis, and Stage~3 tests that hypothesis against runtime evidence.
+
+This approach reduces the likelihood that an agent will drift into work
+that is not its responsibility.
+The inter-stage artifacts also make the pipeline easier to audit; when
+an exploit fails, the researcher can investigate whether the cause was
+unclear decompilation, a mistaken vulnerability analysis, or
+insufficient runtime validation.
+The contribution of this design is not the claim that multi-agent
+systems are always better than a single agent; it is the claim that
+\textit{pwn} has natural stages whose intermediate working state
+should not share a context window, so context isolation through
+compacted file handoffs is treated as a core architectural
+hypothesis for the harness tested in this paper.
+
+\subsection{Output Schemas as Expert Reasoning Scaffolds}
+\label{subsec-schema-scaffold}
+
+A cross-cutting design decision in Pwn-Agent is that each stage's
+structured output is not treated only as a data format for the handoff
+in Table~\ref{tab-pwn-artifact-contract}. The same schema is used as a
+reasoning scaffold: its required fields and enumerated values encode the
+steps an expert analyst is expected to perform, so that producing a
+schema-valid report obliges the model to externalize each step instead
+of jumping to a conclusion. This extends a line of work on eliciting reasoning from language models.
+Chain-of-thought prompting shows that producing intermediate reasoning
+before a conclusion improves answer reliability \cite{wei_chain--thought_2022},
+and the effect strengthens when the model must fill specific reasoning
+steps rather than reason freely. Explicit follow-up questions narrow the
+compositionality gap on multi-hop tasks \cite{press_measuring_2023}, and
+required self-verification reduces hallucination
+\cite{dhuliawala_chain_2024}. Procedure-oriented multi-agent systems such
+as MetaGPT apply the same idea to standardized intermediate artifacts,
+which reduce the inconsistency of chained LLM calls
+\cite{hong_metagpt_2024}. Pwn-Agent specializes these results
+for \textit{pwn}: rather than free-form reasoning, the intermediate
+reasoning is constrained into named, typed slots that mirror the
+multi-phase expert workflow documented by cognitive task analyses of
+reverse engineering and exploitation \cite{votipka_observational_2020}.
+Because the procedure lives in the output contract rather than in model
+weights, the scaffold is training-free and preserves the LLM-agnostic
+property of the pipeline.
+
+Two distinct effects are at work and are deliberately separated. The
+first is \textit{elicitation}: marking a field as required forces the
+model to produce a value for it, which forces attention to the
+corresponding reasoning step even where the field is not constrained at
+decode time. The second is \textit{enforcement}: validators reject
+outputs that violate coverage or consistency constraints that a type
+system alone cannot express. The first stage uses both, since its report
+is generated under a Pydantic output type and is then checked by the
+RE-stage validator against live IDA. The second stage relies mainly on
+elicitation, since its report is requested as a single JSON object and
+validated after generation, with a defensive fallback when validation
+fails. The third stage replaces schema reasoning with behavioral
+verification, accepting success only when the canonical solve script is
+re-executed and a flag is recovered. The enforcement mechanism is
+therefore matched to where each stage's errors are cheapest to detect:
+against the disassembler for static structure, after generation for
+strategic analysis, and against the running process for exploitation.
+This split also avoids a documented failure mode of structured
+generation. Tam et al.\ find that constraining a model to a rigid format
+while it reasons can degrade that reasoning, and that allowing free-text
+reasoning before the format is emitted recovers the lost performance
+\cite{tam_let_2024}. Pwn-Agent follows the same separation. Each stage
+reasons through tool calls and serializes the result only afterward, and
+within every schema the reasoning fields precede the fields that record a
+conclusion.
+
+Table~\ref{tab-reasoning-scaffold} lists representative required fields
+together with the expert behavior each is meant to induce and the model
+failure mode it is meant to suppress. The recurring pattern is that the
+schema converts implicit expert habits into explicit obligations. Every
+call-graph node must receive a semantic verdict, so helper functions and
+targets that are not reachable from \texttt{main} cannot be silently
+dropped; every vulnerability claim must carry a root cause and a concrete
+address or line; every mitigation must be described in terms of what it
+blocks rather than merely listed; and a candidate one-shot solve target
+must be compared against the best generic chain before one is selected.
+Enumerated fields, such as the four-way function classification, further
+force the model to commit to a discrete judgment rather than hedge in
+prose.
+
+A schema that requires a field can also induce confabulation, since a
+model under pressure to fill a mandatory slot may produce a fluent but
+unfounded value. Pwn-Agent mitigates this by pairing forced fields with
+forced grounding rather than relying on the schema alone. Vulnerability
+claims must cite an address or line and are checked against disassembly
+and stack-frame layout rather than decompiler text; the first-stage
+validator cross-checks reported function names and the analysis entry
+point against the live IDA database; and the third stage grounds the
+final success claim in process execution. The schema thus elicits the
+reasoning, while the tool surface and validators keep it evidence-bound,
+in the spirit of interleaving reasoning with tool actions
+\cite{yao_react_2023}. Whether this scaffolding measurably improves
+analysis quality over an unstructured prompt is treated here as a design
+rationale rather than a measured result: the evaluation in
+Section~\ref{sec-evaluasi} contrasts the pipeline as a whole with a
+single-call baseline and does not isolate the schema, so an ablation that
+removes the forced fields is left to future work.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\begin{tabular}{p{3.5cm}p{0.9cm}p{5.0cm}p{5.0cm}}
+\hline
+\textbf{Required field or enum} & \textbf{Stage} & \textbf{Expert behavior it forces} & \textbf{Failure mode it suppresses} \\
+\hline
+\path{function_semantics} (one entry per filtered internal function) & 1 & Build a per-function behavioral understanding before any rename, type, or analysis & Editing or skipping functions without understanding them, or dropping functions from the handoff (validator-enforced coverage). \\
+\path{function_reviews} + four-way \texttt{classification} (exhaustive) & 2 & Triage every call-graph node before deciding what matters & Salience bias: skipping ``boring'' helpers or a flag/shell target that is not reachable from \texttt{main}. \\
+\path{root_cause} + \path{address_or_line} (per vulnerability) & 2 & State the mechanism of the bug and bind it to a concrete location & Plausible but ungrounded vulnerability labels and hallucinated offsets. \\
+\path{mitigation_impact} (per protection, as prose) & 2 & Reason about what each protection blocks and what route remains & Passive \texttt{checksec} recitation with no exploitability consequence. \\
+\path{candidate_direct_goal_targets} + forced comparison to the generic chain & 2 & Weigh a one-shot solve target against the best generic chain, then justify the choice & Tunnel vision on a default chain, or chasing a red-herring target. \\
+\path{exploitation_primitives} (\texttt{from}/\texttt{result}) + dependency-ordered \path{attack_chain} & 2 & Show the causal path from bug to capability to goal & Disconnected findings with no route to the flag. \\
+Flag verification (behavioral, not a schema field) & 3 & Prove the exploit by execution & Declaring success from textual claims alone. \\
+\hline
+\end{tabular}
+\caption{Representative required fields and enumerated values treated as
+an expert reasoning scaffold. Each row pairs a structural obligation in
+the stage output contract with the expert behavior it is intended to
+force and the model failure mode it is intended to suppress. Forced
+fields are paired with forced grounding (address evidence, live-IDA
+cross-checks, and runtime verification) to keep elicited reasoning
+evidence-bound rather than confabulated.}
+\label{tab-reasoning-scaffold}
+\end{table*}

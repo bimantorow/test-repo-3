@@ -1,0 +1,57 @@
+{
+  "entrypoint": {
+    "name": "main",
+    "addr": "0xa83"
+  },
+  "nodes": [
+    {
+      "addr": "0xa83",
+      "name": "main",
+      "prototype": "int __fastcall(int argc, const char **argv, const char **envp)",
+      "size": "0x1fd",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/main__0xa83.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x9fa",
+          "name": "read_number"
+        },
+        {
+          "addr": "0xa4b",
+          "name": "exit_program"
+        }
+      ]
+    },
+    {
+      "addr": "0x9fa",
+      "name": "read_number",
+      "prototype": "__int64()",
+      "size": "0x51",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/read_number__0x9fa.c",
+      "callers": [
+        {
+          "addr": "0xa83",
+          "name": "main"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0xa4b",
+      "name": "exit_program",
+      "prototype": "void __noreturn()",
+      "size": "0x38",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/exit_program__0xa4b.c",
+      "callers": [
+        {
+          "addr": "0xa83",
+          "name": "main"
+        }
+      ],
+      "callees": []
+    }
+  ]
+}

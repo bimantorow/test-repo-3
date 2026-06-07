@@ -1,0 +1,98 @@
+{
+  "entrypoint": {
+    "name": "simple_prompt",
+    "addr": "0x400699"
+  },
+  "nodes": [
+    {
+      "addr": "0x400699",
+      "name": "simple_prompt",
+      "prototype": "__int64 __fastcall(int, char **, char **)",
+      "size": "0x64",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/simple_prompt__0x400699.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x400590",
+      "name": "validate_stdout_offset",
+      "prototype": "__int64(void)",
+      "size": "0x32",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/validate_stdout_offset__0x400590.c",
+      "callers": [
+        {
+          "addr": "0x400610",
+          "name": "init_once_check"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x4005d0",
+      "name": "zero_stub",
+      "prototype": "__int64(void)",
+      "size": "0x3a",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/zero_stub__0x4005d0.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x400610",
+      "name": "init_once_check",
+      "prototype": null,
+      "size": "0x1c",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/init_once_check__0x400610.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x400590",
+          "name": "validate_stdout_offset"
+        }
+      ]
+    },
+    {
+      "addr": "0x400630",
+      "name": "zero_return_wrapper",
+      "prototype": null,
+      "size": "0x26",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/zero_return_wrapper__0x400630.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x400656",
+      "name": "print_flag_file",
+      "prototype": "int()",
+      "size": "0x43",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/print_flag_file__0x400656.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x400700",
+      "name": "init",
+      "prototype": "void __fastcall(unsigned int, __int64, __int64)",
+      "size": "0x65",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/init__0x400700.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x400770",
+      "name": "fini",
+      "prototype": "void(void)",
+      "size": "0x2",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/fini__0x400770.c",
+      "callers": [],
+      "callees": []
+    }
+  ]
+}

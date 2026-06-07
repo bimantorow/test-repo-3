@@ -1,0 +1,77 @@
+{
+  "functions": [
+    {
+      "addr": "0x401110",
+      "name": "get_lazy_ptr",
+      "purpose": "Returns a pointer to a global lazy\u2011initialization variable.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "g_lazy_ptr"
+      ],
+      "key_side_effects": [
+        "Loads address of g_lazy_ptr"
+      ]
+    },
+    {
+      "addr": "0x401180",
+      "name": "lazy_initialize",
+      "purpose": "Initializes g_lazy_ptr on first call and sets g_lazy_init_done flag.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "g_lazy_ptr",
+        "g_lazy_init_done"
+      ],
+      "key_side_effects": [
+        "If not initialized, calls get_lazy_ptr and sets init flag"
+      ]
+    },
+    {
+      "addr": "0x4011b0",
+      "name": "return_zero_placeholder",
+      "purpose": "Placeholder function that simply returns zero.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Returns 0"
+      ]
+    },
+    {
+      "addr": "0x4011ca",
+      "name": "process_input_magic",
+      "purpose": "Handles magic input pairs to open/read the flag or echo stored data.",
+      "meaningful_inputs": [
+        "first magic constant (a1)",
+        "second magic constant (a2)"
+      ],
+      "shared_state_touched": [
+        "g_file_stream",
+        "byte_404080 (global buffer)"
+      ],
+      "key_side_effects": [
+        "Opens flag.txt, reads into buffer, prints messages, writes to stdout based on magic values"
+      ]
+    },
+    {
+      "addr": "0x4012b5",
+      "name": "print_and_read_input",
+      "purpose": "Prints a static good luck message and reads up to 80 bytes from stdin.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Calls puts, gets, stores input into local buffer"
+      ]
+    },
+    {
+      "addr": "0x4012e4",
+      "name": "main",
+      "purpose": "Program entry that configures stdout buffering and invokes the greeting/input routine.",
+      "meaningful_inputs": [
+        "none (no args used)"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Calls setvbuf, prints greeting, reads user input"
+      ]
+    }
+  ]
+}

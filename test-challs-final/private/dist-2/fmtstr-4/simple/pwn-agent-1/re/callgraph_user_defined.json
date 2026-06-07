@@ -1,0 +1,78 @@
+{
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x40121b"
+  },
+  "nodes": [
+    {
+      "addr": "0x40121b",
+      "name": "main",
+      "prototype": "__int64 __fastcall(__int64, char **, char **)",
+      "size": "0xa1",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/main__0x40121b.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x4011b6",
+          "name": "init_stdio_unbuffered"
+        }
+      ]
+    },
+    {
+      "addr": "0x4011b6",
+      "name": "init_stdio_unbuffered",
+      "prototype": "int()",
+      "size": "0x65",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/init_stdio_unbuffered__0x4011b6.c",
+      "callers": [
+        {
+          "addr": "0x40121b",
+          "name": "main"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x401110",
+      "name": "get_global_ptr",
+      "prototype": "void *()",
+      "size": "0x21",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/get_global_ptr__0x401110.c",
+      "callers": [
+        {
+          "addr": "0x401180",
+          "name": "lazy_init_global_ptr"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x401180",
+      "name": "lazy_init_global_ptr",
+      "prototype": "void *()",
+      "size": "0x21",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/lazy_init_global_ptr__0x401180.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x401110",
+          "name": "get_global_ptr"
+        }
+      ]
+    },
+    {
+      "addr": "0x4011b0",
+      "name": "dummy_ret0",
+      "prototype": null,
+      "size": "0x6",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/dummy_ret0__0x4011b0.c",
+      "callers": [],
+      "callees": []
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "functions": [
+    {
+      "addr": "0x6f0",
+      "name": "get_itm_deregister_func_ptr",
+      "purpose": "Retrieve pointer to ITM deregister function if available",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "returns pointer to ITM deregister function or default value"
+      ]
+    },
+    {
+      "addr": "0x730",
+      "name": "return_zero",
+      "purpose": "Utility function returning constant zero",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "returns 0"
+      ]
+    },
+    {
+      "addr": "0x780",
+      "name": "cxa_finalize_init",
+      "purpose": "Initialize cxa_finalize handling on first call",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "g_cxa_finalize_ptr",
+        "g_cxa_finalize_initialized"
+      ],
+      "key_side_effects": [
+        "calls _cxa_finalize if pointer set",
+        "sets g_cxa_finalize_initialized flag"
+      ]
+    },
+    {
+      "addr": "0x7c0",
+      "name": "maybe_register_classes",
+      "purpose": "Optionally register C++ classes and return zero",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls Jv_RegisterClasses if available",
+        "returns 0"
+      ]
+    },
+    {
+      "addr": "0x7f0",
+      "name": "main",
+      "purpose": "Interactive syscall executor loop",
+      "meaningful_inputs": [
+        "user-provided command string",
+        "syscall number and up to six arguments"
+      ],
+      "shared_state_touched": [
+        "stack_canary (FS:0x28)"
+      ],
+      "key_side_effects": [
+        "prints prompts and syscall details",
+        "invokes Linux syscall",
+        "loops indefinitely"
+      ]
+    },
+    {
+      "addr": "0x970",
+      "name": "init",
+      "purpose": "Iterate over constructor array and invoke each with provided arguments",
+      "meaningful_inputs": [
+        "initialization parameter a1",
+        "initialization parameters a2 and a3"
+      ],
+      "shared_state_touched": [
+        "constructor function pointers at off_200DD8",
+        "count derived from off_200DE0"
+      ],
+      "key_side_effects": [
+        "calls init_proc",
+        "invokes each constructor in range"
+      ]
+    },
+    {
+      "addr": "0x9e0",
+      "name": "fini",
+      "purpose": "Finalization placeholder (no operation)",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "currently does nothing"
+      ]
+    }
+  ]
+}

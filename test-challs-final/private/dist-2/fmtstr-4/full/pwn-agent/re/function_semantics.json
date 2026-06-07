@@ -1,0 +1,62 @@
+{
+  "functions": [
+    {
+      "addr": "0x401110",
+      "name": "return_unknown_address",
+      "purpose": "Return address of an unknown global (unk_404038).",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x401180",
+      "name": "get_unknown_ptr_once",
+      "purpose": "Return cached unknown pointer, initializing it on first call.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "g_unk_init_flag"
+      ],
+      "key_side_effects": [
+        "calls return_unknown_address on first call",
+        "sets g_unk_init_flag"
+      ]
+    },
+    {
+      "addr": "0x4011b0",
+      "name": "noop_return_zero",
+      "purpose": "No-op function returning zero.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x4011b6",
+      "name": "set_unbuffered_stdio",
+      "purpose": "Set unbuffered mode for stdin, stdout, and stderr.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "stdin",
+        "stdout",
+        "stderr"
+      ],
+      "key_side_effects": [
+        "setvbuf calls"
+      ]
+    },
+    {
+      "addr": "0x40121b",
+      "name": "echo_until_quit",
+      "purpose": "Read lines from stdin, echo them, and exit when \"quit\" is entered; also prints address of system function.",
+      "meaningful_inputs": [
+        "stdin lines"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls set_unbuffered_stdio",
+        "printf system address",
+        "fgets stdin",
+        "printf echo"
+      ]
+    }
+  ]
+}

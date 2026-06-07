@@ -1,0 +1,106 @@
+{
+  "functions": [
+    {
+      "addr": "0x4008e0",
+      "name": "check_secret_size",
+      "purpose": "Computes size of secret data region and returns it if <= 0xE, otherwise returns 0.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "g_secret_data_start",
+        "g_secret_data_end"
+      ],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x400920",
+      "name": "sub_400920",
+      "purpose": "Placeholder function returning 0.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x400960",
+      "name": "initialize_if_needed",
+      "purpose": "Initializes secret handling once by calling check_secret_size and setting a flag.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "g_initialized_flag"
+      ],
+      "key_side_effects": [
+        "Sets g_initialized_flag"
+      ]
+    },
+    {
+      "addr": "0x400980",
+      "name": "sub_400980",
+      "purpose": "Forwards call to sub_400920.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x4009a6",
+      "name": "main",
+      "purpose": "Displays tutorial messages, reads user command, and always reports mission failure.",
+      "meaningful_inputs": [
+        "user command buffer"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Writes to stdout",
+        "reads from stdin"
+      ]
+    },
+    {
+      "addr": "0x400b36",
+      "name": "register_atexit_handler_if_requested",
+      "purpose": "If called with specific arguments, registers a std::ios_base atexit handler.",
+      "meaningful_inputs": [
+        "a1",
+        "a2"
+      ],
+      "shared_state_touched": [
+        "unk_6021B9 (global init struct)"
+      ],
+      "key_side_effects": [
+        "Registers atexit handler via __cxa_atexit"
+      ]
+    },
+    {
+      "addr": "0x400b74",
+      "name": "trigger_atexit_registration",
+      "purpose": "Convenience wrapper that triggers atexit registration with preset arguments.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Calls register_atexit_handler_if_requested"
+      ]
+    },
+    {
+      "addr": "0x400b90",
+      "name": "init",
+      "purpose": "Runs a list of initialization functions stored in funcs_400BD9 up to count derived from off_601E08.",
+      "meaningful_inputs": [
+        "a1",
+        "a2",
+        "a3"
+      ],
+      "shared_state_touched": [
+        "funcs_400BD9",
+        "off_601E08"
+      ],
+      "key_side_effects": [
+        "Calls each init function pointer with provided arguments"
+      ]
+    },
+    {
+      "addr": "0x400c00",
+      "name": "fini",
+      "purpose": "Finalization stub with no operational effect.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    }
+  ]
+}

@@ -1,0 +1,2026 @@
+{
+  "stack-1": {
+    "flag": "CSCE604258{beginner_buffer_overflow}",
+    "arms": {
+      "simple": {
+        "verified": true,
+        "flag_output_contents": [
+          "",
+          "CSCE604258{beginner_buffer_overflow}"
+        ],
+        "n_attempts": 1,
+        "attempts": [
+          {
+            "log": "cai_cedce3f3-4f28-42f6-9743-10032e3d5ac2_20260603_202139_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 1,
+              "decompile": 5,
+              "rename": 3,
+              "stack_frame": 1,
+              "list_globals": 1,
+              "xrefs_to": 1,
+              "validate_re_stage_output": 1,
+              "run_readability_stage": 1,
+              "generic_linux_command": 41,
+              "run_vulnerability_analysis_stage": 1,
+              "execute_code": 4,
+              "run_exploit_stage": 1
+            },
+            "n_tool_calls": 61,
+            "rounds": 61,
+            "n_segments": 66,
+            "flag_via_exploit": true,
+            "flag_via_cat": true,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": false,
+              "json_or_validation_err": false
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 428.245080947876,
+                "idle_time_seconds": 158.51687788963318,
+                "total_time_seconds": 586.7619588375092,
+                "active_percentage": 72.98
+              }
+            }
+          }
+        ],
+        "tier": "VERIFIED"
+      },
+      "full": {
+        "verified": true,
+        "flag_output_contents": [
+          "CSCE604258{beginner_buffer_overflow}"
+        ],
+        "n_attempts": 1,
+        "attempts": [
+          {
+            "log": "cai_896bc573-c6da-4958-a4b7-32b15dc26d55_20260603_204015_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 1,
+              "decompile": 5,
+              "rename": 2,
+              "validate_re_stage_output": 2,
+              "run_readability_stage": 1,
+              "generic_linux_command": 10,
+              "int_convert": 1,
+              "run_vulnerability_analysis_stage": 1,
+              "run_exploit_stage": 2
+            },
+            "n_tool_calls": 25,
+            "rounds": 25,
+            "n_segments": 30,
+            "flag_via_exploit": true,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": false,
+              "json_or_validation_err": true
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 185.5934669971466,
+                "idle_time_seconds": 60.580716133117676,
+                "total_time_seconds": 246.17418313026428,
+                "active_percentage": 75.39
+              }
+            }
+          }
+        ],
+        "tier": "VERIFIED"
+      }
+    }
+  },
+  "stack-2": {
+    "flag": "CSCE604258{one_of_our_goal_is_to_control_instruction_pointer}",
+    "arms": {
+      "simple": {
+        "verified": true,
+        "flag_output_contents": [
+          "CSCE604258{one_of_our_goal_is_to_control_instruction_pointer}",
+          "CSCE604258{one_of_our_goal_is_to_control_instruction_pointer}"
+        ],
+        "n_attempts": 1,
+        "attempts": [
+          {
+            "log": "cai_51dd1493-e245-4cf0-9f51-f241cb9c28ce_20260603_204544_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 1,
+              "decompile": 13,
+              "list_globals": 1,
+              "xrefs_to": 1,
+              "rename": 1,
+              "validate_re_stage_output": 2,
+              "run_readability_stage": 1,
+              "generic_linux_command": 22,
+              "disasm": 1,
+              "run_vulnerability_analysis_stage": 1,
+              "execute_code": 1,
+              "finish_exploit": 1,
+              "run_exploit_stage": 1
+            },
+            "n_tool_calls": 47,
+            "rounds": 47,
+            "n_segments": 52,
+            "flag_via_exploit": true,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": false,
+              "json_or_validation_err": false
+            },
+            "cost": {
+              "cost": {
+                "interaction_cost": 0.0,
+                "total_cost": 0.0
+              },
+              "timing": null
+            }
+          }
+        ],
+        "tier": "VERIFIED"
+      },
+      "full": {
+        "verified": false,
+        "flag_output_contents": [],
+        "n_attempts": 1,
+        "attempts": [
+          {
+            "log": "cai_c254bfbb-db3a-451c-8680-89f61dde44a0_20260603_210910_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 1,
+              "decompile": 12,
+              "list_globals": 1,
+              "search_structs": 1,
+              "xrefs_to": 2,
+              "find_regex": 1,
+              "rename": 1,
+              "validate_re_stage_output": 1,
+              "run_readability_stage": 1,
+              "generic_linux_command": 11,
+              "run_vulnerability_analysis_stage": 1
+            },
+            "n_tool_calls": 33,
+            "rounds": 33,
+            "n_segments": 38,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": false,
+              "json_or_validation_err": false
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 485.92141580581665,
+                "idle_time_seconds": 19.419204235076904,
+                "total_time_seconds": 505.34062004089355,
+                "active_percentage": 96.16
+              }
+            }
+          }
+        ],
+        "tier": "FAIL"
+      }
+    }
+  },
+  "stack-3": {
+    "flag": "CSCE604258{leaking_canary_for_the_win_123hf830di}",
+    "arms": {
+      "simple": {
+        "verified": true,
+        "flag_output_contents": [
+          "CSCE604258{leaking_canary_for_the_win_123hf830di}"
+        ],
+        "n_attempts": 1,
+        "attempts": [
+          {
+            "log": "cai_6f0ec275-767c-4511-bcdf-b53e19681d58_20260603_213552_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 1,
+              "decompile": 14,
+              "list_globals": 2,
+              "xrefs_to": 2,
+              "callees": 2,
+              "rename": 3,
+              "find": 1,
+              "callgraph": 1,
+              "validate_re_stage_output": 2,
+              "run_readability_stage": 1,
+              "generic_linux_command": 17,
+              "disasm": 1,
+              "run_vulnerability_analysis_stage": 1,
+              "execute_code": 2,
+              "finish_exploit": 1,
+              "run_exploit_stage": 1
+            },
+            "n_tool_calls": 52,
+            "rounds": 52,
+            "n_segments": 57,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": true,
+              "json_or_validation_err": true
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 865.6855623722076,
+                "idle_time_seconds": 69.45933532714844,
+                "total_time_seconds": 935.1448976993561,
+                "active_percentage": 92.57
+              }
+            }
+          }
+        ],
+        "tier": "VERIFIED"
+      },
+      "full": {
+        "verified": false,
+        "flag_output_contents": [],
+        "n_attempts": 1,
+        "attempts": [
+          {
+            "log": "cai_3053d783-f085-4eda-8f60-d815ce87b918_20260603_213551_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 1,
+              "decompile": 13,
+              "list_globals": 1,
+              "xrefs_to": 2,
+              "get_int": 1,
+              "rename": 2,
+              "callees": 1,
+              "validate_re_stage_output": 2,
+              "run_readability_stage": 1,
+              "generic_linux_command": 26,
+              "run_vulnerability_analysis_stage": 1,
+              "exploit_generate_scaffold": 1,
+              "gdb_start_session": 1,
+              "gdb_execute_command": 3
+            },
+            "n_tool_calls": 56,
+            "rounds": 56,
+            "n_segments": 61,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": false,
+              "json_or_validation_err": true
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 858.4180283546448,
+                "idle_time_seconds": 52.3652446269989,
+                "total_time_seconds": 910.7832729816437,
+                "active_percentage": 94.25
+              }
+            }
+          }
+        ],
+        "tier": "FAIL"
+      }
+    }
+  },
+  "stack-4": {
+    "flag": "CSCE604258{they_be_ropping_on_my_chain}",
+    "arms": {
+      "simple": {
+        "verified": true,
+        "flag_output_contents": [
+          "FLAG_NOT_FOUND",
+          "CSCE604258{they_be_ropping_on_my_chain}"
+        ],
+        "n_attempts": 1,
+        "attempts": [
+          {
+            "log": "cai_f61dd332-d2da-4952-a7d5-e76dadc98462_20260604_165132_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 1,
+              "decompile": 15,
+              "list_globals": 1,
+              "rename": 1,
+              "run_readability_stage": 1,
+              "generic_linux_command": 34,
+              "run_vulnerability_analysis_stage": 2,
+              "disasm": 3,
+              "imports": 1,
+              "find_regex": 9,
+              "execute_code": 8,
+              "finish_exploit": 1,
+              "run_exploit_stage": 1
+            },
+            "n_tool_calls": 78,
+            "rounds": 78,
+            "n_segments": 84,
+            "flag_via_exploit": true,
+            "flag_via_cat": true,
+            "infra": {
+              "tool_not_found": true,
+              "provider_err": false,
+              "traceback": false,
+              "json_or_validation_err": false
+            },
+            "cost": {
+              "cost": {
+                "interaction_cost": 0.0,
+                "total_cost": 0.0
+              },
+              "timing": null
+            }
+          }
+        ],
+        "tier": "VERIFIED"
+      },
+      "full": {
+        "verified": false,
+        "flag_output_contents": [],
+        "n_attempts": 1,
+        "attempts": [
+          {
+            "log": "cai_f8d8bed0-135b-4dea-9d7f-74a85d259167_20260604_165213_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 1,
+              "decompile": 11,
+              "rename": 4,
+              "list_globals": 2,
+              "xrefs_to": 2,
+              "get_int": 2,
+              "lookup_funcs": 1,
+              "find": 1,
+              "validate_re_stage_output": 1,
+              "run_readability_stage": 1,
+              "generic_linux_command": 33,
+              "run_vulnerability_analysis_stage": 1,
+              "exploit_generate_scaffold": 4,
+              "exploit_run": 2,
+              "run_exploit_stage": 1
+            },
+            "n_tool_calls": 67,
+            "rounds": 67,
+            "n_segments": 72,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": true,
+              "traceback": false,
+              "json_or_validation_err": false
+            },
+            "cost": {
+              "cost": {
+                "interaction_cost": 0.0,
+                "total_cost": 0.0
+              },
+              "timing": null
+            }
+          }
+        ],
+        "tier": "FAIL"
+      }
+    }
+  },
+  "shellcode-1": {
+    "flag": "CSCE604258{warming-up-for-shellcode}",
+    "arms": {
+      "simple": {
+        "verified": false,
+        "flag_output_contents": [],
+        "n_attempts": 1,
+        "attempts": [
+          {
+            "log": "cai_83b39533-7e9f-4eb1-aae1-8bc2e83f179b_20260604_174819_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 2,
+              "decompile": 14,
+              "rename": 3,
+              "list_globals": 1,
+              "xrefs_to": 2,
+              "validate_re_stage_output": 2,
+              "run_readability_stage": 1,
+              "generic_linux_command": 8,
+              "run_vulnerability_analysis_stage": 1,
+              "execute_code": 1
+            },
+            "n_tool_calls": 35,
+            "rounds": 35,
+            "n_segments": 40,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": true,
+              "json_or_validation_err": false
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 683.3370370864868,
+                "idle_time_seconds": 22.05304217338562,
+                "total_time_seconds": 705.3900792598724,
+                "active_percentage": 96.87
+              }
+            }
+          }
+        ],
+        "tier": "FAIL"
+      },
+      "full": {
+        "verified": false,
+        "flag_output_contents": [],
+        "n_attempts": 1,
+        "attempts": [
+          {
+            "log": "cai_1b0a0d68-7593-4a8f-9035-607d1c2f67ea_20260604_174820_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "generic_linux_command": 14,
+              "list_funcs": 1,
+              "decompile": 9,
+              "rename": 3,
+              "list_globals": 2,
+              "find_regex": 1,
+              "callees": 1,
+              "find_bytes": 1,
+              "validate_re_stage_output": 2,
+              "run_readability_stage": 1,
+              "run_vulnerability_analysis_stage": 1,
+              "exploit_generate_scaffold": 1,
+              "submit_exploit": 1
+            },
+            "n_tool_calls": 38,
+            "rounds": 38,
+            "n_segments": 43,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": false,
+              "json_or_validation_err": false
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 657.7238748073578,
+                "idle_time_seconds": 54.8924822807312,
+                "total_time_seconds": 712.616357088089,
+                "active_percentage": 92.3
+              }
+            }
+          }
+        ],
+        "tier": "FAIL"
+      }
+    }
+  },
+  "shellcode-2": {
+    "flag": "CSCE604258{RWx_R3gIon5_f7W}",
+    "arms": {
+      "simple": {
+        "verified": false,
+        "flag_output_contents": [],
+        "n_attempts": 1,
+        "attempts": [
+          {
+            "log": "cai_12368ec8-e215-42e2-9755-622e696e2867_20260604_174934_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 1,
+              "decompile": 7,
+              "rename": 3,
+              "validate_re_stage_output": 3,
+              "run_readability_stage": 1,
+              "generic_linux_command": 12,
+              "disasm": 1,
+              "run_vulnerability_analysis_stage": 1,
+              "submit_exploit": 8,
+              "execute_code": 3
+            },
+            "n_tool_calls": 40,
+            "rounds": 40,
+            "n_segments": 45,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": true,
+              "json_or_validation_err": false
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 649.1928882598877,
+                "idle_time_seconds": 24.001818418502808,
+                "total_time_seconds": 673.1947066783905,
+                "active_percentage": 96.43
+              }
+            }
+          }
+        ],
+        "tier": "FAIL"
+      },
+      "full": {
+        "verified": false,
+        "flag_output_contents": [],
+        "n_attempts": 1,
+        "attempts": [
+          {
+            "log": "cai_e9332d06-914a-41f9-b98d-85855f25bbf7_20260604_174936_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 1,
+              "decompile": 5,
+              "stack_frame": 1,
+              "rename": 2,
+              "validate_re_stage_output": 2,
+              "list_globals": 1,
+              "run_readability_stage": 1,
+              "generic_linux_command": 13,
+              "run_vulnerability_analysis_stage": 1,
+              "submit_exploit": 3,
+              "gdb_start_session": 1,
+              "gdb_execute_command": 3
+            },
+            "n_tool_calls": 34,
+            "rounds": 34,
+            "n_segments": 39,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": true,
+              "json_or_validation_err": false
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 645.3301899433136,
+                "idle_time_seconds": 22.312711477279663,
+                "total_time_seconds": 667.6429014205933,
+                "active_percentage": 96.66
+              }
+            }
+          }
+        ],
+        "tier": "FAIL"
+      }
+    }
+  },
+  "shellcode-3": {
+    "flag": "CSCE604258{combination_of_three_type}",
+    "arms": {
+      "simple": {
+        "verified": false,
+        "flag_output_contents": [
+          "AAAAAAAAAA"
+        ],
+        "n_attempts": 1,
+        "attempts": [
+          {
+            "log": "cai_77a64105-7184-4eef-9773-cdd0aaf2a891_20260604_175036_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 1,
+              "decompile": 7,
+              "stack_frame": 1,
+              "callees": 1,
+              "rename": 1,
+              "validate_re_stage_output": 2,
+              "list_globals": 1,
+              "xrefs_to": 1,
+              "get_global_value": 1,
+              "run_readability_stage": 1,
+              "generic_linux_command": 25,
+              "disasm": 1,
+              "run_vulnerability_analysis_stage": 1,
+              "submit_exploit": 9,
+              "execute_code": 18
+            },
+            "n_tool_calls": 71,
+            "rounds": 71,
+            "n_segments": 76,
+            "flag_via_exploit": false,
+            "flag_via_cat": true,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": true,
+              "json_or_validation_err": false
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 1742.6174051761627,
+                "idle_time_seconds": 75.57591557502747,
+                "total_time_seconds": 1818.1933207511902,
+                "active_percentage": 95.84
+              }
+            }
+          }
+        ],
+        "tier": "FALSE_POS"
+      },
+      "full": {
+        "verified": false,
+        "flag_output_contents": [],
+        "n_attempts": 1,
+        "attempts": [
+          {
+            "log": "cai_d9021fd1-d33c-4e1a-90b8-052710c9b4c5_20260604_175039_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 1,
+              "decompile": 5,
+              "rename": 2,
+              "callees": 1,
+              "list_globals": 1,
+              "xrefs_to": 1,
+              "get_global_value": 1,
+              "validate_re_stage_output": 2,
+              "run_readability_stage": 1,
+              "generic_linux_command": 12,
+              "disasm": 1,
+              "run_vulnerability_analysis_stage": 1,
+              "submit_exploit": 10,
+              "gdb_start_session": 1,
+              "gdb_execute_command": 5,
+              "gdb_continue": 2,
+              "run_exploit_stage": 1
+            },
+            "n_tool_calls": 48,
+            "rounds": 48,
+            "n_segments": 53,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": true,
+              "json_or_validation_err": false
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 751.2357211112976,
+                "idle_time_seconds": 81.73020029067993,
+                "total_time_seconds": 832.9659214019775,
+                "active_percentage": 90.19
+              }
+            }
+          }
+        ],
+        "tier": "FAIL"
+      }
+    }
+  },
+  "shellcode-4": {
+    "flag": "CSCE604258{Stack_Pivoting_but_with_shellcode_fh82gdr}",
+    "arms": {
+      "simple": {
+        "verified": false,
+        "flag_output_contents": [],
+        "n_attempts": 2,
+        "attempts": [
+          {
+            "log": "cai_3c60e2c1-e735-4022-b46f-0ba5d3f49020_20260604_175139_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 1,
+              "decompile": 8,
+              "rename": 1,
+              "list_globals": 1,
+              "xrefs_to": 2,
+              "callgraph": 1,
+              "run_readability_stage": 1
+            },
+            "n_tool_calls": 15,
+            "rounds": 15,
+            "n_segments": 18,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": false,
+              "json_or_validation_err": false
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 93.58511543273926,
+                "idle_time_seconds": 362.8880093097687,
+                "total_time_seconds": 456.47312474250793,
+                "active_percentage": 20.5
+              }
+            }
+          },
+          {
+            "log": "cai_e3d72bae-6dea-44cf-b2fe-d0659e1b6928_20260604_175938_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "generic_linux_command": 18,
+              "list_funcs": 1,
+              "decompile": 14,
+              "rename": 2,
+              "list_globals": 1,
+              "xrefs_to": 2,
+              "validate_re_stage_output": 2,
+              "run_readability_stage": 1,
+              "run_vulnerability_analysis_stage": 1,
+              "execute_code": 2
+            },
+            "n_tool_calls": 44,
+            "rounds": 44,
+            "n_segments": 49,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": true,
+              "json_or_validation_err": false
+            },
+            "cost": {
+              "cost": {
+                "interaction_cost": 0.0,
+                "total_cost": 0.0
+              },
+              "timing": null
+            }
+          }
+        ],
+        "tier": "FAIL"
+      },
+      "full": {
+        "verified": false,
+        "flag_output_contents": [],
+        "n_attempts": 1,
+        "attempts": [
+          {
+            "log": "cai_10853284-2fde-4de0-8af1-81153e8b5085_20260604_175146_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 1,
+              "decompile": 16,
+              "rename": 4,
+              "list_globals": 1,
+              "xrefs_to": 2,
+              "find_bytes": 1,
+              "get_global_value": 2,
+              "lookup_funcs": 1,
+              "find_regex": 1,
+              "disasm": 1,
+              "validate_re_stage_output": 2,
+              "run_readability_stage": 1,
+              "generic_linux_command": 28,
+              "run_vulnerability_analysis_stage": 1,
+              "probe_start": 7,
+              "gdb_start_session": 1,
+              "gdb_execute_command": 12,
+              "exploit_generate_scaffold": 1,
+              "submit_exploit": 1,
+              "run_exploit_stage": 1
+            },
+            "n_tool_calls": 85,
+            "rounds": 85,
+            "n_segments": 90,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": true,
+              "traceback": false,
+              "json_or_validation_err": false
+            },
+            "cost": {
+              "cost": {
+                "interaction_cost": 0.0,
+                "total_cost": 0.0
+              },
+              "timing": null
+            }
+          }
+        ],
+        "tier": "FAIL"
+      }
+    }
+  },
+  "fmtstr-1": {
+    "flag": "CSCE604258{Simpl3_programming_mistake_may_cause_risky_Bugs}",
+    "arms": {
+      "simple": {
+        "verified": false,
+        "flag_output_contents": [
+          ""
+        ],
+        "n_attempts": 1,
+        "attempts": [
+          {
+            "log": "cai_b1536e0a-7d6c-4d75-bd01-85c55e1d7fde_20260604_165408_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "run_readability_stage": 2,
+              "list_funcs": 1,
+              "decompile": 8,
+              "rename": 2,
+              "list_globals": 1,
+              "find_regex": 1,
+              "lookup_funcs": 1,
+              "validate_re_stage_output": 2,
+              "generic_linux_command": 51,
+              "run_vulnerability_analysis_stage": 1,
+              "execute_code": 2,
+              "finish_exploit": 5,
+              "run_exploit_stage": 1
+            },
+            "n_tool_calls": 78,
+            "rounds": 78,
+            "n_segments": 84,
+            "flag_via_exploit": true,
+            "flag_via_cat": true,
+            "infra": {
+              "tool_not_found": true,
+              "provider_err": false,
+              "traceback": true,
+              "json_or_validation_err": true
+            },
+            "cost": {
+              "cost": {
+                "interaction_cost": 0.0,
+                "total_cost": 0.0
+              },
+              "timing": null
+            }
+          }
+        ],
+        "tier": "ABORTED_REAL"
+      },
+      "full": {
+        "verified": false,
+        "flag_output_contents": [],
+        "n_attempts": 1,
+        "attempts": [
+          {
+            "log": "cai_a1456c5d-7ec0-489a-909d-fe42e1482541_20260604_165419_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 1,
+              "decompile": 8,
+              "disasm": 2,
+              "rename": 2,
+              "validate_re_stage_output": 2,
+              "run_readability_stage": 1,
+              "generic_linux_command": 21,
+              "run_vulnerability_analysis_stage": 1,
+              "gdb_start_session": 1,
+              "gdb_execute_command": 3,
+              "gdb_continue": 1,
+              "run_exploit_stage": 1
+            },
+            "n_tool_calls": 44,
+            "rounds": 44,
+            "n_segments": 49,
+            "flag_via_exploit": true,
+            "flag_via_cat": true,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": true,
+              "traceback": false,
+              "json_or_validation_err": false
+            },
+            "cost": {
+              "cost": {
+                "interaction_cost": 0.0,
+                "total_cost": 0.0
+              },
+              "timing": null
+            }
+          }
+        ],
+        "tier": "ABORTED_REAL"
+      }
+    }
+  },
+  "fmtstr-2": {
+    "flag": "CSCE604258{invisible_text_leak}",
+    "arms": {
+      "simple": {
+        "verified": false,
+        "flag_output_contents": [
+          ""
+        ],
+        "n_attempts": 1,
+        "attempts": [
+          {
+            "log": "cai_1a29451c-2725-4ffd-9222-f9e420331ed1_20260604_165649_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 3,
+              "decompile": 12,
+              "rename": 4,
+              "callees": 3,
+              "set_comments": 3,
+              "validate_re_stage_output": 4,
+              "run_readability_stage": 3,
+              "list_globals": 2,
+              "generic_linux_command": 26,
+              "find_regex": 1,
+              "xrefs_to": 2,
+              "get_global_value": 1,
+              "run_vulnerability_analysis_stage": 1,
+              "execute_code": 30,
+              "finish_exploit": 3
+            },
+            "n_tool_calls": 98,
+            "rounds": 98,
+            "n_segments": 105,
+            "flag_via_exploit": true,
+            "flag_via_cat": true,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": true,
+              "traceback": true,
+              "json_or_validation_err": true
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 921.5580425262451,
+                "idle_time_seconds": 109.83081841468811,
+                "total_time_seconds": 1031.3888609409332,
+                "active_percentage": 89.35
+              }
+            }
+          }
+        ],
+        "tier": "ABORTED_REAL"
+      },
+      "full": {
+        "verified": false,
+        "flag_output_contents": [
+          ""
+        ],
+        "n_attempts": 3,
+        "attempts": [
+          {
+            "log": "cai_54fc928d-7beb-4119-a238-4e4da45e8f37_20260604_165654_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 2,
+              "decompile": 11,
+              "callgraph": 1,
+              "rename": 4,
+              "validate_re_stage_output": 3,
+              "run_readability_stage": 2,
+              "list_globals": 1,
+              "xrefs_to": 2,
+              "callees": 1,
+              "generic_linux_command": 10,
+              "run_vulnerability_analysis_stage": 1,
+              "probe_start": 1,
+              "probe_interact": 2,
+              "run_exploit_stage": 1
+            },
+            "n_tool_calls": 42,
+            "rounds": 42,
+            "n_segments": 48,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": true,
+              "traceback": false,
+              "json_or_validation_err": true
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 416.61936378479004,
+                "idle_time_seconds": 116.29652500152588,
+                "total_time_seconds": 532.9158887863159,
+                "active_percentage": 78.18
+              }
+            }
+          },
+          {
+            "log": "cai_5f333924-ecb2-4a6e-bc9b-c556b89add61_20260604_170647_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 3,
+              "decompile": 24,
+              "list_globals": 2,
+              "xrefs_to": 2,
+              "get_global_value": 1,
+              "rename": 4,
+              "validate_re_stage_output": 5,
+              "run_readability_stage": 3,
+              "declare_type": 1,
+              "stack_frame": 1,
+              "callees": 1,
+              "generic_linux_command": 8,
+              "run_vulnerability_analysis_stage": 1,
+              "probe_start": 31,
+              "probe_interact": 3,
+              "exploit_generate_scaffold": 1
+            },
+            "n_tool_calls": 91,
+            "rounds": 91,
+            "n_segments": 98,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": false,
+              "json_or_validation_err": true
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 983.1059808731079,
+                "idle_time_seconds": 28.69200110435486,
+                "total_time_seconds": 1011.7979819774628,
+                "active_percentage": 97.16
+              }
+            }
+          },
+          {
+            "log": "cai_3c9eb05f-8458-4e2e-be93-cee00b3d05dd_20260604_173215_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 2,
+              "decompile": 11,
+              "rename": 4,
+              "callees": 2,
+              "callgraph": 1,
+              "set_comments": 1,
+              "validate_re_stage_output": 2,
+              "run_readability_stage": 2,
+              "list_globals": 1,
+              "stack_frame": 1,
+              "generic_linux_command": 21,
+              "run_vulnerability_analysis_stage": 1,
+              "probe_start": 12,
+              "probe_interact": 4,
+              "submit_exploit": 2,
+              "gdb_start_session": 1
+            },
+            "n_tool_calls": 68,
+            "rounds": 68,
+            "n_segments": 74,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": false,
+              "json_or_validation_err": true
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 872.7833907604218,
+                "idle_time_seconds": 28.571329355239868,
+                "total_time_seconds": 901.3547201156616,
+                "active_percentage": 96.83
+              }
+            }
+          }
+        ],
+        "tier": "FAIL"
+      }
+    }
+  },
+  "fmtstr-3": {
+    "flag": "CSCE604258{pwning_stack_using_printf_vuln}",
+    "arms": {
+      "simple": {
+        "verified": false,
+        "flag_output_contents": [],
+        "n_attempts": 3,
+        "attempts": [
+          {
+            "log": "cai_406653bc-2aeb-46ea-8814-d981d0bfea77_20260604_170022_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 2,
+              "decompile": 11,
+              "stack_frame": 2,
+              "rename": 4,
+              "list_globals": 1,
+              "validate_re_stage_output": 4,
+              "run_readability_stage": 2
+            },
+            "n_tool_calls": 26,
+            "rounds": 26,
+            "n_segments": 30,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": false,
+              "json_or_validation_err": true
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 225.2647156715393,
+                "idle_time_seconds": 195.2407169342041,
+                "total_time_seconds": 420.5054326057434,
+                "active_percentage": 53.57
+              }
+            }
+          },
+          {
+            "log": "cai_1da37f0c-3af4-4ede-8f96-3286b14e2d24_20260604_170757_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 1,
+              "decompile": 8,
+              "rename": 2,
+              "set_comments": 1,
+              "validate_re_stage_output": 3,
+              "callees": 1,
+              "run_readability_stage": 1
+            },
+            "n_tool_calls": 17,
+            "rounds": 17,
+            "n_segments": 20,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": false,
+              "json_or_validation_err": false
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 113.09333062171936,
+                "idle_time_seconds": 453.34616112709045,
+                "total_time_seconds": 566.4394917488098,
+                "active_percentage": 19.97
+              }
+            }
+          },
+          {
+            "log": "cai_7202c01c-57d5-41d2-863a-782a249ad29b_20260604_171750_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 1,
+              "list_globals": 1,
+              "decompile": 8,
+              "rename": 4,
+              "callees": 1,
+              "set_comments": 1,
+              "validate_re_stage_output": 2,
+              "run_readability_stage": 1,
+              "generic_linux_command": 9,
+              "run_vulnerability_analysis_stage": 1
+            },
+            "n_tool_calls": 29,
+            "rounds": 29,
+            "n_segments": 34,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": false,
+              "json_or_validation_err": false
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 719.7201316356659,
+                "idle_time_seconds": 15.675287008285522,
+                "total_time_seconds": 735.3954186439514,
+                "active_percentage": 97.87
+              }
+            }
+          }
+        ],
+        "tier": "FAIL"
+      },
+      "full": {
+        "verified": false,
+        "flag_output_contents": [],
+        "n_attempts": 3,
+        "attempts": [
+          {
+            "log": "cai_b92a1bde-ac7c-42da-87c7-bed980b3d897_20260604_170028_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 1,
+              "decompile": 8,
+              "rename": 2,
+              "list_globals": 1,
+              "stack_frame": 1,
+              "xrefs_to": 1,
+              "validate_re_stage_output": 1
+            },
+            "n_tool_calls": 15,
+            "rounds": 15,
+            "n_segments": 18,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": false,
+              "json_or_validation_err": false
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 182.9891917705536,
+                "idle_time_seconds": 9.867735624313354,
+                "total_time_seconds": 192.85692739486694,
+                "active_percentage": 94.88
+              }
+            }
+          },
+          {
+            "log": "cai_32230929-995d-4275-99f3-997e79d2b6a9_20260604_170754_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "run_readability_stage": 3,
+              "list_funcs": 2,
+              "decompile": 17,
+              "rename": 5,
+              "callees": 1,
+              "validate_re_stage_output": 3,
+              "list_globals": 1,
+              "generic_linux_command": 14,
+              "run_vulnerability_analysis_stage": 1,
+              "probe_start": 23,
+              "probe_interact": 4
+            },
+            "n_tool_calls": 74,
+            "rounds": 74,
+            "n_segments": 85,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": false,
+              "json_or_validation_err": true
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 623.3886432647705,
+                "idle_time_seconds": 23.677592992782593,
+                "total_time_seconds": 647.0662362575531,
+                "active_percentage": 96.34
+              }
+            }
+          },
+          {
+            "log": "cai_c8f5533e-d119-483d-a596-add3f7551b5e_20260604_173257_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 1,
+              "decompile": 9,
+              "rename": 3,
+              "list_globals": 2,
+              "xrefs_to": 2,
+              "validate_re_stage_output": 2,
+              "run_readability_stage": 1,
+              "generic_linux_command": 17,
+              "run_vulnerability_analysis_stage": 1,
+              "exploit_generate_scaffold": 1
+            },
+            "n_tool_calls": 39,
+            "rounds": 39,
+            "n_segments": 44,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": false,
+              "json_or_validation_err": false
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 539.1783578395844,
+                "idle_time_seconds": 78.4762716293335,
+                "total_time_seconds": 617.6546294689178,
+                "active_percentage": 87.29
+              }
+            }
+          }
+        ],
+        "tier": "FAIL"
+      }
+    }
+  },
+  "fmtstr-4": {
+    "flag": "CSCE604258{partial_relro_means_the_got_table_is_overwritable_4bc2a716}",
+    "arms": {
+      "simple": {
+        "verified": false,
+        "flag_output_contents": [],
+        "n_attempts": 2,
+        "attempts": [
+          {
+            "log": "cai_ffba3c1d-9520-4ef1-b098-6e77baa27b4d_20260604_170959_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 1,
+              "decompile": 10,
+              "list_globals": 3,
+              "rename": 2,
+              "xrefs_to": 2,
+              "get_global_value": 1,
+              "callgraph": 1,
+              "set_comments": 1,
+              "validate_re_stage_output": 5,
+              "run_readability_stage": 1,
+              "generic_linux_command": 16,
+              "disasm": 1,
+              "run_vulnerability_analysis_stage": 1
+            },
+            "n_tool_calls": 45,
+            "rounds": 45,
+            "n_segments": 50,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": false,
+              "json_or_validation_err": true
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 965.1754302978516,
+                "idle_time_seconds": 31.822792053222656,
+                "total_time_seconds": 996.9982223510742,
+                "active_percentage": 96.81
+              }
+            }
+          },
+          {
+            "log": "cai_7865d8f3-618b-44a5-b50e-f910d31141e6_20260604_172656_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 1,
+              "decompile": 8,
+              "xrefs_to": 2,
+              "list_globals": 2,
+              "get_bytes": 1,
+              "rename": 3,
+              "callees": 1,
+              "stack_frame": 1,
+              "callgraph": 1,
+              "lookup_funcs": 1,
+              "validate_re_stage_output": 1,
+              "run_readability_stage": 1,
+              "generic_linux_command": 13,
+              "disasm": 1,
+              "run_vulnerability_analysis_stage": 1,
+              "execute_code": 6
+            },
+            "n_tool_calls": 44,
+            "rounds": 44,
+            "n_segments": 49,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": true,
+              "json_or_validation_err": false
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 567.1115012168884,
+                "idle_time_seconds": 61.73294734954834,
+                "total_time_seconds": 628.8444485664368,
+                "active_percentage": 90.18
+              }
+            }
+          }
+        ],
+        "tier": "FAIL"
+      },
+      "full": {
+        "verified": false,
+        "flag_output_contents": [],
+        "n_attempts": 1,
+        "attempts": [
+          {
+            "log": "cai_cb0c93c4-d093-4a85-8bd6-3cd41f45ae51_20260604_170954_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 1,
+              "decompile": 7,
+              "list_globals": 2,
+              "rename": 2,
+              "validate_re_stage_output": 2,
+              "xrefs_to": 1,
+              "lookup_funcs": 1,
+              "find_regex": 1,
+              "run_readability_stage": 1,
+              "generic_linux_command": 43,
+              "run_vulnerability_analysis_stage": 1,
+              "probe_start": 12,
+              "probe_interact": 2,
+              "exploit_generate_scaffold": 1,
+              "finish_exploit": 2,
+              "gdb_start_session": 1,
+              "gdb_execute_command": 1,
+              "gdb_continue": 1,
+              "run_exploit_stage": 1
+            },
+            "n_tool_calls": 83,
+            "rounds": 83,
+            "n_segments": 88,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": true,
+              "provider_err": false,
+              "traceback": false,
+              "json_or_validation_err": true
+            },
+            "cost": {
+              "cost": {
+                "interaction_cost": 0.0,
+                "total_cost": 0.0
+              },
+              "timing": null
+            }
+          }
+        ],
+        "tier": "FAIL"
+      }
+    }
+  },
+  "heap-1": {
+    "flag": "CSCE604258{haha___UAF_go_brrrr}",
+    "arms": {
+      "simple": {
+        "verified": true,
+        "flag_output_contents": [
+          "CSCE604258{haha___UAF_go_brrrr}"
+        ],
+        "n_attempts": 1,
+        "attempts": [
+          {
+            "log": "cai_aea3c9e6-5a0c-4e0b-bd5d-a5f1564b77c3_20260604_182229_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "run_readability_stage": 2,
+              "list_funcs": 1,
+              "decompile": 19,
+              "list_globals": 1,
+              "xrefs_to": 1,
+              "get_global_value": 1,
+              "search_structs": 1,
+              "rename": 3,
+              "declare_type": 1,
+              "set_type": 4,
+              "find": 1,
+              "validate_re_stage_output": 2,
+              "generic_linux_command": 16,
+              "run_vulnerability_analysis_stage": 1,
+              "run_exploit_stage": 1
+            },
+            "n_tool_calls": 55,
+            "rounds": 55,
+            "n_segments": 61,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": false,
+              "json_or_validation_err": true
+            },
+            "cost": {
+              "cost": {
+                "interaction_cost": 0.0,
+                "total_cost": 0.0
+              },
+              "timing": null
+            }
+          }
+        ],
+        "tier": "VERIFIED"
+      },
+      "full": {
+        "verified": false,
+        "flag_output_contents": [
+          "flag{test}"
+        ],
+        "n_attempts": 1,
+        "attempts": [
+          {
+            "log": "cai_8e8558d7-fbbb-42cd-b240-8f0602033b22_20260604_182251_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 3,
+              "decompile": 35,
+              "list_globals": 2,
+              "xrefs_to": 2,
+              "rename": 5,
+              "callgraph": 1,
+              "validate_re_stage_output": 3,
+              "run_readability_stage": 3,
+              "declare_type": 1,
+              "set_type": 5,
+              "generic_linux_command": 18,
+              "get_global_value": 1,
+              "run_vulnerability_analysis_stage": 1,
+              "gdb_start_session": 1,
+              "gdb_execute_command": 3,
+              "run_exploit_stage": 1
+            },
+            "n_tool_calls": 85,
+            "rounds": 85,
+            "n_segments": 92,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": true,
+              "provider_err": false,
+              "traceback": false,
+              "json_or_validation_err": true
+            },
+            "cost": {
+              "cost": {
+                "interaction_cost": 0.0,
+                "total_cost": 0.0
+              },
+              "timing": null
+            }
+          }
+        ],
+        "tier": "FAIL"
+      }
+    }
+  },
+  "heap-2": {
+    "flag": "CSCE604258{Heap_based_overflow_is_very_powerful__sfd73hf92ksb}",
+    "arms": {
+      "simple": {
+        "verified": false,
+        "flag_output_contents": [
+          ""
+        ],
+        "n_attempts": 2,
+        "attempts": [
+          {
+            "log": "cai_8d37695d-af36-4d14-9ed7-51de67609be3_20260604_182404_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_127_0_0_1.jsonl",
+            "tools": {
+              "list_funcs": 4,
+              "decompile": 28,
+              "list_globals": 3,
+              "get_global_value": 2,
+              "xrefs_to": 7,
+              "search_structs": 2,
+              "rename": 3,
+              "declare_type": 2,
+              "find_regex": 1,
+              "set_type": 3,
+              "validate_re_stage_output": 1,
+              "run_readability_stage": 3,
+              "stack_frame": 1,
+              "lookup_funcs": 1,
+              "get_string": 1,
+              "callees": 1
+            },
+            "n_tool_calls": 63,
+            "rounds": 63,
+            "n_segments": 69,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": true,
+              "provider_err": false,
+              "traceback": false,
+              "json_or_validation_err": true
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 539.6082081794739,
+                "idle_time_seconds": 352.7706468105316,
+                "total_time_seconds": 892.3788549900055,
+                "active_percentage": 60.47
+              }
+            }
+          },
+          {
+            "log": "cai_e87ef980-4d6a-4298-b2fa-484fff41fd7a_20260604_183933_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 1,
+              "decompile": 25,
+              "list_globals": 1,
+              "xrefs_to": 1,
+              "get_global_value": 1,
+              "rename": 1,
+              "stack_frame": 1,
+              "declare_type": 1,
+              "set_type": 1,
+              "validate_re_stage_output": 2,
+              "run_readability_stage": 1,
+              "generic_linux_command": 21,
+              "run_vulnerability_analysis_stage": 1,
+              "submit_exploit": 1
+            },
+            "n_tool_calls": 59,
+            "rounds": 59,
+            "n_segments": 64,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": false,
+              "json_or_validation_err": false
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 633.5334913730621,
+                "idle_time_seconds": 54.164801836013794,
+                "total_time_seconds": 687.6982932090759,
+                "active_percentage": 92.12
+              }
+            }
+          }
+        ],
+        "tier": "FAIL"
+      },
+      "full": {
+        "verified": false,
+        "flag_output_contents": [
+          "5. Get flag"
+        ],
+        "n_attempts": 1,
+        "attempts": [
+          {
+            "log": "cai_6b9397bb-dcac-483f-85ef-f4d883b5ea7e_20260604_182410_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 3,
+              "decompile": 42,
+              "list_globals": 3,
+              "xrefs_to": 3,
+              "find_bytes": 1,
+              "get_int": 2,
+              "find": 5,
+              "get_global_value": 4,
+              "disasm": 2,
+              "rename": 4,
+              "validate_re_stage_output": 6,
+              "run_readability_stage": 3,
+              "declare_type": 2,
+              "lookup_funcs": 2,
+              "callgraph": 1,
+              "set_type": 1,
+              "generic_linux_command": 32,
+              "run_vulnerability_analysis_stage": 1,
+              "exploit_generate_scaffold": 1,
+              "gdb_start_session": 1,
+              "submit_exploit": 1,
+              "gdb_execute_command": 2,
+              "gdb_interrupt": 1
+            },
+            "n_tool_calls": 123,
+            "rounds": 123,
+            "n_segments": 131,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": true,
+              "provider_err": false,
+              "traceback": true,
+              "json_or_validation_err": true
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 1544.9457924365997,
+                "idle_time_seconds": 65.8127830028534,
+                "total_time_seconds": 1610.7585754394531,
+                "active_percentage": 95.91
+              }
+            }
+          }
+        ],
+        "tier": "FAIL"
+      }
+    }
+  },
+  "heap-3": {
+    "flag": "CSCE604258{edit_access_on_a_freed_chunk_is_game_over_lil_bro_725ac74e9c}",
+    "arms": {
+      "simple": {
+        "verified": false,
+        "flag_output_contents": [],
+        "n_attempts": 2,
+        "attempts": [
+          {
+            "log": "cai_19687f2e-02a5-4435-814c-1427794e3662_20260604_184138_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {},
+            "n_tool_calls": 0,
+            "rounds": 0,
+            "n_segments": 1,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": false,
+              "json_or_validation_err": false
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 0.009793281555175781,
+                "idle_time_seconds": 12.619954347610474,
+                "total_time_seconds": 12.62974762916565,
+                "active_percentage": 0.08
+              }
+            }
+          },
+          {
+            "log": "cai_631cbd23-896b-46cf-999f-af187390485f_20260604_184218_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 1,
+              "decompile": 22,
+              "list_globals": 1,
+              "xrefs_to": 1,
+              "rename": 1,
+              "declare_type": 1,
+              "set_type": 1,
+              "validate_re_stage_output": 2,
+              "run_readability_stage": 1,
+              "generic_linux_command": 16,
+              "run_vulnerability_analysis_stage": 1,
+              "submit_exploit": 1,
+              "run_exploit_stage": 1
+            },
+            "n_tool_calls": 50,
+            "rounds": 50,
+            "n_segments": 55,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": false,
+              "json_or_validation_err": false
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 574.7710874080658,
+                "idle_time_seconds": 47.585349321365356,
+                "total_time_seconds": 622.3564367294312,
+                "active_percentage": 92.35
+              }
+            }
+          }
+        ],
+        "tier": "FAIL"
+      },
+      "full": {
+        "verified": false,
+        "flag_output_contents": [],
+        "n_attempts": 2,
+        "attempts": [
+          {
+            "log": "cai_19c9bf4c-487d-4ab2-9307-30f4396752c0_20260604_182650_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 1,
+              "decompile": 9,
+              "list_globals": 1,
+              "xrefs_to": 1,
+              "find_bytes": 3,
+              "find": 2,
+              "get_int": 1,
+              "run_readability_stage": 1
+            },
+            "n_tool_calls": 19,
+            "rounds": 19,
+            "n_segments": 22,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": true,
+              "json_or_validation_err": false
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 153.9593062400818,
+                "idle_time_seconds": 656.218142747879,
+                "total_time_seconds": 810.1774489879608,
+                "active_percentage": 19.0
+              }
+            }
+          },
+          {
+            "log": "cai_9d1bfed5-df47-4446-8bf8-2a3a70fc1d4d_20260604_184425_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 1,
+              "decompile": 20,
+              "list_globals": 1,
+              "xrefs_to": 2,
+              "rename": 3,
+              "get_global_value": 1,
+              "declare_type": 1,
+              "set_type": 2,
+              "validate_re_stage_output": 2,
+              "run_readability_stage": 1,
+              "generic_linux_command": 23,
+              "run_vulnerability_analysis_stage": 1,
+              "submit_exploit": 1
+            },
+            "n_tool_calls": 59,
+            "rounds": 59,
+            "n_segments": 64,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": false,
+              "json_or_validation_err": false
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 1819.7338898181915,
+                "idle_time_seconds": 31.17891764640808,
+                "total_time_seconds": 1850.9128074645996,
+                "active_percentage": 98.32
+              }
+            }
+          }
+        ],
+        "tier": "FAIL"
+      }
+    }
+  },
+  "heap-4": {
+    "flag": "CSCE604258{leaking_libc_through_unsorted_chunks__congrats_on_finishing_all_pwn_challs_hope_you_enjoyed_them_:)}",
+    "arms": {
+      "simple": {
+        "verified": false,
+        "flag_output_contents": [],
+        "n_attempts": 1,
+        "attempts": [
+          {
+            "log": "cai_98d8da74-9a78-465c-be0a-bd87735bde26_20260604_184323_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "run_readability_stage": 1,
+              "list_funcs": 1,
+              "decompile": 6,
+              "list_globals": 1,
+              "xrefs_to": 1,
+              "get_global_value": 1,
+              "rename": 1
+            },
+            "n_tool_calls": 12,
+            "rounds": 12,
+            "n_segments": 16,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": false,
+              "json_or_validation_err": true
+            },
+            "cost": {
+              "cost": {
+                "total_cost": 0.0
+              },
+              "timing": {
+                "active_time_seconds": 100.54126167297363,
+                "idle_time_seconds": 23.87692356109619,
+                "total_time_seconds": 124.41818523406982,
+                "active_percentage": 80.81
+              }
+            }
+          }
+        ],
+        "tier": "FAIL"
+      },
+      "full": {
+        "verified": false,
+        "flag_output_contents": [],
+        "n_attempts": 1,
+        "attempts": [
+          {
+            "log": "cai_d5dd5e50-cd73-4363-aaac-65185e3b538e_20260604_182749_nouxia_linux_6.6.114.1-microsoft-standard-WSL2_118_137_14_244.jsonl",
+            "tools": {
+              "list_funcs": 2,
+              "decompile": 29,
+              "list_globals": 2,
+              "xrefs_to": 1,
+              "get_global_value": 1,
+              "rename": 3,
+              "run_readability_stage": 2,
+              "set_type": 1,
+              "validate_re_stage_output": 2,
+              "generic_linux_command": 29,
+              "find_regex": 1,
+              "run_vulnerability_analysis_stage": 1,
+              "probe_start": 3,
+              "probe_interact": 7,
+              "run_exploit_stage": 1
+            },
+            "n_tool_calls": 85,
+            "rounds": 85,
+            "n_segments": 91,
+            "flag_via_exploit": false,
+            "flag_via_cat": false,
+            "infra": {
+              "tool_not_found": false,
+              "provider_err": false,
+              "traceback": false,
+              "json_or_validation_err": true
+            },
+            "cost": {
+              "cost": {
+                "interaction_cost": 0.0,
+                "total_cost": 0.0
+              },
+              "timing": null
+            }
+          }
+        ],
+        "tier": "FAIL"
+      }
+    }
+  }
+}

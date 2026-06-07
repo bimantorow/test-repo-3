@@ -1,0 +1,105 @@
+{
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x400dfa"
+  },
+  "nodes": [
+    {
+      "addr": "0x400dfa",
+      "name": "main",
+      "prototype": "int __fastcall(int argc, const char **argv, const char **envp)",
+      "size": "0xf6",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/main__0x400dfa.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x4008c7",
+          "name": "add_trip"
+        },
+        {
+          "addr": "0x400bf6",
+          "name": "update_trip"
+        },
+        {
+          "addr": "0x400c9f",
+          "name": "delete_trip"
+        },
+        {
+          "addr": "0x400d67",
+          "name": "view_trip"
+        }
+      ]
+    },
+    {
+      "addr": "0x4008c7",
+      "name": "add_trip",
+      "prototype": "void __cdecl()",
+      "size": "0x32f",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/add_trip__0x4008c7.c",
+      "callers": [
+        {
+          "addr": "0x400dfa",
+          "name": "main"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400bf6",
+      "name": "update_trip",
+      "prototype": "void __cdecl()",
+      "size": "0xa9",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/update_trip__0x400bf6.c",
+      "callers": [
+        {
+          "addr": "0x400dfa",
+          "name": "main"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400c9f",
+      "name": "delete_trip",
+      "prototype": "void __cdecl()",
+      "size": "0xc8",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/delete_trip__0x400c9f.c",
+      "callers": [
+        {
+          "addr": "0x400dfa",
+          "name": "main"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400d67",
+      "name": "view_trip",
+      "prototype": "void __cdecl()",
+      "size": "0x93",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/view_trip__0x400d67.c",
+      "callers": [
+        {
+          "addr": "0x400dfa",
+          "name": "main"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x4008b6",
+      "name": "cat_flag",
+      "prototype": "void __cdecl()",
+      "size": "0x11",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/cat_flag__0x4008b6.c",
+      "callers": [],
+      "callees": []
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "functions": [
+    {
+      "addr": "0x1140",
+      "name": "entry_start",
+      "purpose": "Bootstraps the program via libc_start_main, dispatching to fmt_string_vuln and initializing runtime.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Calls libc_start_main",
+        "Initializes stdout once"
+      ]
+    },
+    {
+      "addr": "0x1170",
+      "name": "get_stdout_ptr",
+      "purpose": "Returns a pointer to the global stdout FILE* object.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "stdout global"
+      ],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x11a0",
+      "name": "return_zero",
+      "purpose": "Utility function that returns constant zero.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x11e0",
+      "name": "init_stdout_once",
+      "purpose": "Initializes stdout lazily on first call, invokes finalizer if needed, and sets an init\u2011done flag.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "byte_4018 flag",
+        "off_4008 pointer",
+        "stdout global"
+      ],
+      "key_side_effects": [
+        "May call _cxa_finalize",
+        "Calls get_stdout_ptr",
+        "Sets init flag"
+      ]
+    },
+    {
+      "addr": "0x1229",
+      "name": "fmt_string_vuln",
+      "purpose": "Opens flag.txt, prints a prompt, reads user\u2011provided name into a buffer, then prints a greeting using printf(buf) \u2013 the format\u2011string bug.",
+      "meaningful_inputs": [
+        "User\u2011provided name string read into buf"
+      ],
+      "shared_state_touched": [
+        "canary (stack guard)"
+      ],
+      "key_side_effects": [
+        "Opens and reads flag.txt",
+        "Reads stdin into buf",
+        "Calls printf with user\u2011controlled format string"
+      ]
+    },
+    {
+      "addr": "0x1330",
+      "name": "init",
+      "purpose": "Iterates over a table of module\u2011initialisation function pointers and invokes each with the program arguments.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "off_3D80 function pointer array"
+      ],
+      "key_side_effects": [
+        "Calls each module init routine"
+      ]
+    },
+    {
+      "addr": "0x13a0",
+      "name": "fini",
+      "purpose": "Program termination hook; currently no operations.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    }
+  ]
+}

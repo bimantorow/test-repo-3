@@ -1,0 +1,134 @@
+{
+  "binary_path": "/home/nouxia/src/thesis/test-challs-final/private/dist-2/shellcode-4/full/chall",
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x40063c"
+  },
+  "stage1_result": {
+    "summary": "The binary is a tiny interactive program that sets unbuffered stdout, leaks a stack address, reads a user string, and contains a one\u2011time secret calculation guarded by an initialization flag. The main function configures I/O, calls print_address to disclose a stack address, then read_user_input to accept up to 32 bytes. A hidden path initializes a secret based on the runtime stdout address (calc_secret) and stores it only once using g_initialized_flag via maybe_initialize. The init routine dispatches any registered constructors.",
+    "changes": [
+      "Renamed sub_400619 -> print_address",
+      "Renamed sub_4005F6 -> read_user_input",
+      "Renamed sub_4005B0 -> maybe_initialize",
+      "Renamed sub_400530 -> calc_secret",
+      "Renamed sub_400570 -> noop_return0",
+      "Renamed sub_4005D0 -> forward_noop",
+      "Renamed global byte_601048 -> g_initialized_flag"
+    ],
+    "declared_types": [],
+    "renamed_functions": [
+      "0x400619 sub_400619 -> print_address",
+      "0x4005F6 sub_4005F6 -> read_user_input",
+      "0x4005B0 sub_4005B0 -> maybe_initialize",
+      "0x400530 sub_400530 -> calc_secret",
+      "0x400570 sub_400570 -> noop_return0",
+      "0x4005D0 sub_4005D0 -> forward_noop"
+    ],
+    "renamed_globals": [
+      "byte_601048 -> g_initialized_flag"
+    ],
+    "status": "success",
+    "errors": [],
+    "warnings": []
+  },
+  "artifacts": {
+    "callgraph_user_defined": "callgraph_user_defined.json",
+    "decompilation_dir": "decompilation",
+    "function_semantics": "function_semantics.json"
+  },
+  "stats": {
+    "total_functions_seen": 21,
+    "included_internal_functions": 9,
+    "reachable_from_main": 3,
+    "unreachable_internal_functions": 6,
+    "excluded_external": 5,
+    "excluded_thunk": 4,
+    "excluded_other": 3
+  },
+  "excluded_functions": [
+    {
+      "addr": "0x4004a0",
+      "name": ".init_proc",
+      "segment": ".init",
+      "classification": "other",
+      "reason": "segment == .init"
+    },
+    {
+      "addr": "0x4004c0",
+      "name": "sub_4004C0",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x4004d0",
+      "name": ".printf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4004e0",
+      "name": ".setvbuf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4004f0",
+      "name": ".__isoc99_scanf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400500",
+      "name": "start",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x4006f4",
+      "name": ".term_proc",
+      "segment": ".fini",
+      "classification": "other",
+      "reason": "segment == .fini"
+    },
+    {
+      "addr": "0x601050",
+      "name": "printf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x601058",
+      "name": "__libc_start_main",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x601060",
+      "name": "setvbuf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x601068",
+      "name": "__isoc99_scanf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x601070",
+      "name": "__gmon_start__",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    }
+  ]
+}

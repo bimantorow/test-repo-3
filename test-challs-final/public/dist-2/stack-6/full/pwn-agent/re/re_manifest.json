@@ -1,0 +1,40 @@
+{
+  "binary_path": "/home/nouxia/src/thesis/test-challs-final/public/dist-2/stack-6/full/chall",
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x4001ad"
+  },
+  "stage1_result": {
+    "summary": "Program reads up to 512 bytes from stdin, then exits. Includes a sigreturn stub function that performs rt_sigreturn syscall and returns 15.",
+    "changes": [
+      "0x4001ad start -> main",
+      "0x40018c sub_40018C -> read_stdin",
+      "0x40017c sub_40017C -> sigreturn_stub"
+    ],
+    "declared_types": [],
+    "renamed_functions": [
+      "0x4001ad start -> main",
+      "0x40018c sub_40018C -> read_stdin",
+      "0x40017c sub_40017C -> sigreturn_stub"
+    ],
+    "renamed_globals": [],
+    "status": "success",
+    "errors": [],
+    "warnings": []
+  },
+  "artifacts": {
+    "callgraph_user_defined": "callgraph_user_defined.json",
+    "decompilation_dir": "decompilation",
+    "function_semantics": "function_semantics.json"
+  },
+  "stats": {
+    "total_functions_seen": 3,
+    "included_internal_functions": 3,
+    "reachable_from_main": 2,
+    "unreachable_internal_functions": 1,
+    "excluded_external": 0,
+    "excluded_thunk": 0,
+    "excluded_other": 0
+  },
+  "excluded_functions": []
+}

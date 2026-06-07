@@ -1,0 +1,109 @@
+{
+  "functions": [
+    {
+      "addr": "0x400530",
+      "name": "calc_secret",
+      "purpose": "Computes a secret value based on the address of stdout, returns it if within range.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calculates secret value"
+      ]
+    },
+    {
+      "addr": "0x400570",
+      "name": "noop_return0",
+      "purpose": "Simple stub that returns zero.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "returns 0"
+      ]
+    },
+    {
+      "addr": "0x4005b0",
+      "name": "maybe_initialize",
+      "purpose": "Runs calc_secret once and records initialization flag.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "g_initialized_flag"
+      ],
+      "key_side_effects": [
+        "calls calc_secret on first call",
+        "sets g_initialized_flag"
+      ]
+    },
+    {
+      "addr": "0x4005d0",
+      "name": "forward_noop",
+      "purpose": "Forwarder that returns the result of noop_return0.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls noop_return0"
+      ]
+    },
+    {
+      "addr": "0x4005f6",
+      "name": "read_user_input",
+      "purpose": "Reads up to 32 bytes from stdin into a temporary buffer.",
+      "meaningful_inputs": [
+        "user input string"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls __isoc99_scanf"
+      ]
+    },
+    {
+      "addr": "0x400619",
+      "name": "print_address",
+      "purpose": "Prints a stack variable address (leaks stack pointer).",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls printf with stack address"
+      ]
+    },
+    {
+      "addr": "0x40063c",
+      "name": "main",
+      "purpose": "Configure unbuffered stdout, leak a stack address, and read a user string.",
+      "meaningful_inputs": [
+        "none"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls setvbuf",
+        "calls print_address",
+        "calls read_user_input"
+      ]
+    },
+    {
+      "addr": "0x400680",
+      "name": "init",
+      "purpose": "Calls global init_proc and dispatches any constructors listed in off_600E08 array.",
+      "meaningful_inputs": [
+        "a1",
+        "a2",
+        "a3"
+      ],
+      "shared_state_touched": [
+        "off_600E08",
+        "off_600E10"
+      ],
+      "key_side_effects": [
+        "calls init_proc",
+        "may invoke other init functions"
+      ]
+    },
+    {
+      "addr": "0x4006f0",
+      "name": "fini",
+      "purpose": "Program termination stub (currently empty).",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    }
+  ]
+}

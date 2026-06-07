@@ -1,0 +1,31 @@
+{
+  "functions": [
+    {
+      "addr": "0x4005d0",
+      "name": "_dl_relocate_static_pie",
+      "purpose": "No-op placeholder for PIE relocation handling.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x400687",
+      "name": "vulnerable_main",
+      "purpose": "Initializes stdio buffering, displays greeting and printf address, then reads user input without bounds checking.",
+      "meaningful_inputs": [
+        "stdin via gets"
+      ],
+      "shared_state_touched": [
+        "stdout",
+        "stderr",
+        "stdin"
+      ],
+      "key_side_effects": [
+        "setvbuf",
+        "puts",
+        "printf",
+        "gets (potential overflow)"
+      ]
+    }
+  ]
+}

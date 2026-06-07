@@ -1,0 +1,177 @@
+{
+  "functions": [
+    {
+      "addr": "0x400650",
+      "name": "get_max_items_allowed",
+      "purpose": "Computes maximum items allowed from binary constants.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "reads unk_602070/unk_602077"
+      ]
+    },
+    {
+      "addr": "0x400690",
+      "name": "return_zero",
+      "purpose": "Utility returning constant zero.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x4006d0",
+      "name": "init_max_items_once",
+      "purpose": "Initializes the maximum item count once on first call.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "g_max_items"
+      ],
+      "key_side_effects": [
+        "sets g_max_items based on compiled constant"
+      ]
+    },
+    {
+      "addr": "0x4006f0",
+      "name": "return_zero_wrapper",
+      "purpose": "Thin wrapper returning zero via return_zero.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x400716",
+      "name": "configure_stdout_buffer",
+      "purpose": "Configures stdout buffering for interactive I/O.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x40073b",
+      "name": "add_item",
+      "purpose": "Adds a new shop item if capacity permits.",
+      "meaningful_inputs": [
+        "item name",
+        "item price"
+      ],
+      "shared_state_touched": [
+        "g_items",
+        "g_item_count"
+      ],
+      "key_side_effects": [
+        "allocates memory for new ShopItem",
+        "increments g_item_count"
+      ]
+    },
+    {
+      "addr": "0x40085d",
+      "name": "edit_item",
+      "purpose": "Edits an existing shop item's name and price.",
+      "meaningful_inputs": [
+        "item index",
+        "new name",
+        "new price"
+      ],
+      "shared_state_touched": [
+        "g_items"
+      ],
+      "key_side_effects": [
+        "updates fields of selected ShopItem"
+      ]
+    },
+    {
+      "addr": "0x400965",
+      "name": "list_items",
+      "purpose": "Prints all stored shop items.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "g_items",
+        "g_item_count"
+      ],
+      "key_side_effects": [
+        "outputs item list to stdout"
+      ]
+    },
+    {
+      "addr": "0x400a17",
+      "name": "get_menu_choice",
+      "purpose": "Displays the menu and reads the user's choice.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "reads from stdin"
+      ]
+    },
+    {
+      "addr": "0x400aa1",
+      "name": "sell_not_allowed_msg",
+      "purpose": "Prints a message indicating selling is not allowed.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "outputs static text"
+      ]
+    },
+    {
+      "addr": "0x400ab4",
+      "name": "reveal_flag",
+      "purpose": "Opens and prints the hidden flag file.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls fopen/puts to display flag"
+      ]
+    },
+    {
+      "addr": "0x400ae7",
+      "name": "print_welcome_message",
+      "purpose": "Prints the introductory welcome text.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "outputs static welcome strings"
+      ]
+    },
+    {
+      "addr": "0x400b36",
+      "name": "menu_loop",
+      "purpose": "Main interactive loop presenting menu and dispatching actions.",
+      "meaningful_inputs": [
+        "user menu choice"
+      ],
+      "shared_state_touched": [
+        "g_items",
+        "g_item_count",
+        "g_max_items"
+      ],
+      "key_side_effects": [
+        "adds, edits, lists items",
+        "may reveal flag",
+        "exits program"
+      ]
+    },
+    {
+      "addr": "0x400bd0",
+      "name": "initialize",
+      "purpose": "Runs global constructors and performs early initialization.",
+      "meaningful_inputs": [
+        "argv",
+        "argc",
+        "envp"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls init_proc",
+        "executes functions in off_601E08 array"
+      ]
+    },
+    {
+      "addr": "0x400c40",
+      "name": "fini",
+      "purpose": "Program termination stub (no actions).",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    }
+  ]
+}

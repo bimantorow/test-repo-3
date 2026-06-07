@@ -1,0 +1,88 @@
+{
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x4012e4"
+  },
+  "nodes": [
+    {
+      "addr": "0x4012e4",
+      "name": "main",
+      "prototype": "__int64 __fastcall(int, char **, char **)",
+      "size": "0x37",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/main__0x4012e4.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x4012b5",
+          "name": "print_and_read_input"
+        }
+      ]
+    },
+    {
+      "addr": "0x4012b5",
+      "name": "print_and_read_input",
+      "prototype": "__int64()",
+      "size": "0x2f",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/print_and_read_input__0x4012b5.c",
+      "callers": [
+        {
+          "addr": "0x4012e4",
+          "name": "main"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x401110",
+      "name": "get_lazy_ptr",
+      "prototype": "void *()",
+      "size": "0x21",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/get_lazy_ptr__0x401110.c",
+      "callers": [
+        {
+          "addr": "0x401180",
+          "name": "lazy_initialize"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x401180",
+      "name": "lazy_initialize",
+      "prototype": "void *()",
+      "size": "0x21",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/lazy_initialize__0x401180.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x401110",
+          "name": "get_lazy_ptr"
+        }
+      ]
+    },
+    {
+      "addr": "0x4011b0",
+      "name": "return_zero_placeholder",
+      "prototype": null,
+      "size": "0x6",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/return_zero_placeholder__0x4011b0.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x4011ca",
+      "name": "process_input_magic",
+      "prototype": "int __fastcall(__int64, __int64)",
+      "size": "0xeb",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/process_input_magic__0x4011ca.c",
+      "callers": [],
+      "callees": []
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x400a0d"
+  },
+  "nodes": [
+    {
+      "addr": "0x400a0d",
+      "name": "main",
+      "prototype": "int(int, char **, char **)",
+      "size": "0x12d",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/main__0x400a0d.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x400b3a",
+          "name": "guess_round"
+        },
+        {
+          "addr": "0x400f2d",
+          "name": "create_player"
+        }
+      ]
+    },
+    {
+      "addr": "0x400b3a",
+      "name": "guess_round",
+      "prototype": "void __fastcall(__int64, int)",
+      "size": "0x3f3",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/guess_round__0x400b3a.c",
+      "callers": [
+        {
+          "addr": "0x400a0d",
+          "name": "main"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400f2d",
+      "name": "create_player",
+      "prototype": "Player *()",
+      "size": "0x144",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/create_player__0x400f2d.c",
+      "callers": [
+        {
+          "addr": "0x400a0d",
+          "name": "main"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400950",
+      "name": "get_flag_data_length",
+      "prototype": "signed __int64()",
+      "size": "0x29",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/get_flag_data_length__0x400950.c",
+      "callers": [
+        {
+          "addr": "0x4009c0",
+          "name": "ensure_flag_initialized"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400980",
+      "name": "unused_zero",
+      "prototype": "__int64(void)",
+      "size": "0x39",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/unused_zero__0x400980.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x4009c0",
+      "name": "ensure_flag_initialized",
+      "prototype": "signed __int64()",
+      "size": "0x1c",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/ensure_flag_initialized__0x4009c0.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x400950",
+          "name": "get_flag_data_length"
+        }
+      ]
+    },
+    {
+      "addr": "0x4009e0",
+      "name": "unused_forward",
+      "prototype": null,
+      "size": "0x2d",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/unused_forward__0x4009e0.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x401080",
+      "name": "runtime_init",
+      "prototype": "void __fastcall(unsigned int, __int64, __int64)",
+      "size": "0x65",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/runtime_init__0x401080.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x4010f0",
+      "name": "fini",
+      "prototype": "void(void)",
+      "size": "0x2",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/fini__0x4010f0.c",
+      "callers": [],
+      "callees": []
+    }
+  ]
+}

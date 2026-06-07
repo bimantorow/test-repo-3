@@ -1,0 +1,28 @@
+{
+  "entrypoint": {
+    "name": "vuln_main",
+    "addr": "0x400687"
+  },
+  "nodes": [
+    {
+      "addr": "0x400687",
+      "name": "vuln_main",
+      "prototype": "int __fastcall(int argc, const char **argv, const char **envp)",
+      "size": "0xa8",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/vuln_main__0x400687.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x4005d0",
+      "name": "_dl_relocate_static_pie",
+      "prototype": null,
+      "size": "0x2",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/dl_relocate_static_pie__0x4005d0.c",
+      "callers": [],
+      "callees": []
+    }
+  ]
+}

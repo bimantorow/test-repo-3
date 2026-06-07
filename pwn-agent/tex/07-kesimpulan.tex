@@ -1,0 +1,35 @@
+\section{Conclusion}
+
+This work positions LLM-based \textit{pwn} solving as a problem of
+input quality and context management rather than only as a problem of
+a model's ability to produce exploit code.
+Pwn-Agent is designed to address that gap through a multi-agent
+pipeline that separates decompilation readability refinement,
+vulnerability and attack-chain analysis, and runtime-validated
+exploitation.
+The separation is held together by an artifact contract, so each
+stage receives a narrower input and every exploitation decision can
+be traced back to the static and dynamic evidence that supports it.
+
+The primary contribution is the design of a \textit{pwn} pipeline that
+is \textit{readability-first}, \textit{context-isolated}, and
+\textit{compaction-handoff}.
+The design does not claim that multi-agent systems are always superior
+or that the system can replace general AEG on real-world targets.
+Its value lies in keeping each stage's exploration inside that stage
+and crossing each boundary through a compacted, structured file.
+More readable decompilation is handed to analysis, the vulnerability
+report is handed to exploitation as a hypothesis, and runtime
+observation serves as the validation mechanism.
+The evaluation reported here, on sixteen purpose-built challenges with one
+open-weight model, finds that the readability-first stage does not measurably
+improve analysis over a raw-decompilation baseline and that the
+debugger-assisted exploiter does not outsolve a minimal shell-and-code
+exploiter; analysis quality instead tracks model capability, and most
+exploitation failures arise after analysis, in tooling and infrastructure rather
+than in vulnerability identification. The design's clearest demonstrated benefit
+is therefore auditability rather than a higher solve rate. Confirming whether the
+approach improves hypothesis quality, exploit reproducibility, and failure
+diagnosis at scale, and whether a cleanly isolated readability stage or a
+stronger base model changes the analysis result, requires the larger benchmark
+and the matched-harness ablations left to future work.

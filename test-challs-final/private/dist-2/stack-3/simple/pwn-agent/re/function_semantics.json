@@ -1,0 +1,113 @@
+{
+  "functions": [
+    {
+      "addr": "0x400670",
+      "name": "check_stdout_address",
+      "purpose": "Computes a constant minus the runtime address of stdout and returns it if within a small bound, otherwise returns 0.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "stdout address"
+      ],
+      "key_side_effects": [
+        "provides a value used by lazy_init_check for anti\u2011debug/initialisation check"
+      ]
+    },
+    {
+      "addr": "0x4006b0",
+      "name": "stub_return_zero",
+      "purpose": "Placeholder function that simply returns 0.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "returns constant 0"
+      ]
+    },
+    {
+      "addr": "0x4006f0",
+      "name": "lazy_init_check",
+      "purpose": "One\u2011time initialisation guard that calls check_stdout_address and records that it has run.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "byte_601068 (init flag)"
+      ],
+      "key_side_effects": [
+        "sets byte_601068 to 1",
+        "may return result from check_stdout_address"
+      ]
+    },
+    {
+      "addr": "0x400710",
+      "name": "wrapper_stub",
+      "purpose": "Thin wrapper that forwards to stub_return_zero.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "returns whatever stub_return_zero returns (0)"
+      ]
+    },
+    {
+      "addr": "0x400736",
+      "name": "read_flag_file",
+      "purpose": "Opens \"flag.txt\", reads and prints its content, then returns a checksum derived from the stack canary.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "flag.txt file",
+        "stack canary (fs:0x28)"
+      ],
+      "key_side_effects": [
+        "outputs flag content to stdout",
+        "returns xor checksum"
+      ]
+    },
+    {
+      "addr": "0x40079c",
+      "name": "set_stdout_linebuffered",
+      "purpose": "Enables line buffering on stdout via setvbuf.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "stdout (global stream)"
+      ],
+      "key_side_effects": [
+        "changes stdout buffering mode"
+      ]
+    },
+    {
+      "addr": "0x4007c1",
+      "name": "main",
+      "purpose": "Top\u2011level menu driver that configures stdout, reads a loop count, reads that many double values, accumulates them, prints the result, reads a short string and exits.",
+      "meaningful_inputs": [
+        "loop count",
+        "floating\u2011point numbers",
+        "user string"
+      ],
+      "shared_state_touched": [
+        "g_loop_count",
+        "g_sum"
+      ],
+      "key_side_effects": [
+        "writes to stdout",
+        "updates g_sum",
+        "reads user input"
+      ]
+    },
+    {
+      "addr": "0x4008e0",
+      "name": "init",
+      "purpose": "Executes global constructors via the .init array after calling init_proc.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls init_proc",
+        "iterates over constructor function pointers in off_600E08"
+      ]
+    },
+    {
+      "addr": "0x400950",
+      "name": "fini",
+      "purpose": "Finalization stub (currently empty).",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "binary_path": "/home/nouxia/src/thesis/test-challs-final/public/dist-2/heap-2/full/chall",
+  "entrypoint": {
+    "name": "menu_loop",
+    "addr": "0xa83"
+  },
+  "stage1_result": {
+    "summary": "The binary implements a simple interactive heap manipulation menu. It sets unbuffered I/O, shows the address of system, then offers four actions: allocate a buffer, free a selected offset, write data into the buffer, or exit. The program tracks a fixed number of \"caps\" (iterations) and terminates after they are exhausted or when the user selects the Bye option. Shared state is limited to local pointers; no global variables are used.",
+    "changes": [
+      "Renamed function 0xa83 from main to menu_loop",
+      "Renamed function 0xa4b from bye to terminate",
+      "Renamed local v6 to caps_remaining in menu_loop",
+      "Renamed local v3 to caps",
+      "Renamed local num to choice",
+      "Renamed local v7 to heap_ptr",
+      "Renamed local buf to active_buf",
+      "Renamed local ptr to free_target",
+      "Renamed local num to alloc_size"
+    ],
+    "declared_types": [],
+    "renamed_functions": [
+      "0xa83 main -> menu_loop",
+      "0xa4b bye -> terminate"
+    ],
+    "renamed_globals": [],
+    "status": "success",
+    "errors": [],
+    "warnings": []
+  },
+  "artifacts": {
+    "callgraph_user_defined": "callgraph_user_defined.json",
+    "decompilation_dir": "decompilation",
+    "function_semantics": "function_semantics.json"
+  },
+  "stats": {
+    "total_functions_seen": 40,
+    "included_internal_functions": 3,
+    "reachable_from_main": 3,
+    "unreachable_internal_functions": 0,
+    "excluded_external": 15,
+    "excluded_thunk": 13,
+    "excluded_other": 9
+  },
+  "excluded_functions": [
+    {
+      "addr": "0x800",
+      "name": ".init_proc",
+      "segment": ".init",
+      "classification": "other",
+      "reason": "segment == .init"
+    },
+    {
+      "addr": "0x820",
+      "name": "sub_820",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x830",
+      "name": ".free",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x840",
+      "name": ".puts",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x850",
+      "name": ".__stack_chk_fail",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x860",
+      "name": ".printf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x870",
+      "name": ".read",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x880",
+      "name": ".fgets",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x890",
+      "name": ".malloc",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x8a0",
+      "name": ".setvbuf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x8b0",
+      "name": ".atol",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x8c0",
+      "name": ".exit",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x8d0",
+      "name": ".fwrite",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x8e0",
+      "name": "__cxa_finalize",
+      "segment": ".plt.got",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x8f0",
+      "name": "_start",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x920",
+      "name": "deregister_tm_clones",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x960",
+      "name": "register_tm_clones",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x9b0",
+      "name": "__do_global_dtors_aux",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x9f0",
+      "name": "frame_dummy",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0xc80",
+      "name": "__libc_csu_init",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0xcf0",
+      "name": "__libc_csu_fini",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0xcf4",
+      "name": ".term_proc",
+      "segment": ".fini",
+      "classification": "other",
+      "reason": "segment == .fini"
+    },
+    {
+      "addr": "0x2012f8",
+      "name": "free",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201300",
+      "name": "puts",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201308",
+      "name": "__stack_chk_fail",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201310",
+      "name": "system",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201318",
+      "name": "printf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201320",
+      "name": "read",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201328",
+      "name": "__libc_start_main",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201330",
+      "name": "fgets",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201338",
+      "name": "malloc",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201340",
+      "name": "setvbuf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201348",
+      "name": "atol",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201350",
+      "name": "exit",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201358",
+      "name": "fwrite",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201360",
+      "name": "__imp___cxa_finalize",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201370",
+      "name": "__gmon_start__",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    }
+  ]
+}

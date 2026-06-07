@@ -1,0 +1,43 @@
+{
+  "functions": [
+    {
+      "addr": "0x400660",
+      "name": "_dl_relocate_static_pie",
+      "purpose": "Applies relocations for static PIE binaries at program startup",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "performs relocation fix\u2011ups"
+      ]
+    },
+    {
+      "addr": "0x400717",
+      "name": "print_flag",
+      "purpose": "Executes `system(\"cat /flag.txt\")` to display the flag file",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls system",
+        "outputs flag"
+      ]
+    },
+    {
+      "addr": "0x40072a",
+      "name": "main",
+      "purpose": "Reads a user\u2011supplied address and jumps to it after configuring I/O buffers",
+      "meaningful_inputs": [
+        "user\u2011provided function pointer via scanf"
+      ],
+      "shared_state_touched": [
+        "stack_canary (stack)"
+      ],
+      "key_side_effects": [
+        "setvbuf stdout/stdin",
+        "fflush stdout/stdin",
+        "printf prompt",
+        "scanf reads address",
+        "indirect function call"
+      ]
+    }
+  ]
+}

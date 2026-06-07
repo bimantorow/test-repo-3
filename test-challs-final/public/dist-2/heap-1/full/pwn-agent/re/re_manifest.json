@@ -1,0 +1,318 @@
+{
+  "binary_path": "/home/nouxia/src/thesis/test-challs-final/public/dist-2/heap-1/full/chall",
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x400dfa"
+  },
+  "stage1_result": {
+    "summary": "Trip management CLI that lets users add, change, delete, and view trips stored in a global array. The menu loop in main dispatches to handlers; print_flag reveals the flag.",
+    "changes": [
+      "0x4008c7 add -> add_trip",
+      "0x400bf6 change -> update_trip",
+      "0x400c9f delet -> delete_trip",
+      "0x400d67 getTrip -> view_trip",
+      "0x4008b6 cat_flag -> print_flag",
+      "0x6020bc tIndex -> g_trip_count",
+      "0x6020c0 trips -> g_trips"
+    ],
+    "declared_types": [
+      "typedef struct { unsigned long distance; char *destination; } trip;"
+    ],
+    "renamed_functions": [
+      "0x4008c7 add -> add_trip",
+      "0x400bf6 change -> update_trip",
+      "0x400c9f delet -> delete_trip",
+      "0x400d67 getTrip -> view_trip",
+      "0x4008b6 cat_flag -> print_flag"
+    ],
+    "renamed_globals": [
+      "0x6020bc tIndex -> g_trip_count",
+      "0x6020c0 trips -> g_trips"
+    ],
+    "status": "success",
+    "errors": [],
+    "warnings": []
+  },
+  "artifacts": {
+    "callgraph_user_defined": "callgraph_user_defined.json",
+    "decompilation_dir": "decompilation",
+    "function_semantics": "function_semantics.json"
+  },
+  "stats": {
+    "total_functions_seen": 44,
+    "included_internal_functions": 6,
+    "reachable_from_main": 5,
+    "unreachable_internal_functions": 1,
+    "excluded_external": 14,
+    "excluded_thunk": 15,
+    "excluded_other": 9
+  },
+  "excluded_functions": [
+    {
+      "addr": "0x4006b0",
+      "name": ".init_proc",
+      "segment": ".init",
+      "classification": "other",
+      "reason": "segment == .init"
+    },
+    {
+      "addr": "0x4006d0",
+      "name": "sub_4006D0",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x4006e0",
+      "name": ".free",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4006f0",
+      "name": ".putchar",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400700",
+      "name": ".puts",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400710",
+      "name": ".system",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400720",
+      "name": ".printf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400730",
+      "name": ".read",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400740",
+      "name": ".__libc_start_main",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400750",
+      "name": ".fgets",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400760",
+      "name": ".malloc",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400770",
+      "name": ".fflush",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400780",
+      "name": ".strtoul",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400790",
+      "name": ".atoi",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4007a0",
+      "name": ".exit",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4007b0",
+      "name": "__gmon_start__",
+      "segment": ".plt.got",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4007c0",
+      "name": "_start",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x4007f0",
+      "name": "deregister_tm_clones",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x400830",
+      "name": "register_tm_clones",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x400870",
+      "name": "__do_global_dtors_aux",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x400890",
+      "name": "frame_dummy",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x400ef0",
+      "name": "__libc_csu_init",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x400f60",
+      "name": "__libc_csu_fini",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x400f64",
+      "name": ".term_proc",
+      "segment": ".fini",
+      "classification": "other",
+      "reason": "segment == .fini"
+    },
+    {
+      "addr": "0x602100",
+      "name": "free",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602108",
+      "name": "putchar",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602110",
+      "name": "puts",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602118",
+      "name": "system",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602120",
+      "name": "printf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602128",
+      "name": "read",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602130",
+      "name": "__libc_start_main",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602138",
+      "name": "fgets",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602140",
+      "name": "malloc",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602148",
+      "name": "fflush",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602150",
+      "name": "strtoul",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602158",
+      "name": "atoi",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602160",
+      "name": "exit",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602168",
+      "name": "__imp___gmon_start__",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    }
+  ]
+}

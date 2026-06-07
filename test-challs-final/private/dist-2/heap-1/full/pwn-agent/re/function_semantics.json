@@ -1,0 +1,152 @@
+{
+  "functions": [
+    {
+      "addr": "0x10f0",
+      "name": "get_stdout_ptr",
+      "purpose": "Returns a pointer to the stdout FILE object.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "provides stdout handle"
+      ]
+    },
+    {
+      "addr": "0x1120",
+      "name": "return_zero",
+      "purpose": "Utility stub that returns 0.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x1160",
+      "name": "ensure_stdout_initialized",
+      "purpose": "Initializes stdout handling on first call; ensures stdout pointer is set.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "byte_4088"
+      ],
+      "key_side_effects": [
+        "calls _cxa_finalize if present",
+        "calls get_stdout_ptr",
+        "sets initialization flag"
+      ]
+    },
+    {
+      "addr": "0x11b9",
+      "name": "read_choice",
+      "purpose": "Reads a single\u2011digit menu selection from stdin.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "reads stdin",
+        "converts string to integer"
+      ]
+    },
+    {
+      "addr": "0x120a",
+      "name": "display_menu",
+      "purpose": "Prints the available actions to the user.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "outputs menu text",
+        "returns user choice via read_choice"
+      ]
+    },
+    {
+      "addr": "0x1252",
+      "name": "create_memo",
+      "purpose": "Allocates a new memo slot and stores user\u2011provided text.",
+      "meaningful_inputs": [
+        "memo index",
+        "memo content"
+      ],
+      "shared_state_touched": [
+        "g_memo_slots"
+      ],
+      "key_side_effects": [
+        "malloc 0x20 bytes",
+        "fgets into memo",
+        "stores pointer in g_memo_slots"
+      ]
+    },
+    {
+      "addr": "0x1328",
+      "name": "print_memo",
+      "purpose": "Displays the content of a memo slot.",
+      "meaningful_inputs": [
+        "memo index"
+      ],
+      "shared_state_touched": [
+        "g_memo_slots"
+      ],
+      "key_side_effects": [
+        "outputs memo data"
+      ]
+    },
+    {
+      "addr": "0x13af",
+      "name": "delete_memo",
+      "purpose": "Frees a memo slot and clears its pointer.",
+      "meaningful_inputs": [
+        "memo index"
+      ],
+      "shared_state_touched": [
+        "g_memo_slots"
+      ],
+      "key_side_effects": [
+        "free memory",
+        "nullify slot pointer"
+      ]
+    },
+    {
+      "addr": "0x1440",
+      "name": "allocate_flag_memo",
+      "purpose": "Loads flag.txt into a memo slot, preventing a second allocation.",
+      "meaningful_inputs": [
+        "memo index"
+      ],
+      "shared_state_touched": [
+        "g_flag_index",
+        "g_memo_slots"
+      ],
+      "key_side_effects": [
+        "opens flag.txt",
+        "reads flag into memo",
+        "sets g_flag_index"
+      ]
+    },
+    {
+      "addr": "0x1535",
+      "name": "main",
+      "purpose": "Main menu loop dispatching user commands and handling flag memo allocation.",
+      "meaningful_inputs": [
+        "menu choice"
+      ],
+      "shared_state_touched": [
+        "g_flag_index",
+        "g_memo_slots"
+      ],
+      "key_side_effects": [
+        "calls display_menu, read_choice, allocate_flag_memo, create_memo, print_memo, delete_memo"
+      ]
+    },
+    {
+      "addr": "0x1610",
+      "name": "program_init",
+      "purpose": "Program initialization stub (CRT hook).",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x1680",
+      "name": "program_fini",
+      "purpose": "Program finalization stub (CRT hook).",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    }
+  ]
+}

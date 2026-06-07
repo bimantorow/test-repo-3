@@ -1,0 +1,180 @@
+{
+  "binary_path": "/home/nouxia/src/thesis/test-challs-final/public/dist-2/stack-4/full/chall",
+  "entrypoint": {
+    "name": "main_vuln_echo",
+    "addr": "0x400687"
+  },
+  "stage1_result": {
+    "summary": "A simple vulnerable echo program. It disables buffering on std streams, prints a greeting, then reads up to 32 bytes from stdin with gets and returns. No further processing.",
+    "changes": [
+      "Renamed main -> main_vuln_echo",
+      "Renamed sub_400550 -> return_placeholder",
+      "Renamed stack var var_20 -> input_buf in main_vuln_echo"
+    ],
+    "declared_types": [],
+    "renamed_functions": [
+      "0x400687 main -> main_vuln_echo",
+      "0x400550 sub_400550 -> return_placeholder"
+    ],
+    "renamed_globals": [],
+    "status": "success",
+    "errors": [],
+    "warnings": []
+  },
+  "artifacts": {
+    "callgraph_user_defined": "callgraph_user_defined.json",
+    "decompilation_dir": "decompilation",
+    "function_semantics": "function_semantics.json"
+  },
+  "stats": {
+    "total_functions_seen": 22,
+    "included_internal_functions": 2,
+    "reachable_from_main": 1,
+    "unreachable_internal_functions": 1,
+    "excluded_external": 6,
+    "excluded_thunk": 5,
+    "excluded_other": 9
+  },
+  "excluded_functions": [
+    {
+      "addr": "0x400538",
+      "name": ".init_proc",
+      "segment": ".init",
+      "classification": "other",
+      "reason": "segment == .init"
+    },
+    {
+      "addr": "0x400550",
+      "name": "return_placeholder",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x400560",
+      "name": ".puts",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400570",
+      "name": ".gets",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400580",
+      "name": ".setvbuf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400590",
+      "name": "printf",
+      "segment": ".plt.got",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4005a0",
+      "name": "_start",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x4005e0",
+      "name": "deregister_tm_clones",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x400610",
+      "name": "register_tm_clones",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x400650",
+      "name": "__do_global_dtors_aux",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x400680",
+      "name": "frame_dummy",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x400730",
+      "name": "__libc_csu_init",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x4007a0",
+      "name": "__libc_csu_fini",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x4007a4",
+      "name": ".term_proc",
+      "segment": ".fini",
+      "classification": "other",
+      "reason": "segment == .fini"
+    },
+    {
+      "addr": "0x601078",
+      "name": "puts",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x601080",
+      "name": "__libc_start_main",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x601088",
+      "name": "gets",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x601090",
+      "name": "setvbuf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x601098",
+      "name": "__imp_printf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x6010a0",
+      "name": "__gmon_start__",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    }
+  ]
+}

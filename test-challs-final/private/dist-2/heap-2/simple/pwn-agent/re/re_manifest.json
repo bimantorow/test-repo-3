@@ -1,0 +1,207 @@
+{
+  "binary_path": "/home/nouxia/src/thesis/test-challs-final/private/dist-2/heap-2/simple/chall",
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x400b36"
+  },
+  "stage1_result": {
+    "summary": "A simple menu\u2011driven shop simulation. The program prints a welcome banner, then repeatedly shows a menu allowing the user to add items, edit them, list items, (sell unavailable), and attempt to obtain a flag. Item data (price and name) is stored in a global array of up to 20 entries. When the accumulated sales target is reached the program prints the flag via a system call.",
+    "changes": [
+      "Renamed sub_400716 -> set_stdout_unbuffered",
+      "Renamed sub_400AE7 -> welcome_message",
+      "Renamed sub_400A17 -> show_menu_and_get_choice",
+      "Renamed sub_40073B -> add_item",
+      "Renamed sub_40085D -> edit_item",
+      "Renamed sub_400965 -> list_items",
+      "Renamed sub_400AA1 -> sell_item_unavailable",
+      "Renamed sub_400AB4 -> check_flag_and_print",
+      "Renamed dword_602060 -> g_max_items",
+      "Renamed dword_602090 -> g_item_count",
+      "Renamed qword_6020A0 -> g_items",
+      "Renamed qword_602098 -> g_target_sales",
+      "Renamed qword_602068 -> g_current_sales",
+      "Renamed byte_400D55 -> g_separator",
+      "Declared struct Item"
+    ],
+    "declared_types": [
+      "typedef struct Item { long price; char *name; } Item;"
+    ],
+    "renamed_functions": [
+      "0x400716 sub_400716 -> set_stdout_unbuffered",
+      "0x400AE7 sub_400AE7 -> welcome_message",
+      "0x400A17 sub_400A17 -> show_menu_and_get_choice",
+      "0x40073B sub_40073B -> add_item",
+      "0x40085D sub_40085D -> edit_item",
+      "0x400965 sub_400965 -> list_items",
+      "0x400AA1 sub_400AA1 -> sell_item_unavailable",
+      "0x400AB4 sub_400AB4 -> check_flag_and_print"
+    ],
+    "renamed_globals": [
+      "0x602060 dword_602060 -> g_max_items",
+      "0x602090 dword_602090 -> g_item_count",
+      "0x6020A0 qword_6020A0 -> g_items",
+      "0x602098 qword_602098 -> g_target_sales",
+      "0x602068 qword_602068 -> g_current_sales",
+      "0x400D55 byte_400D55 -> g_separator"
+    ],
+    "status": "success",
+    "errors": [],
+    "warnings": []
+  },
+  "artifacts": {
+    "callgraph_user_defined": "callgraph_user_defined.json",
+    "decompilation_dir": "decompilation",
+    "function_semantics": "function_semantics.json"
+  },
+  "stats": {
+    "total_functions_seen": 35,
+    "included_internal_functions": 15,
+    "reachable_from_main": 9,
+    "unreachable_internal_functions": 6,
+    "excluded_external": 9,
+    "excluded_thunk": 8,
+    "excluded_other": 3
+  },
+  "excluded_functions": [
+    {
+      "addr": "0x400580",
+      "name": ".init_proc",
+      "segment": ".init",
+      "classification": "other",
+      "reason": "segment == .init"
+    },
+    {
+      "addr": "0x4005a0",
+      "name": "sub_4005A0",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x4005b0",
+      "name": ".puts",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4005c0",
+      "name": ".system",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4005d0",
+      "name": ".printf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4005e0",
+      "name": ".malloc",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4005f0",
+      "name": ".setvbuf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400600",
+      "name": ".__isoc99_scanf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400610",
+      "name": ".exit",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400620",
+      "name": "start",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x400c44",
+      "name": ".term_proc",
+      "segment": ".fini",
+      "classification": "other",
+      "reason": "segment == .fini"
+    },
+    {
+      "addr": "0x602140",
+      "name": "puts",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602148",
+      "name": "system",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602150",
+      "name": "printf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602158",
+      "name": "__libc_start_main",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602160",
+      "name": "malloc",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602168",
+      "name": "setvbuf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602170",
+      "name": "__isoc99_scanf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602178",
+      "name": "exit",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602180",
+      "name": "__gmon_start__",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    }
+  ]
+}

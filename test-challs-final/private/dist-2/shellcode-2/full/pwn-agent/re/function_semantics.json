@@ -1,0 +1,51 @@
+{
+  "functions": [
+    {
+      "addr": "0x10f0",
+      "name": "get_stdout_ptr",
+      "purpose": "Return pointer to the global stdout FILE* stream.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "global stdout"
+      ],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x1120",
+      "name": "return_zero_stub",
+      "purpose": "Return constant zero; placeholder stub function used in initialization path.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x1160",
+      "name": "init_stdout_once",
+      "purpose": "Initialize stdout pointer once; may invoke _cxa_finalize and set a static flag, then return stdout pointer.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "byte_4028 flag",
+        "global stdout"
+      ],
+      "key_side_effects": [
+        "Calls _cxa_finalize if present",
+        "Sets byte_4028 to 1"
+      ]
+    },
+    {
+      "addr": "0x11a9",
+      "name": "main",
+      "purpose": "Read user-provided shellcode into a buffer and (intentionally) execute it later (placeholder).",
+      "meaningful_inputs": [
+        "user shellcode via stdin"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Sets unbuffered I/O on stdout/stdin",
+        "Prints address of local variable",
+        "Reads shellcode into buffer",
+        "Outputs status messages"
+      ]
+    }
+  ]
+}

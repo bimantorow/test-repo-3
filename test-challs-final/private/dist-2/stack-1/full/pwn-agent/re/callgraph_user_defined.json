@@ -1,0 +1,58 @@
+{
+  "entrypoint": {
+    "name": "guess_secret",
+    "addr": "0x4011b6"
+  },
+  "nodes": [
+    {
+      "addr": "0x4011b6",
+      "name": "guess_secret",
+      "prototype": "__int64 __fastcall(int, char **, char **)",
+      "size": "0x97",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/guess_secret__0x4011b6.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x401110",
+      "name": "get_stdout_address",
+      "prototype": "FILE **()",
+      "size": "0x21",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/get_stdout_address__0x401110.c",
+      "callers": [
+        {
+          "addr": "0x401180",
+          "name": "get_stdout_cached"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x401180",
+      "name": "get_stdout_cached",
+      "prototype": "FILE **()",
+      "size": "0x21",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/get_stdout_cached__0x401180.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x401110",
+          "name": "get_stdout_address"
+        }
+      ]
+    },
+    {
+      "addr": "0x4011b0",
+      "name": "noop_return_zero",
+      "prototype": null,
+      "size": "0x6",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/noop_return_zero__0x4011b0.c",
+      "callers": [],
+      "callees": []
+    }
+  ]
+}

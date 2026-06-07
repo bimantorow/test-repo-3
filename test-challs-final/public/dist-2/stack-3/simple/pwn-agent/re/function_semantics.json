@@ -1,0 +1,38 @@
+{
+  "functions": [
+    {
+      "addr": "0x400660",
+      "name": "_dl_relocate_static_pie",
+      "purpose": "Apply static relocations for the PIE binary during program startup.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "relocates GOT/sections"
+      ]
+    },
+    {
+      "addr": "0x400717",
+      "name": "cat_flag",
+      "purpose": "Execute `cat /flag.txt` via `system` to display the flag.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls system with a fixed command"
+      ]
+    },
+    {
+      "addr": "0x40072a",
+      "name": "run_user_func",
+      "purpose": "Read a user\u2011controlled address and invoke it as a function after configuring I/O buffering and displaying a prompt.",
+      "meaningful_inputs": [
+        "hexadecimal address from stdin"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "sets stdout/stdin to line\u2011buffered",
+        "prints prompt",
+        "calls user\u2011supplied address"
+      ]
+    }
+  ]
+}

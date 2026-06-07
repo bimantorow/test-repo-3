@@ -1,0 +1,137 @@
+{
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x4009a6"
+  },
+  "nodes": [
+    {
+      "addr": "0x4009a6",
+      "name": "main",
+      "prototype": "__int64 __fastcall(int, char **, char **)",
+      "size": "0x190",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/main__0x4009a6.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x4008e0",
+      "name": "compute_secret_len",
+      "prototype": "signed __int64()",
+      "size": "0x32",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/compute_secret_len__0x4008e0.c",
+      "callers": [
+        {
+          "addr": "0x400960",
+          "name": "ensure_secret_len"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400920",
+      "name": "sub_400920",
+      "prototype": "__int64(void)",
+      "size": "0x3a",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/sub_400920__0x400920.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x400960",
+      "name": "ensure_secret_len",
+      "prototype": "signed __int64()",
+      "size": "0x1c",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/ensure_secret_len__0x400960.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x4008e0",
+          "name": "compute_secret_len"
+        }
+      ]
+    },
+    {
+      "addr": "0x400980",
+      "name": "sub_400980",
+      "prototype": "__int64()",
+      "size": "0x26",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/sub_400980__0x400980.c",
+      "callers": [
+        {
+          "addr": "0x400b90",
+          "name": "run_global_constructors"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400b36",
+      "name": "ios_base_init_wrapper",
+      "prototype": "int __fastcall(int, int)",
+      "size": "0x3e",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/ios_base_init_wrapper__0x400b36.c",
+      "callers": [
+        {
+          "addr": "0x400b74",
+          "name": "init_iostream"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x400b74",
+      "name": "init_iostream",
+      "prototype": "int()",
+      "size": "0x15",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/init_iostream__0x400b74.c",
+      "callers": [
+        {
+          "addr": "0x400b90",
+          "name": "run_global_constructors"
+        }
+      ],
+      "callees": [
+        {
+          "addr": "0x400b36",
+          "name": "ios_base_init_wrapper"
+        }
+      ]
+    },
+    {
+      "addr": "0x400b90",
+      "name": "run_global_constructors",
+      "prototype": "void __fastcall(unsigned int, __int64, __int64)",
+      "size": "0x65",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/run_global_constructors__0x400b90.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x400980",
+          "name": "sub_400980"
+        },
+        {
+          "addr": "0x400b74",
+          "name": "init_iostream"
+        }
+      ]
+    },
+    {
+      "addr": "0x400c00",
+      "name": "fini",
+      "prototype": "void(void)",
+      "size": "0x2",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/fini__0x400c00.c",
+      "callers": [],
+      "callees": []
+    }
+  ]
+}

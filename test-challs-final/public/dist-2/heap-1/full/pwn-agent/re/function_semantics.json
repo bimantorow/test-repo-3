@@ -1,0 +1,91 @@
+{
+  "functions": [
+    {
+      "addr": "0x4008b6",
+      "name": "print_flag",
+      "purpose": "Execute `cat flag.txt` via system call to display the flag.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "system call execution"
+      ]
+    },
+    {
+      "addr": "0x4008c7",
+      "name": "add_trip",
+      "purpose": "Allocate a new trip, set distance and destination, store it in the global trips array.",
+      "meaningful_inputs": [
+        "distance choice from stdin",
+        "destination string"
+      ],
+      "shared_state_touched": [
+        "g_trip_count",
+        "g_trips"
+      ],
+      "key_side_effects": [
+        "malloc for trip struct and destination buffer; increments g_trip_count; stores pointer in g_trips; prints confirmation"
+      ]
+    },
+    {
+      "addr": "0x400bf6",
+      "name": "update_trip",
+      "purpose": "Replace the destination of an existing trip with data read from stdin.",
+      "meaningful_inputs": [
+        "trip index from stdin",
+        "new destination data"
+      ],
+      "shared_state_touched": [
+        "g_trip_count",
+        "g_trips"
+      ],
+      "key_side_effects": [
+        "reads into existing destination buffer; null\u2011terminates"
+      ]
+    },
+    {
+      "addr": "0x400c9f",
+      "name": "delete_trip",
+      "purpose": "Free a trip and its destination buffer, compact the trips array, and decrement count.",
+      "meaningful_inputs": [
+        "trip index from stdin"
+      ],
+      "shared_state_touched": [
+        "g_trip_count",
+        "g_trips"
+      ],
+      "key_side_effects": [
+        "free destination; free trip struct; shift array; decrement g_trip_count"
+      ]
+    },
+    {
+      "addr": "0x400d67",
+      "name": "view_trip",
+      "purpose": "Print the destination string of the selected trip.",
+      "meaningful_inputs": [
+        "trip index from stdin"
+      ],
+      "shared_state_touched": [
+        "g_trip_count",
+        "g_trips"
+      ],
+      "key_side_effects": [
+        "printf destination"
+      ]
+    },
+    {
+      "addr": "0x400dfa",
+      "name": "main",
+      "purpose": "Menu loop that reads user choices and dispatches to trip management functions.",
+      "meaningful_inputs": [
+        "menu choice from stdin"
+      ],
+      "shared_state_touched": [
+        "g_trip_count",
+        "g_trips"
+      ],
+      "key_side_effects": [
+        "calls add_trip, update_trip, delete_trip, view_trip; prints prompts; loops indefinitely"
+      ]
+    }
+  ]
+}

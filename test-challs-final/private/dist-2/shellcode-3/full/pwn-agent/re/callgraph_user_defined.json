@@ -1,0 +1,58 @@
+{
+  "entrypoint": {
+    "name": "interactive_input_loop",
+    "addr": "0x401216"
+  },
+  "nodes": [
+    {
+      "addr": "0x401216",
+      "name": "interactive_input_loop",
+      "prototype": "__int64 __fastcall(int, char **, char **)",
+      "size": "0x166",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/interactive_input_loop__0x401216.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x401170",
+      "name": "get_stdout_ptr",
+      "prototype": "FILE **()",
+      "size": "0x21",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/get_stdout_ptr__0x401170.c",
+      "callers": [
+        {
+          "addr": "0x4011e0",
+          "name": "init_stdout_once"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x4011e0",
+      "name": "init_stdout_once",
+      "prototype": "FILE **()",
+      "size": "0x21",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/init_stdout_once__0x4011e0.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x401170",
+          "name": "get_stdout_ptr"
+        }
+      ]
+    },
+    {
+      "addr": "0x401210",
+      "name": "sub_401210",
+      "prototype": null,
+      "size": "0x6",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/sub_401210__0x401210.c",
+      "callers": [],
+      "callees": []
+    }
+  ]
+}

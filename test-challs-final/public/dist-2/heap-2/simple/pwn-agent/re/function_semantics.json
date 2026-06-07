@@ -1,0 +1,46 @@
+{
+  "functions": [
+    {
+      "addr": "0x9fa",
+      "name": "read_number",
+      "purpose": "Read a line from stdin and convert it to an unsigned 64\u2011bit integer.",
+      "meaningful_inputs": [
+        "User\u2011typed decimal string"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Reads up to 32 bytes from stdin",
+        "Returns the numeric conversion via atol"
+      ]
+    },
+    {
+      "addr": "0xa4b",
+      "name": "exit_program",
+      "purpose": "Print farewell message and terminate the process.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Writes \"Bye!\" to stdout",
+        "Calls exit(0)"
+      ]
+    },
+    {
+      "addr": "0xa83",
+      "name": "main",
+      "purpose": "Menu\u2011driven interaction loop that tracks a cap counter, allocates/frees/reads a heap buffer, and eventually exits.",
+      "meaningful_inputs": [
+        "User menu choice (integer)",
+        "Allocation size (integer) for option 1"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Calls setvbuf on stdin/stdout/stderr",
+        "Prints system address",
+        "Allocates memory via malloc",
+        "Frees memory via free",
+        "Reads up to 8 bytes from stdin into the allocated buffer",
+        "Writes \"Bye!\" and terminates via exit_program"
+      ]
+    }
+  ]
+}

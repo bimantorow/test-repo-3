@@ -1,0 +1,37 @@
+{
+  "functions": [
+    {
+      "addr": "0x400660",
+      "name": "_dl_relocate_static_pie",
+      "purpose": "Performs runtime relocations for the statically linked PIE binary.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Applies relocations to code and data sections"
+      ]
+    },
+    {
+      "addr": "0x400717",
+      "name": "cat_flag",
+      "purpose": "Execute `system(\"cat /flag.txt\")` to display the flag.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Calls system to read flag file"
+      ]
+    },
+    {
+      "addr": "0x40072a",
+      "name": "vuln_main",
+      "purpose": "Read a 64\u2011bit value from stdin and call it as a function pointer (stack\u2011based code execution).",
+      "meaningful_inputs": [
+        "stdin 64\u2011bit address"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Invokes arbitrary code pointer",
+        "Uses local stack for canary and pointer copies"
+      ]
+    }
+  ]
+}

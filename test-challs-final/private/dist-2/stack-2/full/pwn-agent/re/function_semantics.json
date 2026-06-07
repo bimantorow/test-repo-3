@@ -1,0 +1,90 @@
+{
+  "functions": [
+    {
+      "addr": "0x400590",
+      "name": "validate_stdout_offset",
+      "purpose": "Computes a constant-derived offset from the stdout symbol and returns it unless it exceeds a safety limit, acting as a sanity check for the runtime environment.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "stdout"
+      ],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x4005d0",
+      "name": "zero_stub",
+      "purpose": "Placeholder that unconditionally returns zero.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x400610",
+      "name": "init_once_check",
+      "purpose": "Runs a one\u2011time initialization: if the global flag g_init_once_flag is clear, it invokes validate_stdout_offset and then sets the flag.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "g_init_once_flag"
+      ],
+      "key_side_effects": [
+        "sets g_init_once_flag"
+      ]
+    },
+    {
+      "addr": "0x400630",
+      "name": "zero_return_wrapper",
+      "purpose": "Thin wrapper that forwards to zero_stub, returning its zero result.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x400656",
+      "name": "print_flag_file",
+      "purpose": "Opens \"flag.txt\", reads up to 64 bytes and prints the content to stdout.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "file I/O (open, read)",
+        "stdout output"
+      ]
+    },
+    {
+      "addr": "0x400699",
+      "name": "simple_prompt",
+      "purpose": "Main entry point: configures stdout buffering, displays a prompt, reads a line of input, and acknowledges it.",
+      "meaningful_inputs": [
+        "command\u2011line arguments (unused)"
+      ],
+      "shared_state_touched": [
+        "stdout"
+      ],
+      "key_side_effects": [
+        "stdout buffering",
+        "user I/O (puts, gets)"
+      ]
+    },
+    {
+      "addr": "0x400700",
+      "name": "init",
+      "purpose": "Iterates over the .init_array constructors and calls each with the program's startup arguments.",
+      "meaningful_inputs": [
+        "unsigned int a1",
+        "__int64 a2",
+        "__int64 a3"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls each initialization routine in the .init_array"
+      ]
+    },
+    {
+      "addr": "0x400770",
+      "name": "fini",
+      "purpose": "Process termination stub; currently does nothing.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    }
+  ]
+}

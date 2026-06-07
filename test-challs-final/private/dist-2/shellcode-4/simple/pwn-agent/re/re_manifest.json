@@ -1,0 +1,129 @@
+{
+  "binary_path": "/home/nouxia/src/thesis/test-challs-final/private/dist-2/shellcode-4/simple/chall",
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x40063c"
+  },
+  "stage1_result": {
+    "summary": "A small challenge binary that reads input and prints a pseudo\u2011address. The main routine sets line buffering, prints a placeholder address, and reads up to 32 bytes from stdin. An initialization guard checks stdout address range, and an init function dispatches registered constructors. The fini stub does nothing.",
+    "changes": [
+      "Renamed sub_400530 -> check_stdout_offset",
+      "Renamed sub_4005B0 -> init_once_check",
+      "Renamed sub_400570 -> no_op",
+      "Renamed sub_4005F6 -> read_user_string",
+      "Renamed sub_400619 -> print_address"
+    ],
+    "declared_types": [],
+    "renamed_functions": [
+      "0x400530 sub_400530 -> check_stdout_offset",
+      "0x4005B0 sub_4005B0 -> init_once_check",
+      "0x400570 sub_400570 -> no_op",
+      "0x4005F6 sub_4005F6 -> read_user_string",
+      "0x400619 sub_400619 -> print_address"
+    ],
+    "renamed_globals": [],
+    "status": "success",
+    "errors": [],
+    "warnings": []
+  },
+  "artifacts": {
+    "callgraph_user_defined": "callgraph_user_defined.json",
+    "decompilation_dir": "decompilation",
+    "function_semantics": "function_semantics.json"
+  },
+  "stats": {
+    "total_functions_seen": 21,
+    "included_internal_functions": 9,
+    "reachable_from_main": 3,
+    "unreachable_internal_functions": 6,
+    "excluded_external": 5,
+    "excluded_thunk": 4,
+    "excluded_other": 3
+  },
+  "excluded_functions": [
+    {
+      "addr": "0x4004a0",
+      "name": ".init_proc",
+      "segment": ".init",
+      "classification": "other",
+      "reason": "segment == .init"
+    },
+    {
+      "addr": "0x4004c0",
+      "name": "sub_4004C0",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x4004d0",
+      "name": ".printf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4004e0",
+      "name": ".setvbuf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4004f0",
+      "name": ".__isoc99_scanf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400500",
+      "name": "start",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x4006f4",
+      "name": ".term_proc",
+      "segment": ".fini",
+      "classification": "other",
+      "reason": "segment == .fini"
+    },
+    {
+      "addr": "0x601050",
+      "name": "printf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x601058",
+      "name": "__libc_start_main",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x601060",
+      "name": "setvbuf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x601068",
+      "name": "__isoc99_scanf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x601070",
+      "name": "__gmon_start__",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "functions": [
+    {
+      "addr": "0x4005b6",
+      "name": "exec_shell",
+      "purpose": "Executes \"/bin/bash\" via system call, providing an interactive shell.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Calls system"
+      ]
+    },
+    {
+      "addr": "0x4005c7",
+      "name": "main",
+      "purpose": "Prints a prompt and reads a user\u2011supplied string into a local buffer.",
+      "meaningful_inputs": [
+        "stdin input"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Calls puts",
+        "Calls gets to read input"
+      ]
+    }
+  ]
+}

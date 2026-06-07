@@ -1,0 +1,89 @@
+{
+  "functions": [
+    {
+      "addr": "0x6f0",
+      "name": "get_ITM_deregister_ptr",
+      "purpose": "Return a pointer to the `ITM_deregisterTMCloneTable` function if provided; otherwise returns a calculated address near `stdout`.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Provides function pointer for thread\u2011sanitizer deregistration"
+      ]
+    },
+    {
+      "addr": "0x730",
+      "name": "sub_730",
+      "purpose": "Return constant 0.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Returns 0"
+      ]
+    },
+    {
+      "addr": "0x780",
+      "name": "init_cxa_finalize",
+      "purpose": "Execute `_cxa_finalize` once on first call, then return the pointer obtained from `get_ITM_deregister_ptr`.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "byte_201050 (initialization flag)"
+      ],
+      "key_side_effects": [
+        "Calls _cxa_finalize if available",
+        "Sets byte_201050 to mark initialization"
+      ]
+    },
+    {
+      "addr": "0x7c0",
+      "name": "maybe_register_classes",
+      "purpose": "If runtime flag `unk_200DE8` is set and `Jv_RegisterClasses` is available, call it; then return result of `sub_730` (0).",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "unk_200DE8 (runtime flag)"
+      ],
+      "key_side_effects": [
+        "May call Jv_RegisterClasses",
+        "Returns 0"
+      ]
+    },
+    {
+      "addr": "0x7f0",
+      "name": "main",
+      "purpose": "Interactive syscall executor: reads a command string, then seven 64\u2011bit arguments, prints the syscall signature and invokes `syscall` with those arguments in an infinite loop.",
+      "meaningful_inputs": [
+        "input_buf (user command string)",
+        "syscall_num (syscall number)",
+        "arg2\u2011arg7 (syscall arguments)"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Calls setvbuf, printf, scanf, syscall",
+        "Uses stack canary for stack protection"
+      ]
+    },
+    {
+      "addr": "0x970",
+      "name": "init",
+      "purpose": "Run module constructors from the `.init_array` via `init_proc` and invoke each function pointer in the range `off_200DD8`..`off_200DE0`.",
+      "meaningful_inputs": [
+        "a1 (argc)",
+        "a2 (argv)",
+        "a3 (envp)"
+      ],
+      "shared_state_touched": [
+        "off_200DD8 (function pointer array)"
+      ],
+      "key_side_effects": [
+        "Calls each initializer function"
+      ]
+    },
+    {
+      "addr": "0x9e0",
+      "name": "fini",
+      "purpose": "Placeholder finalizer; currently does nothing.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    }
+  ]
+}

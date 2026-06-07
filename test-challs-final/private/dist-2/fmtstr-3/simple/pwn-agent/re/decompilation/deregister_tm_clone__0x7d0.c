@@ -1,0 +1,13 @@
+__int64 (**deregister_tm_clone())(void)
+{
+  __int64 (**result)(void); // rax
+
+  result = (__int64 (**)(void))((char *)&stdout + 7 - (char *)&stdout); /*0x7df*/
+  if ( (unsigned __int64)((char *)&stdout + 7 - (char *)&stdout) > 0xE ) /*0x7e9*/
+  {
+    result = &ITM_deregisterTMCloneTable; /*0x7eb*/
+    if ( &ITM_deregisterTMCloneTable ) /*0x7f5*/
+      return (__int64 (**)(void))ITM_deregisterTMCloneTable(); /*0x7f8*/
+  }
+  return result; /*0x7f7*/
+}

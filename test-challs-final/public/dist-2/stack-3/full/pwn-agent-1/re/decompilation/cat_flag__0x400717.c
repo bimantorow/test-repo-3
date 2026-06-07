@@ -1,0 +1,4 @@
+int cat_flag()
+{
+  return system("cat /flag.txt"); /*0x400728*/
+}

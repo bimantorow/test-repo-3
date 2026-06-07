@@ -1,0 +1,237 @@
+\section{Introduction}
+
+\textit{Pwn} challenges in Jeopardy-style Capture the Flag (CTF) competitions
+hand a binary to participants and require them to understand the program's
+behavior, identify exploitable vulnerabilities under the active mitigations
+(NX, PIE, RELRO, stack canary, and seccomp), and then construct an exploit
+that genuinely alters the process state to retrieve the flag
+\cite{meinsma_effectiveness_2022,nelson_pwn_2024}.
+The difficulty of this task does not lie solely in choosing the right
+exploitation technique; it lies in the quality of the program representation
+that grounds reasoning from the very first step.
+Decompiler output is filled with synthetic names, ambiguous stack variables,
+and irrelevant functions, creating a representation that obstructs the identification
+of vulnerable functions even before security analysis begins.
+\textit{Pwn} reasoning also demands coherence between a static understanding
+of program structure and the actual runtime behavior of the binary.
+Vulnerability claims built on a flawed representation yield failing exploits,
+and those failures are hard to diagnose when initial assumptions are never
+separated from the conclusions that depend on them.
+
+Large language models (LLMs) offer an attractive foundation for automating
+this work because they can perform step-by-step reasoning, synthesize domain
+knowledge, and invoke tools through agent patterns such as ReAct
+\cite{brown_language_2020,wei_chain--thought_2022,yao_react_2023}.
+LLM-based CTF research has shown that models can solve a portion of
+challenges when supplied with sufficient context, tools, and planning
+mechanisms \cite{shao_empirical_2024,zou_ctfagent_2026}.
+Evaluation on the \textit{pwn} category, however, exposes recurring
+weaknesses. Noisy decompiler output makes reliable localization of the
+vulnerable function difficult, staged construction of an attack chain that
+requires consistency between static claims and runtime evidence frequently
+breaks down mid-process, and a lengthening conversation context degrades
+reasoning when invalidated assumptions linger in the interaction history
+\cite{zou_ctfagent_2026,peng_pwngpt_2025}.
+PwnGPT shows that a significant improvement, from 21.1\% to 36.8\% solve
+rate with GPT-4o, came not from additional tools but from a modular
+approach and more structured inputs \cite{peng_pwngpt_2025}.
+The main obstacle, then, is not tool availability but the quality of the
+input and the organization of the context the model receives at each
+reasoning step.
+A more fundamental question is how the program representation should be
+prepared and managed separately so that exploit reasoning remains tied to
+the analyzed program and does not dissolve into a swollen conversation
+history.
+
+Prior work has approached this problem from several directions.
+CTFAgent shows that a \textit{plan-and-execute} paradigm with a
+\textit{stateful task tree} can solve CTF challenges across categories
+\cite{zou_ctfagent_2026}; its broad scope leaves reverse-engineering
+artifact stabilization unsegregated from vulnerability analysis as a
+distinct stage.
+PwnGPT moves closer to \textit{pwn} by focusing on \textit{automatic exploit
+generation} and shows that structured inputs help LLMs more than
+raw-context prompting \cite{peng_pwngpt_2025}, although decompilation
+readability refinement has not become a pipeline stage that produces its
+own output artifact.
+From a different angle, the LLM-based decompilation literature treats
+readability as a problem in its own right. Decompiled output loses
+semantic information, uses unnatural expressions, and requires special
+treatment so that improving readability does not alter program semantics
+\cite{eom_r2i_2024,zou_dlift_2025}.
+The gap that remains open is the unification of both sides, treating
+decompilation readability refinement and runtime validation as components
+of an LLM-driven \textit{pwn} pipeline whose outputs at each stage are
+structured, traceable artifacts.
+
+This work proposes Pwn-Agent, a \textit{pwn}-specific multi-agent pipeline
+built on top of Cybersecurity AI (CAI)~\cite{aliasrobotics_cai_2025}.
+Pwn-Agent partitions the work into three stages, each with its own agent
+context, tools, and artifact contract.
+The pipeline is designed to be LLM-agnostic; the model is configured through
+environment variables and can be swapped without altering the pipeline
+logic, and the specific model used in evaluation is reported in
+Section~\ref{sec-evaluasi}.
+The first stage uses IDA Pro MCP to retrieve pseudocode, refine its
+readability, and export a stable set of reverse-engineering artifacts as
+the canonical input to the next stage.
+The second stage reads those artifacts to derive a structured vulnerability
+report and an attack-chain plan.
+The third stage treats that report as an initial hypothesis and validates
+it through process interaction, GDB MCP, and exploit scripts.
+This separation is intended to localize errors at each stage to the
+artifacts that stage produces, rather than scattering them across one long
+conversation history.
+The three-stage structure mirrors observational findings on expert
+reverse engineering, where practitioners apply static methods to build
+program understanding and reserve runtime experimentation to validate
+hypotheses formed earlier \cite{votipka_observational_2020}.
+
+Figure~\ref{fig-intro-evidence-architecture} summarizes the difference
+between a monolithic agent approach and the proposed three-stage
+architecture, and underscores that the central contribution of this work
+is the use of compacted, file-borne handoffs that prevent each stage's
+exploration trace from entering the next stage's context.
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\scriptsize,
+    >=Latex,
+    node distance=5mm and 6mm,
+    panel/.style={draw, rounded corners=2pt, very thick, inner sep=6pt},
+    titlebox/.style={draw, rounded corners=2pt, very thick, fill=blue!5, inner sep=5pt, align=center},
+    stage/.style={draw, rounded corners=2pt, thick, fill=blue!8, minimum width=5.1cm, minimum height=0.95cm, align=center},
+    artifact/.style={draw, rounded corners=2pt, thick, fill=green!8, minimum width=5.1cm, minimum height=0.75cm, align=center},
+    badstage/.style={draw, rounded corners=2pt, thick, fill=red!8, minimum width=5.4cm, minimum height=1.65cm, align=left},
+    calloutbad/.style={draw, rounded corners=2pt, thick, fill=red!6, align=center, font=\tiny, inner sep=2pt},
+    calloutbadrow/.style={calloutbad, text width=1.6cm, minimum height=0.75cm},
+    calloutgood/.style={draw, rounded corners=2pt, thick, fill=green!8, align=center, font=\tiny, inner sep=2pt},
+    io/.style={font=\scriptsize\bfseries, align=center},
+    arr/.style={->, thick}
+]
+
+\node[titlebox, text width=13.6cm] (topmsg) {
+Comparison of \textit{pwn} agent architectures
+};
+
+\node[panel, anchor=north east, minimum width=9.0cm, minimum height=9.9cm] (leftpanel) at ($(topmsg.south)+(-4mm,-8mm)$) {};
+\node[font=\bfseries\scriptsize, anchor=north west] at ($(leftpanel.north west)+(3pt,-3pt)$) {Monolithic Agent / Prior Flow};
+
+\node[io, below=7mm of leftpanel.north] (linput) {Target binary};
+\node[badstage, below=7mm of linput] (loopagent) {
+\textbf{Single agent loop}\\
+- static decompilation analysis\\
+- exploit construction\\
+- exploit testing
+};
+\node[io, below=8mm of loopagent] (lout) {Exploitation result};
+
+\draw[arr] (linput) -- (loopagent);
+\draw[arr] (loopagent) -- (lout);
+
+\node[panel, anchor=north west, minimum width=9.0cm, minimum height=9.9cm] (rightpanel) at ($(topmsg.south)+(4mm,-8mm)$) {};
+\node[font=\bfseries\scriptsize, anchor=north west] at ($(rightpanel.north west)+(3pt,-3pt)$) {Proposed \textit{Pwn} Agent Architecture};
+
+\node[io, below=7mm of rightpanel.north] (rinput) {Target binary};
+\node[stage, below=7mm of rinput] (s1) {\textbf{Stage 1}\\Decompilation Readability Refinement\\{\tiny Bounds representation ambiguity}};
+\node[artifact, below=3mm of s1] (a1) {Reverse-engineering artifact};
+\node[stage, below=4mm of a1] (s2) {\textbf{Stage 2}\\Hypothesis Derivation\\{\tiny Derives claims from stable artifact}};
+\node[artifact, below=3mm of s2] (a2) {Vulnerability hypothesis and attack chain};
+\node[stage, below=4mm of a2] (s3) {\textbf{Stage 3}\\Dynamic Analysis\\{\tiny Validates claims with program observation}};
+\node[artifact, below=3mm of s3] (a3) {Exploitation result};
+
+\draw[arr] (rinput) -- (s1);
+\draw[arr] (s1) -- (a1);
+\draw[arr] (a1) -- (s2);
+\draw[arr] (s2) -- (a2);
+\draw[arr] (a2) -- (s3);
+\draw[arr] (s3) -- (a3);
+
+\node[calloutgood, right=1mm of s1.east] {ambiguity\\bounded};
+\node[calloutgood, right=1mm of s2.east] {hypothesis built on\\a stable artifact};
+\node[calloutgood, right=1mm of s3.east] {claims tested with\\runtime evidence};
+\node[calloutgood, left=1mm of s3.west] {hypothesis revised\\if needed};
+\node[calloutgood, below=3mm of a3] {error propagation bounded; compacted file handoffs remain inspectable};
+\end{tikzpicture}
+}
+\caption{Comparison of a monolithic \textit{pwn} agent approach with the
+proposed three-stage compaction-handoff architecture. In the
+monolithic approach, reverse-engineering work, vulnerability
+hypotheses, and runtime observations are interleaved inside a single
+reasoning loop, which lets the context grow without bound and makes
+the source of any failure hard to localize. The proposed architecture
+separates decompilation refinement, hypothesis derivation, and
+dynamic analysis into three context-isolated stages, each producing
+a compacted file that the next stage reads in place of the prior
+stage's exploration trace.}
+\label{fig-intro-evidence-architecture}
+\end{figure*}
+
+That more structured input aids LLM-driven exploitation is already
+established by prior work such as PwnGPT~\cite{peng_pwngpt_2025}; this
+paper does not restate that result but isolates two narrower,
+separately testable mechanisms behind it. The first concerns where the
+structured representation should come from, and the second concerns how
+it should cross stage boundaries.
+The contributions of this work are as follows.
+
+\begin{itemize}
+    \item \textbf{A pwn-specific multi-agent pipeline with context
+    isolation and compacted handoffs.}
+    We propose a pipeline whose stages are isolated by the type of work
+    each performs, namely decompilation stabilization, vulnerability
+    hypothesis derivation, and runtime-grounded exploit validation,
+    and connected only by structured files that compact each stage's
+    work into the facts the next stage needs. Each stage carries its
+    own system prompt, tool surface, and artifact contract matched to
+    its responsibility, so reverse engineering, vulnerability analysis,
+    and exploitation do not interleave inside one lengthening
+    conversation context.
+
+    \item \textbf{Decompilation readability refinement as an input-quality
+    intervention.}
+    The first stage automates the retrieval and refinement of pseudocode
+    through IDA Pro MCP and stores the result as a stable reverse-engineering
+    artifact, rather than scattering ad-hoc snippets of pseudocode across
+    the conversation. This design fills the gap that decompilation
+    readability has not previously been an explicit pipeline stage in
+    LLM-driven \textit{pwn} systems; the hypothesis that readability
+    refinement improves analysis quality is tested in the evaluation.
+
+    \item \textbf{Runtime-evidence-grounded exploit validation.}
+    The vulnerability report is treated as a hypothesis that must be
+    tested. Success is declared only when the canonical exploit script is
+    re-executed independently and retrieves a verified flag, rather than
+    from textual claims by the agent.
+\end{itemize}
+
+The scope of this work is restricted to local Linux x86-64 ELF \textit{pwn}
+CTF challenges, with the target of producing a validated exploit script and
+retrieving the flag in a reproducible environment.
+Remote-only challenges, non-ELF binaries, architectures other than x86-64,
+and exploitation of real-world targets fall outside the primary evaluation.
+The evaluation comprises two controlled comparisons aligned to the
+system's two main claims, executed on the sixteen purpose-built challenges
+with the open-weight \texttt{gpt-oss-120b} model.
+The first asks whether the readability-first pipeline, running
+Stage~1 and Stage~2, produces more valid vulnerability analyses and
+attack chains than a single-call baseline that receives the raw
+decompilation with no readability refinement.
+The second asks whether the debugger-assisted exploitation stage
+constructs working solvers more often than a minimal shell-and-code
+exploiter operating on the same analysis.
+Each comparison contrasts a baseline with the staged pipeline rather
+than isolating a single component; the full protocol and its threats to
+validity are described in Section~\ref{sec-evaluasi}, and the results in
+Section~\ref{sec-hasil}.
+The findings are largely negative and are reported as such: readability
+refinement did not measurably improve analysis quality over the
+raw-decompilation baseline, the debugger-assisted exploiter did not
+outsolve the minimal one, and analysis quality instead tracked the
+capability of the underlying model.
+The contribution is therefore the system design, the provenance-based
+evaluation protocol, and an honest characterization of where a staged
+\textit{pwn} agent does and does not help, with the twelve NYU CTF Bench
+tasks left to future work.

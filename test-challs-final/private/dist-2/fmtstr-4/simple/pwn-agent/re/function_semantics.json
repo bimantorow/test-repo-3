@@ -1,0 +1,63 @@
+{
+  "functions": [
+    {
+      "addr": "0x401110",
+      "name": "return_placeholder_ptr",
+      "purpose": "Return the address of the global placeholder pointer.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "g_placeholder_ptr"
+      ],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x401180",
+      "name": "get_placeholder_ptr_lazy",
+      "purpose": "Lazy\u2011initialize and return the placeholder pointer, setting an init flag on first use.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "g_placeholder_ptr",
+        "g_placeholder_init"
+      ],
+      "key_side_effects": [
+        "sets g_placeholder_init on first call"
+      ]
+    },
+    {
+      "addr": "0x4011b0",
+      "name": "noop_return_zero",
+      "purpose": "Trivial function returning 0.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x4011b6",
+      "name": "init_io_buffers",
+      "purpose": "Configure line\u2011buffered I/O for stdin, stdout, and stderr.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls setvbuf on stdin, stdout, stderr"
+      ]
+    },
+    {
+      "addr": "0x40121b",
+      "name": "main",
+      "purpose": "Main interactive loop that prints the address of system and repeatedly reads input, echoing it until the user types \"quit\".",
+      "meaningful_inputs": [
+        "user input string"
+      ],
+      "shared_state_touched": [
+        "g_placeholder_ptr"
+      ],
+      "key_side_effects": [
+        "calls init_io_buffers",
+        "prints system address",
+        "reads stdin",
+        "echoes input via printf",
+        "exits on quit"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "functions": [
+    {
+      "addr": "0x4008e0",
+      "name": "compute_secret_len",
+      "purpose": "Calculate the length of the secret buffer (secret_end - secret_start) and return it only if \u2264 14, otherwise return 0.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "secret_start",
+        "secret_end"
+      ],
+      "key_side_effects": [
+        "Returns secret length"
+      ]
+    },
+    {
+      "addr": "0x400920",
+      "name": "sub_400920",
+      "purpose": "Simple stub that returns 0.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Returns constant zero"
+      ]
+    },
+    {
+      "addr": "0x400960",
+      "name": "ensure_secret_len",
+      "purpose": "On first invocation, compute secret length via compute_secret_len and set the one\u2011time initialization flag.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "secret_len_initialized"
+      ],
+      "key_side_effects": [
+        "Sets secret_len_initialized flag"
+      ]
+    },
+    {
+      "addr": "0x400980",
+      "name": "sub_400980",
+      "purpose": "Wrapper that forwards to sub_400920 (returns 0).",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Returns result of sub_400920"
+      ]
+    },
+    {
+      "addr": "0x4009a6",
+      "name": "main",
+      "purpose": "User\u2011facing tutorial driver: prints introductory messages, prompts for location and command, reads up to 0x40 bytes, and exits 0 if more than four bytes are received; otherwise prints failure messages and returns -1.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Writes to stdout",
+        "Reads from stdin",
+        "Returns based on input length"
+      ]
+    },
+    {
+      "addr": "0x400b36",
+      "name": "ios_base_init_wrapper",
+      "purpose": "Initialize the C++ iostream subsystem and register a global destructor via __cxa_atexit when specific arguments are provided.",
+      "meaningful_inputs": [
+        "a1",
+        "a2"
+      ],
+      "shared_state_touched": [
+        "ios_base_init_struct",
+        "__dso_handle"
+      ],
+      "key_side_effects": [
+        "Calls std::ios_base::Init constructor",
+        "Registers destructor with __cxa_atexit"
+      ]
+    },
+    {
+      "addr": "0x400b74",
+      "name": "init_iostream",
+      "purpose": "Convenience wrapper that calls ios_base_init_wrapper with preset arguments (1, 0xFFFF).",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Calls ios_base_init_wrapper"
+      ]
+    },
+    {
+      "addr": "0x400b90",
+      "name": "run_global_constructors",
+      "purpose": "Iterate over the global constructors array and invoke each constructor with provided arguments.",
+      "meaningful_inputs": [
+        "a1",
+        "a2",
+        "a3"
+      ],
+      "shared_state_touched": [
+        "global_constructors",
+        "global_ctor_start"
+      ],
+      "key_side_effects": [
+        "Executes initialization code for global objects"
+      ]
+    },
+    {
+      "addr": "0x400c00",
+      "name": "fini",
+      "purpose": "Termination stub (no operation).",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    }
+  ]
+}

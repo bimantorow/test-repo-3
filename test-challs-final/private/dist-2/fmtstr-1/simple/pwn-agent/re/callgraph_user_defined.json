@@ -1,0 +1,88 @@
+{
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x880"
+  },
+  "nodes": [
+    {
+      "addr": "0x880",
+      "name": "main",
+      "prototype": "__int64 __fastcall(int, char **, char **)",
+      "size": "0xb4",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/main__0x880.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x780",
+      "name": "get_itm_deregister_func",
+      "prototype": "__int64 (**())(void)",
+      "size": "0x32",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/get_itm_deregister_func__0x780.c",
+      "callers": [
+        {
+          "addr": "0x810",
+          "name": "init_itm_deregister_once"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x7c0",
+      "name": "stub_return_zero",
+      "prototype": "__int64(void)",
+      "size": "0x42",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/stub_return_zero__0x7c0.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x810",
+      "name": "init_itm_deregister_once",
+      "prototype": "__int64 (**())(void)",
+      "size": "0x32",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/init_itm_deregister_once__0x810.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x780",
+          "name": "get_itm_deregister_func"
+        }
+      ]
+    },
+    {
+      "addr": "0x850",
+      "name": "init_register_classes",
+      "prototype": null,
+      "size": "0x30",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/init_register_classes__0x850.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x940",
+      "name": "init",
+      "prototype": "void __fastcall(unsigned int, __int64, __int64)",
+      "size": "0x65",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/init__0x940.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x9b0",
+      "name": "fini",
+      "prototype": "void(void)",
+      "size": "0x2",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/fini__0x9b0.c",
+      "callers": [],
+      "callees": []
+    }
+  ]
+}

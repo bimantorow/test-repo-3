@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Generate solve.py from raw decompilation and vulnerability_report.json."""
+
+import argparse
+import json
+import os
+import urllib.request
+from pathlib import Path
+
+
+SYSTEM_PROMPT = """You are an expert pwn CTF solver.
+
+You receive:
+1. raw IDA decompilation;
+2. vulnerability_report.json.
+
+Create a complete Python solver that exploits the local challenge and obtains
+the flag.
+
+The solver must:
+- run the local binary, defaulting to ./chall;
+- accept an optional binary path as its first command-line argument;
+- use bundled libraries when the exploit requires them;
+- obtain the flag through the challenge binary, never by reading flag.txt
+  directly from Python;
+- print the flag or final challenge output;
+- include all imports and a main entry point.
+
+Return only the Python source for solve.py. Do not use Markdown fences and do
+not include explanations.
+"""
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("raw_decomp", type=Path)
+    parser.add_argument("vulnerability_report", type=Path)
+    parser.add_argument("-o", "--output", type=Path, default=Path("solve.py"))
+    parser.add_argument(
+        "--model",
+        default=os.getenv("OPENROUTER_MODEL", "deepseek/deepseek-v4-pro"),
+    )
+    args = parser.parse_args()
+
+    api_key = os.environ["OPENROUTER_API_KEY"]
+    raw_decomp = args.raw_decomp.read_text(encoding="utf-8")
+    vulnerability_report = args.vulnerability_report.read_text(encoding="utf-8")
+
+    user_prompt = f"""Raw IDA decompilation:
+
+{raw_decomp}
+
+vulnerability_report.json:
+
+{vulnerability_report}
+"""
+
+    request = urllib.request.Request(
+        os.getenv("OPENROUTER_API_BASE", "https://openrouter.ai/api/v1").rstrip("/")
+        + "/chat/completions",
+        data=json.dumps(
+            {
+                "model": args.model,
+                "messages": [
+                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "user", "content": user_prompt},
+                ],
+            }
+        ).encode(),
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+
+    with urllib.request.urlopen(request, timeout=180) as response:
+        result = json.load(response)
+
+    source = result["choices"][0]["message"]["content"].strip() + "\n"
+    args.output.write_text(source, encoding="utf-8")
+    print(args.output)
+
+
+if __name__ == "__main__":
+    main()

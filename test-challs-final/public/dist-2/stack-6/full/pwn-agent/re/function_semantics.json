@@ -1,0 +1,37 @@
+{
+  "functions": [
+    {
+      "addr": "0x40017c",
+      "name": "sigreturn_stub",
+      "purpose": "Executes rt_sigreturn syscall and returns constant 15.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "sys_rt_sigreturn syscall"
+      ]
+    },
+    {
+      "addr": "0x40018c",
+      "name": "read_stdin",
+      "purpose": "Reads up to 0x200 bytes from stdin into a local stack buffer.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "sys_read from fd 0 into local buffer"
+      ]
+    },
+    {
+      "addr": "0x4001ad",
+      "name": "main",
+      "purpose": "Calls read_stdin then exits with provided exit code.",
+      "meaningful_inputs": [
+        "a1 (exit status)"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls read_stdin",
+        "calls sys_exit"
+      ]
+    }
+  ]
+}

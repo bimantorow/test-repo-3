@@ -1,0 +1,30 @@
+{
+  "functions": [
+    {
+      "addr": "0x400626",
+      "name": "run_cmd",
+      "purpose": "Wrapper around system() to execute a given command string.",
+      "meaningful_inputs": [
+        "command string"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "executes external command via system"
+      ]
+    },
+    {
+      "addr": "0x400641",
+      "name": "main",
+      "purpose": "Handles user input, validates a magic value, and conditionally executes a shell or date command.",
+      "meaningful_inputs": [
+        "stdin data (24 bytes)"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls puts",
+        "calls read",
+        "calls run_cmd (system)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+╭─ Pwn Exploiter Agent - finish_exploit(manifest_path=/home/nouxia/src/thesis/test-challs-final/private/dist-2/stack-3/fu...) [Completed]─╮
+│ finish_exploit(manifest_path=/home/nouxia/src/thesis/test-challs-final/private/dist-2/stack-3/fu...) [Total: 13m 37.6s | Tool: 0.0s]    │
+│                                                                                                                                         │
+│                                                                                                                                         │
+│ ╭─ Tool Output ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ │
+│ │   1 {"status":"partial","summary":"Canonical solve.py ran but did not produce a verified flag. Evidence: solve.py timed out after   │ │
+│ │     120s\n[*] '/home/nouxia/src/thesis/test-challs-final/private/dist-2/stack-3/full/chall'\n    Arch:       amd64-64-little\n      │ │
+│ │     RELRO:      Partial RELRO\n    Stack:      Canary found\n    NX:         NX enabled\n    PIE:        No PIE (0x400000)\n[x]     │ │
+│ │     Starting local process '/home/nouxia/src/thesis/test-challs-final/private/dist-2/stack-3/full/chall'\n[+] Starting local        │ │
+│ │     process '/home/nouxia/src/thesis/test-challs-final/private/dist-2/stack-3/full/chall': pid 188116\n[*]                          │ │
+│ │     Switchi...","solve_script_path":"/home/nouxia/src/thesis/test-challs-final/private/dist-2/stack-3/full/pwn-agent/exploit/solve. │ │
+│ │     py","flag_output_path":null}                                                                                                    │ │
+│ ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ │
+│                                                                                                                                         │
+│                                                                                                                                         │
+│  Current: I:0 O:0 R:0 ($0.0000) | Total: I:595753 O:28954 R:0 ($0.0000) | Session: $0.0000 | Context: 0.0% 🟩                           │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ERROR:cai.agents.pwn_orchestrator_agent:Stage-3 subagent failed before wrapper verification.
+Traceback (most recent call last):
+  File "/home/nouxia/src/thesis/test/cai-pwn-agent/src/cai/sdk/agents/models/openai_chatcompletions.py", line 2901, in _fetch_response
+    return await ollama_client.chat.completions.create(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nouxia/src/thesis/test/cai-pwn-agent/.venv/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2032, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/nouxia/src/thesis/test/cai-pwn-agent/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1805, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nouxia/src/thesis/test/cai-pwn-agent/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1495, in request
+    return await self._request(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/nouxia/src/thesis/test/cai-pwn-agent/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1585, in _request
+    return await self._retry_request(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nouxia/src/thesis/test/cai-pwn-agent/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1632, in _retry_request
+    return await self._request(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/nouxia/src/thesis/test/cai-pwn-agent/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1585, in _request
+    return await self._retry_request(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nouxia/src/thesis/test/cai-pwn-agent/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1632, in _retry_request
+    return await self._request(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/nouxia/src/thesis/test/cai-pwn-agent/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1600, in _request
+    raise self._make_status_error_from_response(err.response) from None
+openai.InternalServerError: Error code: 500 - {'error': 'Internal Server Error (ref: 8381809c-6b98-4185-b89b-4fced6fd5e71)'}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/nouxia/src/thesis/test/cai-pwn-agent/src/cai/agents/pwn_orchestrator_agent.py", line 246, in run_exploit_stage
+    try:
+
+  File "/home/nouxia/src/thesis/test/cai-pwn-agent/src/cai/sdk/agents/run.py", line 260, in run
+    turn_result = await cls._run_single_turn(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nouxia/src/thesis/test/cai-pwn-agent/src/cai/sdk/agents/run.py", line 847, in _run_single_turn
+    new_response = await cls._get_new_response(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nouxia/src/thesis/test/cai-pwn-agent/src/cai/sdk/agents/run.py", line 1046, in _get_new_response
+    new_response = await model.get_response(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nouxia/src/thesis/test/cai-pwn-agent/src/cai/sdk/agents/models/openai_chatcompletions.py", line 700, in get_response
+    response = await self._fetch_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nouxia/src/thesis/test/cai-pwn-agent/src/cai/sdk/agents/models/openai_chatcompletions.py", line 2905, in _fetch_response
+    raise Exception(
+Exception: Error connecting to Ollama Cloud: Error code: 500 - {'error': 'Internal Server Error (ref: 8381809c-6b98-4185-b89b-4fced6fd5e71)'}
+Verify OLLAMA_API_KEY and OLLAMA_API_BASE are configured correctly.

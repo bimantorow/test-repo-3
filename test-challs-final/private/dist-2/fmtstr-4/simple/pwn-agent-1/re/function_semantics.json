@@ -1,0 +1,65 @@
+{
+  "functions": [
+    {
+      "addr": "0x401110",
+      "name": "get_global_ptr",
+      "purpose": "Return the address of a global data object (unk_404038)",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "unk_404038"
+      ],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x401180",
+      "name": "lazy_init_global_ptr",
+      "purpose": "One\u2011time lazy initialization that calls get_global_ptr on first use and sets a flag",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "byte_404068 flag",
+        "unk_404038 via get_global_ptr"
+      ],
+      "key_side_effects": [
+        "Calls get_global_ptr once",
+        "Sets byte_404068 to 1"
+      ]
+    },
+    {
+      "addr": "0x4011b0",
+      "name": "dummy_ret0",
+      "purpose": "Placeholder function returning 0 (currently unused)",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x4011b6",
+      "name": "init_stdio_unbuffered",
+      "purpose": "Configure stdin, stdout, and stderr to be unbuffered",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Calls setvbuf on stdin",
+        "Calls setvbuf on stdout",
+        "Calls setvbuf on stderr"
+      ]
+    },
+    {
+      "addr": "0x40121b",
+      "name": "main",
+      "purpose": "Main interactive loop that prints system address and echoes input via printf",
+      "meaningful_inputs": [
+        "stdin lines"
+      ],
+      "shared_state_touched": [
+        "system symbol address"
+      ],
+      "key_side_effects": [
+        "Calls init_stdio_unbuffered",
+        "Prints address of system",
+        "Echoes input with printf (format string vulnerability)",
+        "Exits on \"quit\""
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x400641"
+  },
+  "nodes": [
+    {
+      "addr": "0x400641",
+      "name": "main",
+      "prototype": "int __fastcall(int argc, const char **argv, const char **envp)",
+      "size": "0x9f",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/main__0x400641.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x400626",
+          "name": "run_cmd"
+        }
+      ]
+    },
+    {
+      "addr": "0x400626",
+      "name": "run_cmd",
+      "prototype": "int __fastcall(const char *)",
+      "size": "0x1b",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/run_cmd__0x400626.c",
+      "callers": [
+        {
+          "addr": "0x400641",
+          "name": "main"
+        }
+      ],
+      "callees": []
+    }
+  ]
+}

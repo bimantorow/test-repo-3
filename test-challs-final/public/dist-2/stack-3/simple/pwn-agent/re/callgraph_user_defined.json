@@ -1,0 +1,38 @@
+{
+  "entrypoint": {
+    "name": "run_user_func",
+    "addr": "0x40072a"
+  },
+  "nodes": [
+    {
+      "addr": "0x40072a",
+      "name": "run_user_func",
+      "prototype": "int __fastcall(int argc, const char **argv, const char **envp)",
+      "size": "0xc3",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/run_user_func__0x40072a.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x400660",
+      "name": "_dl_relocate_static_pie",
+      "prototype": null,
+      "size": "0x2",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/dl_relocate_static_pie__0x400660.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x400717",
+      "name": "cat_flag",
+      "prototype": "int()",
+      "size": "0x13",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/cat_flag__0x400717.c",
+      "callers": [],
+      "callees": []
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+\begin{abstract}
+Automated solving of \textit{pwn}-category Capture the Flag (CTF)
+challenges depends on static program understanding and runtime
+exploit validation, two capabilities that a single agent loop
+struggles to keep consistent. Large language model (LLM) agents now
+solve a portion of CTF tasks, yet the \textit{pwn} path remains
+brittle. Decompiler output is noisy, conversational contexts grow
+long, and exploit claims are rarely tested against a live process.
+We propose Pwn-Agent, a \textit{pwn}-specific harness built on the
+open-source Cybersecurity AI (CAI) framework. From a user-supplied
+binary alone, the pipeline drives IDA Pro MCP and GDB MCP through
+three context-isolated stages that handle decompilation readability
+refinement, vulnerability and attack-chain analysis, and exploit
+construction. These stages are connected only by compacted,
+schema-validated files in place of chat history. The decomposition
+is LLM-agnostic and operationalizes a multi-phase model of expert
+reverse engineering and exploitation reported in prior cognitive
+task analyses.
+The central design claim rests on three properties, namely
+\textit{readability-first} input preparation,
+\textit{context-isolated} stages, and \textit{compacted file-mediated
+handoffs}. Exploit success is declared only when the canonical exploit
+script is re-executed independently and retrieves a verified flag,
+rather than from the agent's textual claims.
+This paper presents the system and an evaluation protocol that asks
+whether the readability-first, staged pipeline yields more valid
+vulnerability analyses and attack chains than a single-call baseline,
+and whether runtime validation improves exploit construction,
+evaluated on a corpus of twenty-eight Linux ELF \textit{pwn}
+challenges, with sixteen purpose-built tasks and twelve drawn from NYU
+CTF Bench, spanning stack, format-string, heap, and shellcode tasks.
+We report results on the sixteen purpose-built challenges with
+\texttt{gpt-oss-120b}. Across all four families the readability-first analysis
+stage performs on par with, and on two challenges worse than, a single-call
+baseline on the raw decompilation, so readability refinement does not measurably
+improve analysis quality; where analyses differ, the difference tracks model
+capability rather than the pipeline. The debugger-assisted exploitation stage
+does not improve the solve rate over a minimal shell-and-code exploiter, which
+solves six of the sixteen challenges against the full stage's two, and every
+full-stage solve is also solved by the minimal one. The twelve NYU CTF Bench
+tasks are left to future work.
+\end{abstract}
+
+\keywords{LLM agents, CTF, pwn, binary exploitation, automatic exploit generation, Model Context Protocol, CAI}

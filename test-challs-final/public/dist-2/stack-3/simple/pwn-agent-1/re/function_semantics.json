@@ -1,0 +1,42 @@
+{
+  "functions": [
+    {
+      "addr": "0x400660",
+      "name": "_dl_relocate_static_pie",
+      "purpose": "Runtime helper that performs relocation for static PIE binaries during startup (no observable user\u2011level effect).",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Adjusts internal relocation tables"
+      ]
+    },
+    {
+      "addr": "0x400717",
+      "name": "cat_flag",
+      "purpose": "Prints the flag file by executing \"system(\\\"cat /flag.txt\\\")\".",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Executes external command to display flag"
+      ]
+    },
+    {
+      "addr": "0x40072a",
+      "name": "run_user_code",
+      "purpose": "Reads a 64\u2011bit address from stdin, stores it on the stack, then jumps to it as a function pointer (arbitrary code execution).",
+      "meaningful_inputs": [
+        "user\u2011supplied 64\u2011bit address"
+      ],
+      "shared_state_touched": [
+        "stack_canary",
+        "saved_input_addr",
+        "user_input_addr"
+      ],
+      "key_side_effects": [
+        "Calls user\u2011provided code",
+        "Prints prompt",
+        "Sets up I/O buffers"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x966"
+  },
+  "nodes": [
+    {
+      "addr": "0x966",
+      "name": "main",
+      "prototype": "int __fastcall(int argc, const char **argv, const char **envp)",
+      "size": "0x5d",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/main__0x966.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x8ef",
+          "name": "handle_nodes_and_exit"
+        }
+      ]
+    },
+    {
+      "addr": "0x8ef",
+      "name": "handle_nodes_and_exit",
+      "prototype": "__int64()",
+      "size": "0x77",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/handle_nodes_and_exit__0x8ef.c",
+      "callers": [
+        {
+          "addr": "0x966",
+          "name": "main"
+        }
+      ],
+      "callees": [
+        {
+          "addr": "0x82a",
+          "name": "print_node"
+        },
+        {
+          "addr": "0x85c",
+          "name": "read_line"
+        },
+        {
+          "addr": "0x8a8",
+          "name": "ask_initials_and_thank"
+        }
+      ]
+    },
+    {
+      "addr": "0x82a",
+      "name": "print_node",
+      "prototype": "int __fastcall(__int64)",
+      "size": "0x32",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/print_node__0x82a.c",
+      "callers": [
+        {
+          "addr": "0x8ef",
+          "name": "handle_nodes_and_exit"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x85c",
+      "name": "read_line",
+      "prototype": "char *__fastcall(char *, size_t)",
+      "size": "0x4c",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/read_line__0x85c.c",
+      "callers": [
+        {
+          "addr": "0x8ef",
+          "name": "handle_nodes_and_exit"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x8a8",
+      "name": "ask_initials_and_thank",
+      "prototype": "int()",
+      "size": "0x47",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/ask_initials_and_thank__0x8a8.c",
+      "callers": [
+        {
+          "addr": "0x8ef",
+          "name": "handle_nodes_and_exit"
+        }
+      ],
+      "callees": []
+    }
+  ]
+}

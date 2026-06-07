@@ -1,0 +1,74 @@
+{
+  "functions": [
+    {
+      "addr": "0x1170",
+      "name": "get_stdout_ptr",
+      "purpose": "Return address of the global stdout FILE* pointer",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "stdout global"
+      ],
+      "key_side_effects": [
+        "Provides pointer for later use"
+      ]
+    },
+    {
+      "addr": "0x11a0",
+      "name": "return_zero",
+      "purpose": "Utility function that simply returns 0",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x11e0",
+      "name": "init_stdout_guard",
+      "purpose": "Initialize a guard flag and ensure stdout is ready; may call _cxa_finalize and caches stdout pointer",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "byte_4018 (guard flag)",
+        "off_4008 (cxa finalize address)",
+        "stdout"
+      ],
+      "key_side_effects": [
+        "May invoke _cxa_finalize",
+        "Sets guard flag",
+        "Caches stdout pointer"
+      ]
+    },
+    {
+      "addr": "0x1229",
+      "name": "main",
+      "purpose": "Read flag.txt, prompt for name, read user input, greet and echo input via printf (format\u2011string sink)",
+      "meaningful_inputs": [
+        "user name input"
+      ],
+      "shared_state_touched": [
+        "flag.txt file",
+        "stdout"
+      ],
+      "key_side_effects": [
+        "File I/O (open, read flag)",
+        "Read from stdin",
+        "Print to stdout",
+        "Potential format\u2011string exploit"
+      ]
+    },
+    {
+      "addr": "0x1330",
+      "name": "init",
+      "purpose": "Program initialization stub (runtime entry)",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x13a0",
+      "name": "fini",
+      "purpose": "Program finalization stub (runtime exit)",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "binary_path": "/home/nouxia/src/thesis/test-challs-final/private/dist-2/shellcode-1/full/chall",
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x7f0"
+  },
+  "stage1_result": {
+    "summary": "The binary implements an interactive loop that reads a user\u2011supplied string and up to seven 64\u2011bit arguments, then invokes the Linux `syscall` instruction with those arguments. It is essentially a raw syscall sandbox allowing arbitrary kernel calls. Supporting helper functions perform one\u2011time initialization: `init_cxa_finalize` ensures `_cxa_finalize` runs once, `maybe_register_classes` optionally registers Java classes, and `get_ITM_deregister_ptr` obtains a pointer to the ITM deregister function for thread\u2011sanitizer support. The `init` routine runs module\u2011level constructors from the `.init_array` via `init_proc` and calls each initializer function. The `fini` routine is a placeholder. The `main` function drives the user interface and repeatedly executes syscalls based on user input.",
+    "changes": [
+      "Renamed locals in main: sysno->syscall_num, v5->arg2, v6->arg3, v7->arg4, v8->arg5, v9->arg6, v10->arg7, v11->input_buf, v12->stack_canary, i->idx",
+      "Renamed sub_6F0 -> get_ITM_deregister_ptr",
+      "Renamed sub_780 -> init_cxa_finalize",
+      "Renamed sub_7C0 -> maybe_register_classes"
+    ],
+    "declared_types": [],
+    "renamed_functions": [
+      "0x6f0 sub_6F0 -> get_ITM_deregister_ptr",
+      "0x780 sub_780 -> init_cxa_finalize",
+      "0x7c0 sub_7C0 -> maybe_register_classes"
+    ],
+    "renamed_globals": [],
+    "status": "success",
+    "errors": [],
+    "warnings": []
+  },
+  "artifacts": {
+    "callgraph_user_defined": "callgraph_user_defined.json",
+    "decompilation_dir": "decompilation",
+    "function_semantics": "function_semantics.json"
+  },
+  "stats": {
+    "total_functions_seen": 24,
+    "included_internal_functions": 7,
+    "reachable_from_main": 1,
+    "unreachable_internal_functions": 6,
+    "excluded_external": 8,
+    "excluded_thunk": 6,
+    "excluded_other": 3
+  },
+  "excluded_functions": [
+    {
+      "addr": "0x640",
+      "name": ".init_proc",
+      "segment": ".init",
+      "classification": "other",
+      "reason": "segment == .init"
+    },
+    {
+      "addr": "0x660",
+      "name": "sub_660",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x670",
+      "name": ".printf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x680",
+      "name": ".syscall",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x690",
+      "name": ".setvbuf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x6a0",
+      "name": ".__isoc99_scanf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x6b0",
+      "name": "__cxa_finalize",
+      "segment": ".plt.got",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x6c0",
+      "name": "start",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x9e4",
+      "name": ".term_proc",
+      "segment": ".fini",
+      "classification": "other",
+      "reason": "segment == .fini"
+    },
+    {
+      "addr": "0x201058",
+      "name": "printf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201060",
+      "name": "__libc_start_main",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201068",
+      "name": "syscall",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201070",
+      "name": "setvbuf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201078",
+      "name": "__isoc99_scanf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201080",
+      "name": "__imp___cxa_finalize",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201090",
+      "name": "__gmon_start__",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x201098",
+      "name": "_Jv_RegisterClasses",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    }
+  ]
+}

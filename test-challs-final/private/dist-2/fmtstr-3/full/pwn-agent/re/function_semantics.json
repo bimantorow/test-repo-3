@@ -1,0 +1,81 @@
+{
+  "functions": [
+    {
+      "addr": "0x7d0",
+      "name": "get_itm_deregister_func",
+      "purpose": "Return a pointer to the ITM deregister function if available, otherwise compute a fallback pointer based on stdout offset.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "May call ITM_deregisterTMCloneTable"
+      ]
+    },
+    {
+      "addr": "0x810",
+      "name": "trivial_return",
+      "purpose": "Simple helper that returns 0.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x860",
+      "name": "init_once",
+      "purpose": "Perform one\u2011time runtime initialization, invoking get_itm_deregister_func and setting a flag byte.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "byte_201068"
+      ],
+      "key_side_effects": [
+        "Calls init functions, sets initialization flag"
+      ]
+    },
+    {
+      "addr": "0x8a0",
+      "name": "register_classes_maybe",
+      "purpose": "Optionally register Java classes if the global condition is true, then call trivial_return.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Calls Jv_RegisterClasses when condition met"
+      ]
+    },
+    {
+      "addr": "0x8d0",
+      "name": "main",
+      "purpose": "Prompt user, read input string, echo it, and if hidden magic value equals 1337, execute a system command to display the flag.",
+      "meaningful_inputs": [
+        "User supplied string (input_buf)"
+      ],
+      "shared_state_touched": [
+        "magic_ptr (heap allocation)"
+      ],
+      "key_side_effects": [
+        "Writes to stdout, calls printf/puts, conditionally calls system to read flag"
+      ]
+    },
+    {
+      "addr": "0x990",
+      "name": "init",
+      "purpose": "Run global constructors: call init_proc then iterate over init array invoking each init function with program arguments.",
+      "meaningful_inputs": [
+        "argc, argv, envp (passed from runtime)"
+      ],
+      "shared_state_touched": [
+        "off_200DD8 array of init function pointers",
+        "off_200DE0 end pointer"
+      ],
+      "key_side_effects": [
+        "Executes initialization routines for the binary"
+      ]
+    },
+    {
+      "addr": "0xa00",
+      "name": "fini",
+      "purpose": "Finalization stub; currently does nothing.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    }
+  ]
+}

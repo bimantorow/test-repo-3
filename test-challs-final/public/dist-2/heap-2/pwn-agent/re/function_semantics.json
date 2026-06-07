@@ -1,0 +1,42 @@
+{
+  "functions": [
+    {
+      "addr": "0x9fa",
+      "name": "read_num",
+      "purpose": "Reads a line from stdin and converts it to an integer.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "reads from stdin",
+        "parses number"
+      ]
+    },
+    {
+      "addr": "0xa4b",
+      "name": "terminate",
+      "purpose": "Prints a farewell message and exits the program.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "writes Bye! to stdout",
+        "calls exit"
+      ]
+    },
+    {
+      "addr": "0xa83",
+      "name": "menu_loop",
+      "purpose": "Interactive menu loop that allocates, frees, writes to a heap buffer and can terminate early; runs for a limited number of iterations (caps).",
+      "meaningful_inputs": [
+        "choice selected by user"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "allocates memory with malloc",
+        "frees memory with free",
+        "reads input into buffer",
+        "writes output via puts/printf",
+        "calls terminate on exit"
+      ]
+    }
+  ]
+}

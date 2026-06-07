@@ -1,0 +1,246 @@
+{
+  "binary_path": "/home/nouxia/src/thesis/test-challs-final/private/dist-2/heap-1/simple/chall",
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x1535"
+  },
+  "stage1_result": {
+    "summary": "Program presents a menu for memo operations including creation, printing, deletion, and a special flag memo stored in heap. Users select actions via numeric input. The flag memo can be allocated once and contains the flag file content. Global state tracks memo pointers and flag index, preventing double allocation. Runtime init/fini helpers manage stdout and constructors.",
+    "changes": [
+      "Renamed sub_120A -> print_menu",
+      "Renamed sub_11B9 -> read_int",
+      "Renamed sub_1252 -> create_memo",
+      "Renamed sub_1328 -> print_memo",
+      "Renamed sub_13AF -> delete_memo",
+      "Renamed sub_1440 -> allocate_flag_memo",
+      "Renamed global unk_40A0 -> g_memo_ptrs",
+      "Renamed global dword_4090 -> g_flag_index",
+      "Renamed sub_10F0 -> get_stdout_ptr",
+      "Renamed sub_1120 -> stub_return_zero",
+      "Renamed sub_1160 -> init_stdout_once",
+      "Renamed init -> runtime_init",
+      "Renamed fini -> runtime_fini"
+    ],
+    "declared_types": [
+      "typedef char * MemoPtrArray[4];"
+    ],
+    "renamed_functions": [
+      "0x120a sub_120A -> print_menu",
+      "0x11b9 sub_11B9 -> read_int",
+      "0x1252 sub_1252 -> create_memo",
+      "0x1328 sub_1328 -> print_memo",
+      "0x13af sub_13AF -> delete_memo",
+      "0x1440 sub_1440 -> allocate_flag_memo",
+      "0x10f0 sub_10F0 -> get_stdout_ptr",
+      "0x1120 sub_1120 -> stub_return_zero",
+      "0x1160 sub_1160 -> init_stdout_once",
+      "0x1610 init -> runtime_init",
+      "0x1680 fini -> runtime_fini"
+    ],
+    "renamed_globals": [
+      "0x40A0 unk_40A0 -> g_memo_ptrs",
+      "0x4090 dword_4090 -> g_flag_index"
+    ],
+    "status": "success",
+    "errors": [],
+    "warnings": []
+  },
+  "artifacts": {
+    "callgraph_user_defined": "callgraph_user_defined.json",
+    "decompilation_dir": "decompilation",
+    "function_semantics": "function_semantics.json"
+  },
+  "stats": {
+    "total_functions_seen": 38,
+    "included_internal_functions": 12,
+    "reachable_from_main": 7,
+    "unreachable_internal_functions": 5,
+    "excluded_external": 12,
+    "excluded_thunk": 11,
+    "excluded_other": 3
+  },
+  "excluded_functions": [
+    {
+      "addr": "0x1000",
+      "name": ".init_proc",
+      "segment": ".init",
+      "classification": "other",
+      "reason": "segment == .init"
+    },
+    {
+      "addr": "0x1020",
+      "name": "sub_1020",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x1030",
+      "name": ".free",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x1040",
+      "name": ".puts",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x1050",
+      "name": ".__stack_chk_fail",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x1060",
+      "name": ".printf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x1070",
+      "name": ".fgets",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x1080",
+      "name": ".malloc",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x1090",
+      "name": ".setvbuf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x10a0",
+      "name": ".fopen",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x10b0",
+      "name": ".atoi",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x10c0",
+      "name": "start",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x11b0",
+      "name": "j_stub_return_zero",
+      "segment": ".text",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x1688",
+      "name": ".term_proc",
+      "segment": ".fini",
+      "classification": "other",
+      "reason": "segment == .fini"
+    },
+    {
+      "addr": "0x40b8",
+      "name": "free",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x40c0",
+      "name": "puts",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x40c8",
+      "name": "__stack_chk_fail",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x40d0",
+      "name": "printf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x40d8",
+      "name": "__libc_start_main",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x40e0",
+      "name": "fgets",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x40e8",
+      "name": "malloc",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x40f0",
+      "name": "setvbuf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x40f8",
+      "name": "fopen",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x4100",
+      "name": "atoi",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x4108",
+      "name": "__cxa_finalize",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x4118",
+      "name": "__gmon_start__",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    }
+  ]
+}

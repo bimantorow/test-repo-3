@@ -1,0 +1,52 @@
+{
+  "functions": [
+    {
+      "addr": "0x10f0",
+      "name": "get_stdout_ptr",
+      "purpose": "Returns pointer to the global stdout FILE* stream.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "stdout (global FILE*)"
+      ],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x1120",
+      "name": "return_zero",
+      "purpose": "Simple stub that returns 0.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x1160",
+      "name": "ensure_finalize_and_get_stdout",
+      "purpose": "Calls _cxa_finalize once if not already done, then returns pointer to stdout.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "byte_4028 flag",
+        "stdout (global FILE*)"
+      ],
+      "key_side_effects": [
+        "may call _cxa_finalize",
+        "sets byte_4028"
+      ]
+    },
+    {
+      "addr": "0x11a9",
+      "name": "shellcode_executor",
+      "purpose": "Reads user\u2011provided shellcode into a buffer and pretends to execute it.",
+      "meaningful_inputs": [
+        "stdin input (shellcode)"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "setvbuf on stdout and stdin",
+        "printf address of dummy_val",
+        "puts prompts",
+        "gets reads shellcode into buffer",
+        "returns 0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "entrypoint": {
+    "name": "entry_point",
+    "addr": "0x7a0"
+  },
+  "nodes": [
+    {
+      "addr": "0x7a0",
+      "name": "entry_point",
+      "prototype": "void __fastcall __noreturn(__int64, __int64, void (*)(void))",
+      "size": "0x2b",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/entry_point__0x7a0.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x7d0",
+      "name": "sub_7D0",
+      "prototype": "__int64 (**())(void)",
+      "size": "0x32",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/sub_7D0__0x7d0.c",
+      "callers": [
+        {
+          "addr": "0x860",
+          "name": "sub_860"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x810",
+      "name": "sub_810",
+      "prototype": "__int64(void)",
+      "size": "0x42",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/sub_810__0x810.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x860",
+      "name": "sub_860",
+      "prototype": "__int64 (**())(void)",
+      "size": "0x32",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/sub_860__0x860.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x7d0",
+          "name": "sub_7D0"
+        }
+      ]
+    },
+    {
+      "addr": "0x8a0",
+      "name": "sub_8A0",
+      "prototype": null,
+      "size": "0x30",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/sub_8A0__0x8a0.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x8d0",
+      "name": "handle_user_input",
+      "prototype": "__int64 __fastcall(int, char **, char **)",
+      "size": "0xbc",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/handle_user_input__0x8d0.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x990",
+      "name": "init_constructors",
+      "prototype": "void __fastcall(unsigned int, __int64, __int64)",
+      "size": "0x65",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/init_constructors__0x990.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0xa00",
+      "name": "fini",
+      "prototype": "void(void)",
+      "size": "0x2",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/fini__0xa00.c",
+      "callers": [],
+      "callees": []
+    }
+  ]
+}

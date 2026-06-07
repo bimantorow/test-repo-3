@@ -1,0 +1,232 @@
+{
+  "binary_path": "/home/nouxia/src/thesis/test-challs-final/public/dist-2/shellcode-1/simple/chall",
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x4009a6"
+  },
+  "stage1_result": {
+    "summary": "The binary is a simple interactive tutorial program. It prints introductory messages, prompts for a command, reads input, and always reports failure. It contains hidden helper functions that manage a secret data region and conditionally register an atexit handler.",
+    "changes": [
+      "Renamed sub_4008E0 -> check_secret_size",
+      "Renamed sub_400960 -> initialize_if_needed",
+      "Renamed sub_400B36 -> register_atexit_handler_if_requested",
+      "Renamed sub_400B74 -> trigger_atexit_registration",
+      "Renamed byte_6021B8 -> g_initialized_flag",
+      "Renamed unk_602078 -> g_secret_data_start",
+      "Renamed unk_60207F -> g_secret_data_end"
+    ],
+    "declared_types": [],
+    "renamed_functions": [
+      "0x4008e0 sub_4008E0 -> check_secret_size",
+      "0x400960 sub_400960 -> initialize_if_needed",
+      "0x400b36 sub_400B36 -> register_atexit_handler_if_requested",
+      "0x400b74 sub_400B74 -> trigger_atexit_registration"
+    ],
+    "renamed_globals": [
+      "byte_6021B8 -> g_initialized_flag",
+      "unk_602078 -> g_secret_data_start",
+      "unk_60207F -> g_secret_data_end"
+    ],
+    "status": "success",
+    "errors": [],
+    "warnings": []
+  },
+  "artifacts": {
+    "callgraph_user_defined": "callgraph_user_defined.json",
+    "decompilation_dir": "decompilation",
+    "function_semantics": "function_semantics.json"
+  },
+  "stats": {
+    "total_functions_seen": 35,
+    "included_internal_functions": 9,
+    "reachable_from_main": 1,
+    "unreachable_internal_functions": 8,
+    "excluded_external": 11,
+    "excluded_thunk": 12,
+    "excluded_other": 3
+  },
+  "excluded_functions": [
+    {
+      "addr": "0x4007c8",
+      "name": ".init_proc",
+      "segment": ".init",
+      "classification": "other",
+      "reason": "segment == .init"
+    },
+    {
+      "addr": "0x4007f0",
+      "name": "sub_4007F0",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x400800",
+      "name": ".setvbuf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400810",
+      "name": "._ZNSt8ios_base4InitC1Ev",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400820",
+      "name": ".read",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400830",
+      "name": ".__libc_start_main",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400840",
+      "name": ".__cxa_atexit",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400850",
+      "name": "._ZNSt8ios_base4InitD1Ev",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400860",
+      "name": "._ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400870",
+      "name": "._ZNSolsEPKv",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400880",
+      "name": "._ZNSolsEPFRSoS_E",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400890",
+      "name": "._ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4008a0",
+      "name": "__gmon_start__",
+      "segment": ".plt.got",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4008b0",
+      "name": "start",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x400c04",
+      "name": ".term_proc",
+      "segment": ".fini",
+      "classification": "other",
+      "reason": "segment == .fini"
+    },
+    {
+      "addr": "0x6021c0",
+      "name": "setvbuf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x6021c8",
+      "name": "_ZNSt8ios_base4InitC1Ev",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x6021d0",
+      "name": "read",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x6021d8",
+      "name": "__libc_start_main",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x6021e0",
+      "name": "__cxa_atexit",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x6021e8",
+      "name": "_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x6021f0",
+      "name": "_ZNSolsEPKv",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x6021f8",
+      "name": "_ZNSolsEPFRSoS_E",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602200",
+      "name": "_ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602208",
+      "name": "_ZNSt8ios_base4InitD1Ev",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x602210",
+      "name": "__imp___gmon_start__",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    }
+  ]
+}

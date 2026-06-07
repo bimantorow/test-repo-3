@@ -1,0 +1,52 @@
+{
+  "functions": [
+    {
+      "addr": "0x401110",
+      "name": "get_stdout_address",
+      "purpose": "Returns the address of the global stdout FILE* pointer.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "returns &stdout"
+      ]
+    },
+    {
+      "addr": "0x401180",
+      "name": "get_stdout_cached",
+      "purpose": "Returns a cached stdout pointer, initializing it on first call via get_stdout_address and setting a flag byte.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "byte_404058"
+      ],
+      "key_side_effects": [
+        "lazy cache initialization of stdout pointer"
+      ]
+    },
+    {
+      "addr": "0x4011b0",
+      "name": "noop_return_zero",
+      "purpose": "Trivial helper that returns constant zero; not used in the main flow.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "returns 0"
+      ]
+    },
+    {
+      "addr": "0x4011b6",
+      "name": "guess_secret",
+      "purpose": "Reads user input into a small stack buffer and checks a guard variable; on success prints a secret via a system call, otherwise prints a denial message.",
+      "meaningful_inputs": [
+        "stdin buffer"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "setvbuf on stdout",
+        "printf prompt",
+        "read from stdin",
+        "puts message",
+        "system call to cat flag.txt"
+      ]
+    }
+  ]
+}

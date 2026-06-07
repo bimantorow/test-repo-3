@@ -1,0 +1,74 @@
+{
+  "functions": [
+    {
+      "addr": "0x1170",
+      "name": "get_stdout_ptr",
+      "purpose": "Return address of the global stdout FILE*",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "stdout"
+      ],
+      "key_side_effects": [
+        "None (pure address return)"
+      ]
+    },
+    {
+      "addr": "0x11a0",
+      "name": "sub_11A0",
+      "purpose": "Return constant 0",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Returns 0"
+      ]
+    },
+    {
+      "addr": "0x11e0",
+      "name": "init_stdout_if_needed",
+      "purpose": "Initialize stdout pointer once and cache the result",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "g_stdout_initialized",
+        "stdout"
+      ],
+      "key_side_effects": [
+        "Calls _cxa_finalize if present",
+        "Sets g_stdout_initialized flag",
+        "Returns pointer to stdout"
+      ]
+    },
+    {
+      "addr": "0x1229",
+      "name": "main",
+      "purpose": "Main program flow: set stdout buffering, read flag file, prompt for user name, read input, greet using unsafe printf",
+      "meaningful_inputs": [
+        "user-provided name via read()"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "opens flag.txt",
+        "reads flag into buffer",
+        "calls printf with user\u2011controlled format string"
+      ]
+    },
+    {
+      "addr": "0x1330",
+      "name": "init",
+      "purpose": "Run init_proc and invoke constructors from .init_array",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Calls init_proc",
+        "Executes each init_array function pointer"
+      ]
+    },
+    {
+      "addr": "0x13a0",
+      "name": "fini",
+      "purpose": "Run finalization code (none present)",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "functions": [
+    {
+      "addr": "0x4005b6",
+      "name": "spawn_shell",
+      "purpose": "Executes\u00a0/bin/bash\u00a0by invoking system() to provide an interactive shell.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "call\u00a0system\u00a0with \"/bin/bash\""
+      ]
+    },
+    {
+      "addr": "0x4005c7",
+      "name": "prompt_and_read",
+      "purpose": "Prints a greeting and reads up to 31 characters from stdin into a local buffer using gets() (unsafe).",
+      "meaningful_inputs": [
+        "User input from stdin"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls puts to display a message",
+        "calls gets\u00a0to read user input"
+      ]
+    }
+  ]
+}

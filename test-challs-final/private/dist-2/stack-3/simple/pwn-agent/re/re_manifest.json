@@ -1,0 +1,192 @@
+{
+  "binary_path": "/home/nouxia/src/thesis/test-challs-final/private/dist-2/stack-3/simple/chall",
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x4007c1"
+  },
+  "stage1_result": {
+    "summary": "The binary is a small interactive program that configures stdout line\u2011buffering, prompts the user for a repeat count, reads that many double values, accumulates them, prints the hexadecimal floating\u2011point result, then reads a short string before exiting. It also contains a hidden helper that opens \"flag.txt\", prints its first line and returns a checksum based on the stack canary. Minor anti\u2011initialisation logic checks the address of stdout before setting a one\u2011time flag.",
+    "changes": [
+      "Renamed sub_40079C -> set_stdout_linebuffered",
+      "Renamed sub_400670 -> check_stdout_address",
+      "Renamed sub_4006F0 -> lazy_init_check",
+      "Renamed sub_400736 -> read_flag_file",
+      "Renamed sub_4006B0 -> stub_return_zero",
+      "Renamed sub_400710 -> wrapper_stub",
+      "Renamed dword_601078 -> g_loop_count",
+      "Renamed qword_601070 -> g_sum"
+    ],
+    "declared_types": [],
+    "renamed_functions": [
+      "0x40079c sub_40079C -> set_stdout_linebuffered",
+      "0x400670 sub_400670 -> check_stdout_address",
+      "0x4006f0 sub_4006F0 -> lazy_init_check",
+      "0x400736 sub_400736 -> read_flag_file",
+      "0x4006b0 sub_4006B0 -> stub_return_zero",
+      "0x400710 sub_400710 -> wrapper_stub"
+    ],
+    "renamed_globals": [
+      "dword_601078 -> g_loop_count",
+      "qword_601070 -> g_sum"
+    ],
+    "status": "success",
+    "errors": [],
+    "warnings": []
+  },
+  "artifacts": {
+    "callgraph_user_defined": "callgraph_user_defined.json",
+    "decompilation_dir": "decompilation",
+    "function_semantics": "function_semantics.json"
+  },
+  "stats": {
+    "total_functions_seen": 29,
+    "included_internal_functions": 9,
+    "reachable_from_main": 2,
+    "unreachable_internal_functions": 7,
+    "excluded_external": 9,
+    "excluded_thunk": 8,
+    "excluded_other": 3
+  },
+  "excluded_functions": [
+    {
+      "addr": "0x4005a8",
+      "name": ".init_proc",
+      "segment": ".init",
+      "classification": "other",
+      "reason": "segment == .init"
+    },
+    {
+      "addr": "0x4005c0",
+      "name": "sub_4005C0",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x4005d0",
+      "name": ".puts",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4005e0",
+      "name": ".__stack_chk_fail",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x4005f0",
+      "name": ".printf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400600",
+      "name": ".fgets",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400610",
+      "name": ".setvbuf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400620",
+      "name": ".fopen",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400630",
+      "name": ".__isoc99_scanf",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x400640",
+      "name": "start",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x400954",
+      "name": ".term_proc",
+      "segment": ".fini",
+      "classification": "other",
+      "reason": "segment == .fini"
+    },
+    {
+      "addr": "0x601080",
+      "name": "puts",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x601088",
+      "name": "__stack_chk_fail",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x601090",
+      "name": "printf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x601098",
+      "name": "__libc_start_main",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x6010a0",
+      "name": "fgets",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x6010a8",
+      "name": "setvbuf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x6010b0",
+      "name": "fopen",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x6010b8",
+      "name": "__isoc99_scanf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x6010c0",
+      "name": "__gmon_start__",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    }
+  ]
+}

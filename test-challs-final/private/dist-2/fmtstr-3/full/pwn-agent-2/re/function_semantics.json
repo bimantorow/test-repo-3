@@ -1,0 +1,96 @@
+{
+  "functions": [
+    {
+      "addr": "0x7a0",
+      "name": "entry_point",
+      "purpose": "Entry routine that calls __libc_start_main with handle_user_input as the main function and init_constructors as init",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "invokes __libc_start_main (does not return)"
+      ]
+    },
+    {
+      "addr": "0x7d0",
+      "name": "sub_7D0",
+      "purpose": "Computes a pointer to an ITM deregistration function table or returns a default pointer; used by finalization code",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "provides function pointer for ITM deregistration"
+      ]
+    },
+    {
+      "addr": "0x810",
+      "name": "sub_810",
+      "purpose": "Simple stub returning 0; used as a fallback return value in cleanup path",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "returns zero"
+      ]
+    },
+    {
+      "addr": "0x860",
+      "name": "sub_860",
+      "purpose": "Ensures __cxa_finalize runs once, then obtains ITM deregister function via sub_7D0; part of termination sequence",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "byte_201068 flag"
+      ],
+      "key_side_effects": [
+        "calls _cxa_finalize if present",
+        "sets byte_201068",
+        "returns ITM deregister function pointer"
+      ]
+    },
+    {
+      "addr": "0x8a0",
+      "name": "sub_8A0",
+      "purpose": "Registers Jv classes if needed then calls sub_810 (returns 0); part of termination handling",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls Jv_RegisterClasses when applicable",
+        "returns result of sub_810"
+      ]
+    },
+    {
+      "addr": "0x8d0",
+      "name": "handle_user_input",
+      "purpose": "Prompts\u00a0the\u00a0user\u00a0and\u00a0echoes\u00a0the\u00a0input\u00a0via\u00a0printf\u00a0(format\u2011string vulnerability); conditionally runs system() to display the flag",
+      "meaningful_inputs": [
+        "user input string from scanf"
+      ],
+      "shared_state_touched": [
+        "heap\u2011allocated check_ptr"
+      ],
+      "key_side_effects": [
+        "calls puts, printf, putchar, system (conditional)",
+        "prints flag on correct check value"
+      ]
+    },
+    {
+      "addr": "0x990",
+      "name": "init_constructors",
+      "purpose": "Runs global constructors listed in the off_200DD8 array before main execution",
+      "meaningful_inputs": [
+        "argc, argv, env passed from entry_point"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls init_proc and each constructor in the array"
+      ]
+    },
+    {
+      "addr": "0xa00",
+      "name": "fini",
+      "purpose": "Empty destructor hook invoked by __libc_start_main on program exit",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "no operation"
+      ]
+    }
+  ]
+}

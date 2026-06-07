@@ -1,0 +1,88 @@
+{
+  "entrypoint": {
+    "name": "main_prompt",
+    "addr": "0x880"
+  },
+  "nodes": [
+    {
+      "addr": "0x880",
+      "name": "main_prompt",
+      "prototype": "__int64 __fastcall(int, char **, char **)",
+      "size": "0xb4",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/main_prompt__0x880.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x780",
+      "name": "init_itm_deregister",
+      "prototype": "__int64 (**())(void)",
+      "size": "0x32",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/init_itm_deregister__0x780.c",
+      "callers": [
+        {
+          "addr": "0x810",
+          "name": "sub_810"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x7c0",
+      "name": "sub_7C0",
+      "prototype": "__int64(void)",
+      "size": "0x42",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/sub_7C0__0x7c0.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x810",
+      "name": "sub_810",
+      "prototype": "__int64 (**())(void)",
+      "size": "0x32",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/sub_810__0x810.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x780",
+          "name": "init_itm_deregister"
+        }
+      ]
+    },
+    {
+      "addr": "0x850",
+      "name": "sub_850",
+      "prototype": null,
+      "size": "0x30",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/sub_850__0x850.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x940",
+      "name": "init",
+      "prototype": "void __fastcall(unsigned int, __int64, __int64)",
+      "size": "0x65",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/init__0x940.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x9b0",
+      "name": "fini",
+      "prototype": "void(void)",
+      "size": "0x2",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/fini__0x9b0.c",
+      "callers": [],
+      "callees": []
+    }
+  ]
+}

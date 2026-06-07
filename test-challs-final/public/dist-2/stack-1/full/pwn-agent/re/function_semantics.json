@@ -1,0 +1,25 @@
+{
+  "functions": [
+    {
+      "addr": "0x4005b6",
+      "name": "spawn_shell",
+      "purpose": "Executes system(\"/bin/bash\") to spawn an interactive shell.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls system with /bin/bash"
+      ]
+    },
+    {
+      "addr": "0x4005c7",
+      "name": "main",
+      "purpose": "Prints a prompt, reads up to 32 bytes from stdin using gets, and returns.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls puts to display prompt",
+        "calls gets to read user input"
+      ]
+    }
+  ]
+}

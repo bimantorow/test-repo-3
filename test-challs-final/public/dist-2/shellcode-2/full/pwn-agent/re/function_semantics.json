@@ -1,0 +1,72 @@
+{
+  "functions": [
+    {
+      "addr": "0x82a",
+      "name": "print_node",
+      "purpose": "Prints a node's next pointer and its buffer content.",
+      "meaningful_inputs": [
+        "Pointer to a Node struct"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "printf output"
+      ]
+    },
+    {
+      "addr": "0x85c",
+      "name": "read_line",
+      "purpose": "Reads a line from stdin and copies up to a given length into a caller-provided buffer.",
+      "meaningful_inputs": [
+        "Destination buffer",
+        "Maximum length"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "getline call",
+        "strncpy copy"
+      ]
+    },
+    {
+      "addr": "0x8a8",
+      "name": "thank_user",
+      "purpose": "Asks for the user's initials, reads them, and prints a thank-you message.",
+      "meaningful_inputs": [
+        "User initials"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "puts output",
+        "fgets input",
+        "printf output"
+      ]
+    },
+    {
+      "addr": "0x8ef",
+      "name": "create_and_print_node",
+      "purpose": "Prompts for two 15-byte strings, stores them as node buffers, prints the first node, then thanks the user.",
+      "meaningful_inputs": [
+        "User-provided text for node 1",
+        "User-provided text for node 2"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls read_line twice",
+        "calls print_node",
+        "calls thank_user",
+        "puts output"
+      ]
+    },
+    {
+      "addr": "0x966",
+      "name": "main",
+      "purpose": "Initializes unbuffered I/O, prints a banner, and invokes the node-creation routine.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "setvbuf calls",
+        "puts output",
+        "calls create_and_print_node"
+      ]
+    }
+  ]
+}

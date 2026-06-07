@@ -1,0 +1,30 @@
+{
+  "functions": [
+    {
+      "addr": "0x401100",
+      "name": "_dl_relocate_static_pie",
+      "purpose": "Applies relocations for static PIE binaries at runtime",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "modifies global address references"
+      ]
+    },
+    {
+      "addr": "0x4011b6",
+      "name": "main",
+      "purpose": "Reads input, prints prompts, and uses the input as a format string for printf before calling lose()",
+      "meaningful_inputs": [
+        "user answer string from stdin"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "sets line buffering for std streams",
+        "outputs messages via puts/printf",
+        "reads user input via fgets",
+        "format-string vulnerable printf",
+        "calls lose() causing termination"
+      ]
+    }
+  ]
+}

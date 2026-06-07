@@ -1,0 +1,34 @@
+{
+  "functions": [
+    {
+      "addr": "0x400626",
+      "name": "invoke_system",
+      "purpose": "Thin wrapper that forwards its argument to the libc system() call.",
+      "meaningful_inputs": [
+        "const char *command"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Executes the supplied command in a subshell"
+      ]
+    },
+    {
+      "addr": "0x400641",
+      "name": "main",
+      "purpose": "Interact with the user, read input, and conditionally execute a shell command based on a hard\u2011coded magic constant.",
+      "meaningful_inputs": [
+        "stdin data (24\u2011byte buffer)"
+      ],
+      "shared_state_touched": [
+        "stack canary (stack_canary)",
+        "magic constant (magic_const)",
+        "input buffer (input_buf)"
+      ],
+      "key_side_effects": [
+        "Prints greeting via puts",
+        "Reads from stdin via read",
+        "Executes /bin/bash or /bin/date via invoke_system(System)"
+      ]
+    }
+  ]
+}

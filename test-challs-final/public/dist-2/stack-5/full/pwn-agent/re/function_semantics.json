@@ -1,0 +1,36 @@
+{
+  "functions": [
+    {
+      "addr": "0x400500",
+      "name": "_dl_relocate_static_pie",
+      "purpose": "Performs static relocations for PIE executable at startup.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "applies relocations"
+      ]
+    },
+    {
+      "addr": "0x4005b7",
+      "name": "init_stdout_buffer",
+      "purpose": "Initializes stdout buffering via setvbuf on _bss_start.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "sets stdout buffering mode"
+      ]
+    },
+    {
+      "addr": "0x4005dc",
+      "name": "main",
+      "purpose": "Prints greeting and reads input into a local buffer.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls init_stdout_buffer",
+        "calls puts to display \"Hello\"",
+        "calls gets to read stdin into input_buf"
+      ]
+    }
+  ]
+}

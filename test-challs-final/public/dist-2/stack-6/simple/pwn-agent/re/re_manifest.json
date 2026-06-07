@@ -1,0 +1,40 @@
+{
+  "binary_path": "/home/nouxia/src/thesis/test-challs-final/public/dist-2/stack-6/simple/chall",
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x4001ad"
+  },
+  "stage1_result": {
+    "summary": "A minimal Linux x86-64 binary that reads up to 512 bytes from standard input into a temporary stack buffer, then exits with the provided status code. Includes an unused rt_sigreturn stub.",
+    "changes": [
+      "Renamed sub_40018C -> read_input",
+      "Renamed sub_40017C -> rt_sigreturn_stub",
+      "Renamed start -> main"
+    ],
+    "declared_types": [],
+    "renamed_functions": [
+      "0x40018c sub_40018C -> read_input",
+      "0x40017c sub_40017C -> rt_sigreturn_stub",
+      "0x4001ad start -> main"
+    ],
+    "renamed_globals": [],
+    "status": "success",
+    "errors": [],
+    "warnings": []
+  },
+  "artifacts": {
+    "callgraph_user_defined": "callgraph_user_defined.json",
+    "decompilation_dir": "decompilation",
+    "function_semantics": "function_semantics.json"
+  },
+  "stats": {
+    "total_functions_seen": 3,
+    "included_internal_functions": 3,
+    "reachable_from_main": 2,
+    "unreachable_internal_functions": 1,
+    "excluded_external": 0,
+    "excluded_thunk": 0,
+    "excluded_other": 0
+  },
+  "excluded_functions": []
+}

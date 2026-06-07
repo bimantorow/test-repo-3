@@ -1,0 +1,76 @@
+{
+  "functions": [
+    {
+      "addr": "0x1170",
+      "name": "get_stdout_ptr",
+      "purpose": "Return the address of the global stdout FILE* object.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "stdout (global FILE*)"
+      ],
+      "key_side_effects": [
+        "Provides a pointer to stdout for other code"
+      ]
+    },
+    {
+      "addr": "0x11a0",
+      "name": "return_zero",
+      "purpose": "Simple helper that returns the constant 0.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Returns a zero value"
+      ]
+    },
+    {
+      "addr": "0x11e0",
+      "name": "ensure_stdout",
+      "purpose": "Guarantee that stdout has been initialized; on first call it runs a finalizer and caches the stdout pointer.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "byte_4018 (initialization flag)",
+        "stdout (global FILE*)"
+      ],
+      "key_side_effects": [
+        "May invoke _cxa_finalize",
+        "Caches stdout pointer in a static flag"
+      ]
+    },
+    {
+      "addr": "0x1229",
+      "name": "main",
+      "purpose": "Open the flag file, read its contents, read a name from stdin, then print a greeting using printf with the user\u2011provided buffer as a format string.",
+      "meaningful_inputs": [
+        "user_input (buffer read from stdin)"
+      ],
+      "shared_state_touched": [
+        "flag_file (FILE*)"
+      ],
+      "key_side_effects": [
+        "File I/O (open/read flag)",
+        "Standard output via printf (format\u2011string)",
+        "Program termination via exit"
+      ]
+    },
+    {
+      "addr": "0x1330",
+      "name": "init",
+      "purpose": "Execute a list of constructor\u2011style functions stored in the .init_array section.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "off_3D80/off_3D88 (function pointer array)"
+      ],
+      "key_side_effects": [
+        "Calls each initialization routine in turn"
+      ]
+    },
+    {
+      "addr": "0x13a0",
+      "name": "fini_handler",
+      "purpose": "Placeholder finalization routine; currently does nothing.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    }
+  ]
+}

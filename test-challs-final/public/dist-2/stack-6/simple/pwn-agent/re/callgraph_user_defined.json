@@ -1,0 +1,48 @@
+{
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x4001ad"
+  },
+  "nodes": [
+    {
+      "addr": "0x4001ad",
+      "name": "main",
+      "prototype": "int __fastcall(int argc, const char **argv, const char **envp)",
+      "size": "0x1d",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/main__0x4001ad.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x40018c",
+          "name": "read_input"
+        }
+      ]
+    },
+    {
+      "addr": "0x40018c",
+      "name": "read_input",
+      "prototype": "__int64()",
+      "size": "0x21",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/read_input__0x40018c.c",
+      "callers": [
+        {
+          "addr": "0x4001ad",
+          "name": "main"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x40017c",
+      "name": "rt_sigreturn_stub",
+      "prototype": null,
+      "size": "0xe",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/rt_sigreturn_stub__0x40017c.c",
+      "callers": [],
+      "callees": []
+    }
+  ]
+}

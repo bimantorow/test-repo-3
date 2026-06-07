@@ -1,0 +1,114 @@
+{
+  "functions": [
+    {
+      "addr": "0x400670",
+      "name": "sub_400670",
+      "purpose": "Compute a magic constant derived from the runtime address of stdout; returns zero if the constant falls outside a small range.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "reads FS segment (stack canary) for integrity check",
+        "returns computed constant"
+      ]
+    },
+    {
+      "addr": "0x4006b0",
+      "name": "sub_4006B0",
+      "purpose": "No\u2011op placeholder that simply returns 0.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x4006f0",
+      "name": "sub_4006F0",
+      "purpose": "One\u2011time guard that invokes sub_400670 to compute the magic constant on first use and sets a flag byte to prevent repeated computation.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "byte_601068 (initialization flag)"
+      ],
+      "key_side_effects": [
+        "calls sub_400670 once",
+        "writes byte_601068 = 1",
+        "reads FS segment for canary"
+      ]
+    },
+    {
+      "addr": "0x400710",
+      "name": "sub_400710",
+      "purpose": "Thin wrapper that forwards the call to sub_4006B0.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "returns whatever sub_4006B0 returns (always 0)"
+      ]
+    },
+    {
+      "addr": "0x400736",
+      "name": "sub_400736",
+      "purpose": "Open the hidden file \"flag.txt\", read its contents, print them, and return a checksum derived from the stack canary.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls fopen, fgets, puts",
+        "performs file I/O (reads flag.txt)",
+        "returns XOR of two canary reads"
+      ]
+    },
+    {
+      "addr": "0x40079c",
+      "name": "set_stdout_line_buffered",
+      "purpose": "Configure stdout to line\u2011buffered mode using setvbuf.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "stdout"
+      ],
+      "key_side_effects": [
+        "calls setvbuf"
+      ]
+    },
+    {
+      "addr": "0x4007c1",
+      "name": "interactive_average",
+      "purpose": "Interactive loop that reads a count, then that many doubles, adds each to a global accumulator, prints the accumulator, reads a short string and exits.",
+      "meaningful_inputs": [
+        "iteration count (int)",
+        "sequence of double values",
+        "input string"
+      ],
+      "shared_state_touched": [
+        "g_iteration_count",
+        "g_cumulative_sum"
+      ],
+      "key_side_effects": [
+        "updates global sum",
+        "writes to stdout via puts/printf",
+        "reads user input via scanf"
+      ]
+    },
+    {
+      "addr": "0x4008e0",
+      "name": "init",
+      "purpose": "Execute any global constructors listed in the .init_array between off_600E08 and off_600E10.",
+      "meaningful_inputs": [
+        "argc",
+        "argv",
+        "envp"
+      ],
+      "shared_state_touched": [
+        "off_600E08/off_600E10 (constructor array)"
+      ],
+      "key_side_effects": [
+        "calls each constructor function in turn"
+      ]
+    },
+    {
+      "addr": "0x400950",
+      "name": "fini",
+      "purpose": "Finalization stub; currently does nothing.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    }
+  ]
+}

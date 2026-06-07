@@ -1,0 +1,192 @@
+{
+  "binary_path": "/home/nouxia/src/thesis/test-challs-final/private/dist-2/shellcode-2/simple/chall",
+  "entrypoint": {
+    "name": "shellcode_executor",
+    "addr": "0x11a9"
+  },
+  "stage1_result": {
+    "summary": "The binary reads user\u2011provided shellcode into a local buffer, prints status messages, and exits without actually executing the code. It sets line\u2011buffered I/O on stdin/stdout, prints the address of a dummy variable, then uses `gets` to read up to 128 bytes.",
+    "changes": [
+      "Renamed main -> shellcode_executor",
+      "Renamed local var v4 -> dummy_val",
+      "Renamed local var v5 -> shellcode_buf",
+      "Renamed sub_10F0 -> get_stdout_ptr",
+      "Renamed sub_1120 -> return_zero",
+      "Renamed sub_1160 -> ensure_finalize_and_get_stdout"
+    ],
+    "declared_types": [],
+    "renamed_functions": [
+      "0x11a9 main -> shellcode_executor",
+      "0x10f0 sub_10F0 -> get_stdout_ptr",
+      "0x1120 sub_1120 -> return_zero",
+      "0x1160 sub_1160 -> ensure_finalize_and_get_stdout"
+    ],
+    "renamed_globals": [],
+    "status": "success",
+    "errors": [],
+    "warnings": []
+  },
+  "artifacts": {
+    "callgraph_user_defined": "callgraph_user_defined.json",
+    "decompilation_dir": "decompilation",
+    "function_semantics": "function_semantics.json"
+  },
+  "stats": {
+    "total_functions_seen": 25,
+    "included_internal_functions": 4,
+    "reachable_from_main": 1,
+    "unreachable_internal_functions": 3,
+    "excluded_external": 7,
+    "excluded_thunk": 11,
+    "excluded_other": 3
+  },
+  "excluded_functions": [
+    {
+      "addr": "0x1000",
+      "name": ".init_proc",
+      "segment": ".init",
+      "classification": "other",
+      "reason": "segment == .init"
+    },
+    {
+      "addr": "0x1020",
+      "name": "sub_1020",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x1030",
+      "name": "sub_1030",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x1040",
+      "name": "sub_1040",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x1050",
+      "name": "sub_1050",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x1060",
+      "name": "sub_1060",
+      "segment": ".plt",
+      "classification": "thunk",
+      "reason": "segment == .plt"
+    },
+    {
+      "addr": "0x1070",
+      "name": "__cxa_finalize",
+      "segment": ".plt.got",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x1080",
+      "name": ".puts",
+      "segment": ".plt.sec",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x1090",
+      "name": ".printf",
+      "segment": ".plt.sec",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x10a0",
+      "name": ".gets",
+      "segment": ".plt.sec",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x10b0",
+      "name": ".setvbuf",
+      "segment": ".plt.sec",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x10c0",
+      "name": "start",
+      "segment": ".text",
+      "classification": "other",
+      "reason": "known runtime/startup scaffolding"
+    },
+    {
+      "addr": "0x11a0",
+      "name": "j_return_zero",
+      "segment": ".text",
+      "classification": "thunk",
+      "reason": "FUNC_THUNK"
+    },
+    {
+      "addr": "0x1264",
+      "name": ".term_proc",
+      "segment": ".fini",
+      "classification": "other",
+      "reason": "segment == .fini"
+    },
+    {
+      "addr": "0x4030",
+      "name": "__libc_start_main",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x4038",
+      "name": "puts",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x4040",
+      "name": "printf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x4048",
+      "name": "gets",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x4050",
+      "name": "setvbuf",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x4058",
+      "name": "__imp___cxa_finalize",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    },
+    {
+      "addr": "0x4068",
+      "name": "__gmon_start__",
+      "segment": "extern",
+      "classification": "external",
+      "reason": "segment == extern"
+    }
+  ]
+}

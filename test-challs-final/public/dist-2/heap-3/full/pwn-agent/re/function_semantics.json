@@ -1,0 +1,118 @@
+{
+  "functions": [
+    {
+      "addr": "0x400950",
+      "name": "sub_400950",
+      "purpose": "Returns the size of a small static data region (difference between two internal symbols) or zero if the size exceeds 0xE",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x400980",
+      "name": "sub_400980",
+      "purpose": "Placeholder stub that always returns 0",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x4009c0",
+      "name": "sub_4009C0",
+      "purpose": "Initialises a one\u2011time flag and forwards the result of sub_400950 on first call",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "byte_6020C8"
+      ],
+      "key_side_effects": [
+        "sets byte_6020C8 = 1 on first invocation"
+      ]
+    },
+    {
+      "addr": "0x4009e0",
+      "name": "sub_4009E0",
+      "purpose": "Thin wrapper that forwards to sub_400980",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x400a0d",
+      "name": "main",
+      "purpose": "Initializes runtime, creates the player, and runs the interactive high\u2011score loop",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "g_player",
+        "g_highscore",
+        "g_highscore_display"
+      ],
+      "key_side_effects": [
+        "sets stdout buffering",
+        "initializes highscore display string",
+        "opens /dev/urandom",
+        "creates Player object via create_player",
+        "prints welcome and current score",
+        "repeatedly calls process_round",
+        "closes the random source file descriptor on exit"
+      ]
+    },
+    {
+      "addr": "0x400b3a",
+      "name": "process_round",
+      "purpose": "Executes one round of the guessing game: encrypts the player name, displays masked output, processes character guesses, updates score, and handles high\u2011score updates and optional name change",
+      "meaningful_inputs": [
+        "Player *player",
+        "int fd (random source)"
+      ],
+      "shared_state_touched": [
+        "g_highscore",
+        "g_highscore_display"
+      ],
+      "key_side_effects": [
+        "reads encrypted name data from fd",
+        "writes masked characters or '_' to stdout",
+        "reads guess characters from stdin",
+        "updates player->guessed array",
+        "updates player->score based on correct guesses",
+        "updates global high score and highscore display when a new record is set",
+        "allocates and frees temporary buffers (enc_buf, new_name_buf)"
+      ]
+    },
+    {
+      "addr": "0x400f2d",
+      "name": "create_player",
+      "purpose": "Prompts for a name, reads it, allocates a Player struct and stores the name and length",
+      "meaningful_inputs": [
+        "stdin name string"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "writes prompt to stdout",
+        "allocates memory for the name buffer and the Player struct",
+        "initializes Player fields (name, name_len, score, guessed array)"
+      ]
+    },
+    {
+      "addr": "0x401080",
+      "name": "init",
+      "purpose": "Runtime initialization stub that calls a series of constructor functions registered in the .init_array",
+      "meaningful_inputs": [
+        "argc",
+        "argv",
+        "envp"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "invokes each function pointer in off_601E10..off_601E18"
+      ]
+    },
+    {
+      "addr": "0x4010f0",
+      "name": "fini",
+      "purpose": "Runtime termination stub (empty in this binary)",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    }
+  ]
+}

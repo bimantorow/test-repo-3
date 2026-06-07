@@ -1,0 +1,190 @@
+{
+  "functions": [
+    {
+      "addr": "0x400700",
+      "name": "nullsub_1",
+      "purpose": "Placeholder no\u2011op function that does nothing.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x400710",
+      "name": "sub_400710",
+      "purpose": "Returns the address of a static data object (unk_602070).",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x400740",
+      "name": "sub_400740",
+      "purpose": "Returns constant zero.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x400780",
+      "name": "sub_400780",
+      "purpose": "Lazy\u2011initialization guard: on first call invokes sub_400710 and records that it has run.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "byte_602088"
+      ],
+      "key_side_effects": [
+        "calls sub_400710",
+        "sets byte_602088"
+      ]
+    },
+    {
+      "addr": "0x4007b0",
+      "name": "sub_4007B0",
+      "purpose": "Wrapper that forwards to sub_400740, effectively returning zero.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x4007b7",
+      "name": "sub_4007B7",
+      "purpose": "Spawns a shell by calling system(\"/bin/sh\").",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "system call to /bin/sh"
+      ]
+    },
+    {
+      "addr": "0x4007ca",
+      "name": "add_book",
+      "purpose": "Allocate a new Book slot, prompt user for index, title, and page, then store allocated Book in the global array.",
+      "meaningful_inputs": [
+        "slot index",
+        "title string",
+        "page number"
+      ],
+      "shared_state_touched": [
+        "g_books"
+      ],
+      "key_side_effects": [
+        "malloc",
+        "printf prompts",
+        "stores pointer in g_books"
+      ]
+    },
+    {
+      "addr": "0x4008cb",
+      "name": "read_book",
+      "purpose": "Display the title and page of the Book at a given index.",
+      "meaningful_inputs": [
+        "slot index"
+      ],
+      "shared_state_touched": [
+        "g_books"
+      ],
+      "key_side_effects": [
+        "printf output"
+      ]
+    },
+    {
+      "addr": "0x40097e",
+      "name": "remove_book",
+      "purpose": "Free the Book at the given index and clear its pointer.",
+      "meaningful_inputs": [
+        "slot index"
+      ],
+      "shared_state_touched": [
+        "g_books"
+      ],
+      "key_side_effects": [
+        "free",
+        "clears pointer"
+      ]
+    },
+    {
+      "addr": "0x4009f5",
+      "name": "edit_book",
+      "purpose": "Modify title and page of an existing Book at a given index.",
+      "meaningful_inputs": [
+        "slot index",
+        "new title",
+        "new page"
+      ],
+      "shared_state_touched": [
+        "g_books"
+      ],
+      "key_side_effects": [
+        "printf prompts",
+        "writes fields"
+      ]
+    },
+    {
+      "addr": "0x400aca",
+      "name": "configure_io",
+      "purpose": "Set stdout to line\u2011buffered mode.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "setvbuf"
+      ]
+    },
+    {
+      "addr": "0x400aef",
+      "name": "print_welcome",
+      "purpose": "Print a static welcome message.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "puts"
+      ]
+    },
+    {
+      "addr": "0x400b02",
+      "name": "get_menu_choice",
+      "purpose": "Print the menu and read the user\u2019s numeric choice.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "printf/puts output",
+        "scanf input"
+      ]
+    },
+    {
+      "addr": "0x400ba3",
+      "name": "run_program",
+      "purpose": "Program entry point: configure I/O, print welcome, loop displaying menu and dispatching to handlers based on user choice.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "g_books"
+      ],
+      "key_side_effects": [
+        "calls configure_io, print_welcome, get_menu_choice, add_book, read_book, remove_book, edit_book",
+        "exits on choice 5"
+      ]
+    },
+    {
+      "addr": "0x400c30",
+      "name": "init",
+      "purpose": "Runs init_proc and then iterates over the function pointer array funcs_400C79, invoking each with the program's startup arguments.",
+      "meaningful_inputs": [
+        "argc",
+        "argv",
+        "envp"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls init_proc",
+        "calls each function in funcs_400C79"
+      ]
+    },
+    {
+      "addr": "0x400ca0",
+      "name": "fini",
+      "purpose": "Empty termination hook (no operation).",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    }
+  ]
+}

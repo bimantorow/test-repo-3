@@ -1,0 +1,54 @@
+{
+  "functions": [
+    {
+      "addr": "0x401170",
+      "name": "get_stdout_ptr",
+      "purpose": "Returns a pointer to the global stdout FILE object.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "stdout"
+      ],
+      "key_side_effects": [
+        "Provides access to stdout stream"
+      ]
+    },
+    {
+      "addr": "0x4011e0",
+      "name": "init_stdout_once",
+      "purpose": "Initializes a one\u2011time guard for stdout acquisition.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "byte_404070"
+      ],
+      "key_side_effects": [
+        "Sets byte_404070 after first call to ensure init runs once"
+      ]
+    },
+    {
+      "addr": "0x401210",
+      "name": "sub_401210",
+      "purpose": "No\u2011op stub that returns constant 0.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Returns 0"
+      ]
+    },
+    {
+      "addr": "0x401216",
+      "name": "interactive_input_loop",
+      "purpose": "Runs the main interactive input routine, echoing bytes from a buffer based on user\u2011supplied indices and allowing buffer modification.",
+      "meaningful_inputs": [
+        "User index via scanf",
+        "User data via gets"
+      ],
+      "shared_state_touched": [
+        "stack buffer buf",
+        "stack_canary"
+      ],
+      "key_side_effects": [
+        "Prints addresses, reads/writes stdin, modifies buffer, uses stack canary for protection"
+      ]
+    }
+  ]
+}

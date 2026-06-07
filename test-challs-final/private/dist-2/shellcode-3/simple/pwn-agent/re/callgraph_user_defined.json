@@ -1,0 +1,58 @@
+{
+  "entrypoint": {
+    "name": "main",
+    "addr": "0x401216"
+  },
+  "nodes": [
+    {
+      "addr": "0x401216",
+      "name": "main",
+      "prototype": "__int64 __fastcall(int, char **, char **)",
+      "size": "0x166",
+      "reachable_from_main": true,
+      "decompilation_path": "decompilation/main__0x401216.c",
+      "callers": [],
+      "callees": []
+    },
+    {
+      "addr": "0x401170",
+      "name": "sub_401170",
+      "prototype": "FILE **()",
+      "size": "0x21",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/sub_401170__0x401170.c",
+      "callers": [
+        {
+          "addr": "0x4011e0",
+          "name": "sub_4011E0"
+        }
+      ],
+      "callees": []
+    },
+    {
+      "addr": "0x4011e0",
+      "name": "sub_4011E0",
+      "prototype": "FILE **()",
+      "size": "0x21",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/sub_4011E0__0x4011e0.c",
+      "callers": [],
+      "callees": [
+        {
+          "addr": "0x401170",
+          "name": "sub_401170"
+        }
+      ]
+    },
+    {
+      "addr": "0x401210",
+      "name": "sub_401210",
+      "prototype": null,
+      "size": "0x6",
+      "reachable_from_main": false,
+      "decompilation_path": "decompilation/sub_401210__0x401210.c",
+      "callers": [],
+      "callees": []
+    }
+  ]
+}

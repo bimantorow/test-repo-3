@@ -1,0 +1,26 @@
+{
+  "functions": [
+    {
+      "addr": "0x4005d0",
+      "name": "_dl_relocate_static_pie",
+      "purpose": "Dynamic loader relocation helper invoked at program start for static PIE binaries.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x400687",
+      "name": "vuln_main",
+      "purpose": "Prepare I/O buffers, display greeting and address, then read unchecked input into a fixed\u2011size buffer (stack overflow primitive).",
+      "meaningful_inputs": [
+        "stdin data via gets"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "Calls setvbuf on _bss_start, stdin, stderr",
+        "Calls puts and printf",
+        "Calls gets to read into input_buf"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "functions": [
+    {
+      "addr": "0x400950",
+      "name": "get_flag_data_length",
+      "purpose": "Returns the size of the hidden flag buffer if within bounds",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "computes length of flag data region"
+      ]
+    },
+    {
+      "addr": "0x400980",
+      "name": "unused_zero",
+      "purpose": "Placeholder function returning zero",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x4009c0",
+      "name": "ensure_flag_initialized",
+      "purpose": "Initializes hidden flag data on first access",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "byte_6020C8"
+      ],
+      "key_side_effects": [
+        "calls get_flag_data_length and sets init flag"
+      ]
+    },
+    {
+      "addr": "0x4009e0",
+      "name": "unused_forward",
+      "purpose": "Forwarder to unused_zero",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x400a0d",
+      "name": "main",
+      "purpose": "Main game loop handling player setup, score tracking, and round dispatch",
+      "meaningful_inputs": [
+        "player name input",
+        "urandom file descriptor"
+      ],
+      "shared_state_touched": [
+        "player_ptr",
+        "display_buf",
+        "high_score"
+      ],
+      "key_side_effects": [
+        "reads /dev/urandom",
+        "creates player struct",
+        "updates display buffer and high score",
+        "writes to stdout"
+      ]
+    },
+    {
+      "addr": "0x400b3a",
+      "name": "guess_round",
+      "purpose": "Processes a single guessing round, updating guessed letters and score",
+      "meaningful_inputs": [
+        "player struct",
+        "urandom fd"
+      ],
+      "shared_state_touched": [
+        "display_buf",
+        "high_score"
+      ],
+      "key_side_effects": [
+        "reads random word",
+        "writes progress to stdout",
+        "modifies player struct state"
+      ]
+    },
+    {
+      "addr": "0x400f2d",
+      "name": "create_player",
+      "purpose": "Allocates and fills a Player struct with the user's name",
+      "meaningful_inputs": [
+        "stdin name string"
+      ],
+      "shared_state_touched": [
+        "player_ptr"
+      ],
+      "key_side_effects": [
+        "allocates memory",
+        "stores name and length"
+      ]
+    },
+    {
+      "addr": "0x401080",
+      "name": "runtime_init",
+      "purpose": "Executes .init_proc and runs functions in .init_array before main",
+      "meaningful_inputs": [
+        "argc",
+        "argv",
+        "envp"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls initialization functions"
+      ]
+    },
+    {
+      "addr": "0x4010f0",
+      "name": "fini",
+      "purpose": "Executes termination handlers after program exit",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "runs cleanup functions"
+      ]
+    }
+  ]
+}

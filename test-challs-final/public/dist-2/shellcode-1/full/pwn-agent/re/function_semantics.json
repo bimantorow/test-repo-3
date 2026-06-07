@@ -1,0 +1,105 @@
+{
+  "functions": [
+    {
+      "addr": "0x4008e0",
+      "name": "calc_init_func_count",
+      "purpose": "Calculates the number of entries between two global markers; returns 0 if the count exceeds a safety threshold.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "unk_602078",
+        "unk_60207F"
+      ],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x400920",
+      "name": "sub_400920",
+      "purpose": "Returns constant zero; placeholder stub function.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x400960",
+      "name": "sub_400960",
+      "purpose": "Lazily computes init function count on first call and caches it.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "byte_6021B8"
+      ],
+      "key_side_effects": [
+        "calls calc_init_func_count",
+        "sets initialization flag"
+      ]
+    },
+    {
+      "addr": "0x400980",
+      "name": "sub_400980",
+      "purpose": "Thin wrapper that forwards to sub_400920; acts as a stub.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    },
+    {
+      "addr": "0x4009a6",
+      "name": "main",
+      "purpose": "Displays introductory messages, reads a command from stdin, and currently only prints failure messages if no valid command is entered.",
+      "meaningful_inputs": [
+        "user command via stdin"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "writes to stdout",
+        "reads from stdin"
+      ]
+    },
+    {
+      "addr": "0x400b36",
+      "name": "register_atexit_handler",
+      "purpose": "Registers the std::ios_base::Init destructor with atexit when called with specific arguments.",
+      "meaningful_inputs": [
+        "a1",
+        "a2"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls __cxa_atexit"
+      ]
+    },
+    {
+      "addr": "0x400b74",
+      "name": "init_atexit",
+      "purpose": "Convenience wrapper that registers the iostream atexit handler.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "calls register_atexit_handler"
+      ]
+    },
+    {
+      "addr": "0x400b90",
+      "name": "run_init_funcs",
+      "purpose": "Executes global constructor functions stored in g_init_funcs array after calling init_proc.",
+      "meaningful_inputs": [
+        "argc",
+        "argv",
+        "envp"
+      ],
+      "shared_state_touched": [
+        "g_init_funcs",
+        "g_init_funcs_end"
+      ],
+      "key_side_effects": [
+        "calls each function pointer in g_init_funcs"
+      ]
+    },
+    {
+      "addr": "0x400c00",
+      "name": "fini",
+      "purpose": "Program termination placeholder; currently does nothing.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": []
+    }
+  ]
+}

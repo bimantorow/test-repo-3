@@ -1,0 +1,54 @@
+{
+  "functions": [
+    {
+      "addr": "0x401110",
+      "name": "sub_401110",
+      "purpose": "Returns pointer to the global stdout FILE structure.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "stdout global"
+      ],
+      "key_side_effects": [
+        "provides stdout reference"
+      ]
+    },
+    {
+      "addr": "0x401180",
+      "name": "sub_401180",
+      "purpose": "Caches and returns a pointer to stdout on first call; uses a static flag byte_404058.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [
+        "byte_404058 cache flag",
+        "stdout FILE pointer"
+      ],
+      "key_side_effects": [
+        "initializes cache flag",
+        "returns stdout pointer"
+      ]
+    },
+    {
+      "addr": "0x4011b0",
+      "name": "stub_return_zero",
+      "purpose": "Placeholder function that returns 0; currently unused.",
+      "meaningful_inputs": [],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "returns constant 0"
+      ]
+    },
+    {
+      "addr": "0x4011b6",
+      "name": "guess_secret",
+      "purpose": "Prompt for a secret, read user input, and conditionally reveal the flag via a system call if the secret constant differs.",
+      "meaningful_inputs": [
+        "user input buffer"
+      ],
+      "shared_state_touched": [],
+      "key_side_effects": [
+        "writes to stdout",
+        "reads from stdin",
+        "executes system command to display flag"
+      ]
+    }
+  ]
+}
